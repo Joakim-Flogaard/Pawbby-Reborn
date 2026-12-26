@@ -273,9 +273,15 @@
       "login_first": "Log in with your password first, then link your account on your profile page.",
       "already_linked": "This account is already linked to another user.",
       "no_email": "Your provider did not send an email address, which is needed to create an account.",
-      "email_exists": "There is already an account with your email address. Log in with your password, then link it on your profile page."
+      "email_exists": "There is already an account with your email address. Log in with your password, then link it on your profile page.",
+      "not_allowed": "You do not have access. Ask your administrator to add you to the right group."
     },
     "autoCreateUsers": "Create user accounts automatically",
-    "autoCreateUsersHint": "Everyone who is allowed to log in with your provider gets an account here. Turn this off if you do not trust all of them."
+    "autoCreateUsersHint": "Everyone who is allowed to log in with your provider gets an account here. Turn this off if you do not trust all of them.",
+    "adminGroup": "Admin group (optional)",
+    "adminGroupHint": "Members become administrators, other users do not. Updated at every login. The first account always stays an administrator.",
+    "allowedGroup": "Allowed group (optional)",
+    "allowedGroupHint": "Only members of this group and the admin group can log in with the provider.",
+    "groupsClaim": "Groups claim"
   }
 }

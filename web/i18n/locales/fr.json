@@ -273,9 +273,15 @@
       "login_first": "Connectez-vous d'abord avec votre mot de passe, puis associez votre compte sur votre page de profil.",
       "already_linked": "Ce compte est déjà associé à un autre utilisateur.",
       "no_email": "Votre fournisseur n'a pas envoyé d'adresse e-mail, nécessaire pour créer un compte.",
-      "email_exists": "Un compte existe déjà avec votre adresse e-mail. Connectez-vous avec votre mot de passe, puis associez-le sur votre page de profil."
+      "email_exists": "Un compte existe déjà avec votre adresse e-mail. Connectez-vous avec votre mot de passe, puis associez-le sur votre page de profil.",
+      "not_allowed": "Vous n'avez pas accès. Demandez à votre administrateur de vous ajouter au bon groupe."
     },
     "autoCreateUsers": "Créer automatiquement les comptes utilisateur",
-    "autoCreateUsersHint": "Toute personne autorisée à se connecter avec votre fournisseur obtient un compte ici. Désactivez cette option si vous ne faites pas confiance à tout le monde."
+    "autoCreateUsersHint": "Toute personne autorisée à se connecter avec votre fournisseur obtient un compte ici. Désactivez cette option si vous ne faites pas confiance à tout le monde.",
+    "adminGroup": "Groupe administrateur (facultatif)",
+    "adminGroupHint": "Les membres deviennent administrateurs, pas les autres utilisateurs. Mis à jour à chaque connexion. Le premier compte reste toujours administrateur.",
+    "allowedGroup": "Groupe autorisé (facultatif)",
+    "allowedGroupHint": "Seuls les membres de ce groupe et du groupe administrateur peuvent se connecter avec le fournisseur.",
+    "groupsClaim": "Claim des groupes"
   }
 }

@@ -273,9 +273,15 @@
       "login_first": "Accedi prima con la tua password, poi collega il tuo account nella pagina del profilo.",
       "already_linked": "Questo account è già collegato a un altro utente.",
       "no_email": "Il tuo provider non ha inviato un indirizzo email, necessario per creare un account.",
-      "email_exists": "Esiste già un account con il tuo indirizzo email. Accedi con la tua password, poi collegalo nella pagina del profilo."
+      "email_exists": "Esiste già un account con il tuo indirizzo email. Accedi con la tua password, poi collegalo nella pagina del profilo.",
+      "not_allowed": "Non hai accesso. Chiedi al tuo amministratore di aggiungerti al gruppo corretto."
     },
     "autoCreateUsers": "Crea automaticamente gli account utente",
-    "autoCreateUsersHint": "Chiunque sia autorizzato ad accedere con il tuo provider ottiene un account qui. Disattiva questa opzione se non ti fidi di tutti."
+    "autoCreateUsersHint": "Chiunque sia autorizzato ad accedere con il tuo provider ottiene un account qui. Disattiva questa opzione se non ti fidi di tutti.",
+    "adminGroup": "Gruppo amministratori (facoltativo)",
+    "adminGroupHint": "I membri diventano amministratori, gli altri utenti no. Aggiornato a ogni accesso. Il primo account resta sempre amministratore.",
+    "allowedGroup": "Gruppo consentito (facoltativo)",
+    "allowedGroupHint": "Solo i membri di questo gruppo e del gruppo amministratori possono accedere con il provider.",
+    "groupsClaim": "Claim dei gruppi"
   }
 }

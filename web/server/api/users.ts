@@ -1,5 +1,5 @@
 import prisma from '../utils/prisma'
-import { hashPassword } from '../utils/auth'
+import { getPrimaryUserId, hashPassword } from '../utils/auth'
 export default defineEventHandler(async (event) => {
   // Only ADMINs can access this endpoint
   if (event.context.userRole !== 'ADMIN') {
@@ -67,6 +67,13 @@ export default defineEventHandler(async (event) => {
       throw createError({
         statusCode: 400,
         statusMessage: 'You cannot delete your own account'
+      })
+    }
+
+    if (targetUserId === await getPrimaryUserId()) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: 'The first account cannot be deleted'
       })
     }
 

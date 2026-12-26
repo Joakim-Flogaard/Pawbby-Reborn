@@ -30,7 +30,10 @@ export default defineEventHandler(async (event) => {
       // An empty secret means "keep the current one", but never send it to a new provider
       clientSecret: String(body.clientSecret || '').trim() || (saved?.issuer === issuer ? saved.clientSecret : ''),
       dashboardUrl: parseHttpUrl(body.dashboardUrl, 'Dashboard URL').origin,
-      autoCreateUsers: body.autoCreateUsers === true
+      autoCreateUsers: body.autoCreateUsers === true,
+      groupsClaim: String(body.groupsClaim || '').trim() || 'groups',
+      adminGroup: String(body.adminGroup || '').trim() || null,
+      allowedGroup: String(body.allowedGroup || '').trim() || null
     }
     if (!data.clientId || !data.clientSecret) {
       throw createError({ statusCode: 400, statusMessage: 'Client ID and client secret are required' })

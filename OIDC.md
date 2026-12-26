@@ -17,11 +17,25 @@ Other people in your household do not need to do anything: they get an account w
 | Authelia  | `https://auth.example.com`                                |
 | Keycloak  | `https://auth.example.com/realms/<realm>`                 |
 
+## Groups
+
+Your provider's groups can decide who gets in and who is an administrator. All settings are optional.
+
+| Setting           | What it does                                                                                                    |
+| :---------------- | :-------------------------------------------------------------------------------------------------------------- |
+| **Admin group**   | Members become administrators and other users do not. This is updated at every login with your provider.       |
+| **Allowed group** | Only members of this group and the admin group can log in with your provider. Password login is not affected.  |
+| **Groups claim**  | Where your provider lists the groups. The default is `groups`.                                                |
+
+Enter group names exactly as your provider sends them, including upper and lower case. If your provider has a separate `groups` scope, allow it for this client. Authentik sends groups by default. In Keycloak, add a *Group Membership* mapper with the claim name `groups` and turn off *Full group path*.
+
+The first account always stays an administrator and cannot be deleted, so a wrong group name cannot lock you out. Its settings are used for notifications, MQTT and the litter box.
+
 ## Good to know
 
-- **New users:** the account gets the name and email address from your provider, and the `USER` role. If you delete a user, their next login creates a new account, so also remove their access at your provider.
+- **New users:** the account gets the name and email address from your provider, and the `USER` role unless they are in the admin group. If you delete a user, their next login creates a new account, so also remove their access at your provider.
 - **Existing users:** every user links their own account from their profile page, after logging in with their password. Accounts are never matched by email address.
-- **Sessions:** a login with your provider lasts 7 days. Logging out of Pawbby does not log you out of your provider.
+- **Sessions:** a login with your provider lasts 7 days. Group changes take effect at the next login with your provider, so within a week for users without a password. Users who also have a password can still log in with it, and then keep their last role. To remove their access completely, delete their account in Pawbby too. Logging out of Pawbby does not log you out of your provider.
 - **Several addresses:** if you open the dashboard at more than one address, the login always continues at the dashboard URL. Password login works at every address, with one exception: after an SSO login over HTTPS, log out there before you log in over HTTP with the same hostname.
 - **HTTP:** a provider without HTTPS works, but only use that on a network you trust.
 

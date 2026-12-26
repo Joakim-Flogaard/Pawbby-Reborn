@@ -27,6 +27,9 @@ export interface OidcConfig {
   clientSecret?: string // Only sent when saving, never returned
   dashboardUrl: string
   autoCreateUsers: boolean
+  groupsClaim: string
+  adminGroup: string | null
+  allowedGroup: string | null
 }
 
 export interface OidcLink {

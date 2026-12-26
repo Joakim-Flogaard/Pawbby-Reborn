@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3'
 import type { OidcConfig } from '@prisma/client'
 import prisma from '../../../utils/prisma'
+import { getPrimaryUserId } from '../../../utils/auth'
 import { finishProviderLogin, getOidcConfig } from '../../../utils/oidc'
 import { getSessionUser, startSession } from '../../../utils/session'
 
@@ -46,7 +47,14 @@ async function handleCallback(event: H3Event, config: OidcConfig): Promise<strin
     return '/profile'
   }
 
-  // 2. Or find the user this provider account is linked to, and create one if there is none
+  // 2. Check the user's groups
+  const groups = [claims[config.groupsClaim] ?? []].flat()
+  const isInAdminGroup = !!config.adminGroup && groups.includes(config.adminGroup)
+  if (config.allowedGroup && !isInAdminGroup && !groups.includes(config.allowedGroup)) {
+    return '/login?sso=not_allowed'
+  }
+
+  // 3. Find the user this provider account is linked to, and create one if there is none
   let userId = identity?.userId
   if (!userId) {
     if (!config.autoCreateUsers) return '/login?sso=not_linked'
@@ -54,6 +62,12 @@ async function handleCallback(event: H3Event, config: OidcConfig): Promise<strin
     const created = await createUser(issuer, subject, claims)
     if ('error' in created) return `/login?sso=${created.error}`
     userId = created.userId
+  }
+
+  // 4. Update the role. The first account always stays an admin.
+  if (config.adminGroup) {
+    const isAdmin = isInAdminGroup || userId === await getPrimaryUserId()
+    await prisma.user.update({ where: { id: userId }, data: { role: isAdmin ? 'ADMIN' : 'USER' } })
   }
 
   await startSession(event, userId, {

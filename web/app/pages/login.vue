@@ -61,7 +61,7 @@ const oidc = ref<{ providerName: string; loginUrl: string } | null>(null)
 
 const { t } = useI18n()
 const route = useRoute()
-const SSO_ERRORS = ['failed', 'unavailable', 'not_linked', 'login_first', 'no_email', 'email_exists']
+const SSO_ERRORS = ['failed', 'unavailable', 'not_linked', 'login_first', 'no_email', 'email_exists', 'not_allowed']
 
 onMounted(async () => {
   // Show why a login with the provider did not work
