@@ -6,9 +6,30 @@ import { getSessionUser, startSession } from '../../../utils/session'
 
 const SEVEN_DAYS = 60 * 60 * 24 * 7
 
+/** Create a user from the provider's name and email, or return why that is not possible. */
+async function createUser(issuer: string, subject: string, claims: Record<string, unknown>): Promise<{ userId: string } | { error: string }> {
+  const email = String(claims.email || '').trim().toLowerCase()
+  if (!email) return { error: 'no_email' }
+
+  // The user has to link an existing account, because the provider may not have verified the email.
+  // Profile changes keep the case of an email, so compare in lower case.
+  const existing = await prisma.$queryRaw<unknown[]>`SELECT id FROM User WHERE lower(email) = ${email}`
+  if (existing.length) return { error: 'email_exists' }
+
+  const user = await prisma.user.create({
+    data: {
+      name: String(claims.name || claims.preferred_username || email),
+      email,
+      role: 'USER',
+      identity: { create: { issuer, subject } }
+    }
+  })
+  return { userId: user.id }
+}
+
 /** Finish the login and return the page to open next. */
 async function handleCallback(event: H3Event, config: OidcConfig): Promise<string> {
-  const { issuer, subject, linkUserId } = await finishProviderLogin(event, config)
+  const { issuer, subject, claims, linkUserId } = await finishProviderLogin(event, config)
   const identity = await prisma.userIdentity.findUnique({ where: { issuer_subject: { issuer, subject } } })
 
   // 1. Link the provider account to the user who asked for it
@@ -25,10 +46,17 @@ async function handleCallback(event: H3Event, config: OidcConfig): Promise<strin
     return '/profile'
   }
 
-  // 2. Or log in the user this provider account is linked to
-  if (!identity) return '/login?sso=not_linked'
+  // 2. Or find the user this provider account is linked to, and create one if there is none
+  let userId = identity?.userId
+  if (!userId) {
+    if (!config.autoCreateUsers) return '/login?sso=not_linked'
 
-  await startSession(event, identity.userId, {
+    const created = await createUser(issuer, subject, claims)
+    if ('error' in created) return `/login?sso=${created.error}`
+    userId = created.userId
+  }
+
+  await startSession(event, userId, {
     maxAge: SEVEN_DAYS,
     secure: config.dashboardUrl.startsWith('https:')
   })

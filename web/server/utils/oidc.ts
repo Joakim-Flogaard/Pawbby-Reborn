@@ -128,6 +128,10 @@ export async function finishProviderLogin(event: H3Event, config: OidcConfig) {
     idTokenExpected: true
   })
 
-  const claims = tokens.claims()!
-  return { issuer: claims.iss, subject: claims.sub, linkUserId: login.linkUserId }
+  // 3. Some providers only send the name and email in a separate response
+  const { iss, sub, ...claims } = tokens.claims()!
+  const userInfo = server.serverMetadata().userinfo_endpoint
+    ? await client.fetchUserInfo(server, tokens.access_token, sub)
+    : {}
+  return { issuer: iss, subject: sub, claims: { ...claims, ...userInfo } as Record<string, unknown>, linkUserId: login.linkUserId }
 }

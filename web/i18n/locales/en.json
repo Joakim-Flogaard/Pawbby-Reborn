@@ -271,7 +271,11 @@
       "unavailable": "The provider cannot be reached right now.",
       "not_linked": "This account is not linked yet. Log in with your password, then link it on your profile page.",
       "login_first": "Log in with your password first, then link your account on your profile page.",
-      "already_linked": "This account is already linked to another user."
-    }
+      "already_linked": "This account is already linked to another user.",
+      "no_email": "Your provider did not send an email address, which is needed to create an account.",
+      "email_exists": "There is already an account with your email address. Log in with your password, then link it on your profile page."
+    },
+    "autoCreateUsers": "Create user accounts automatically",
+    "autoCreateUsersHint": "Everyone who is allowed to log in with your provider gets an account here. Turn this off if you do not trust all of them."
   }
 }
