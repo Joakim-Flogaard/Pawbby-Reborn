@@ -19,6 +19,7 @@ Say goodbye to slow app loading times, server outages, and data privacy concerns
 - **Multi-Cat Tracking:** Automatically identifies which cat used the box based on their weight and tracks their bathroom habits and weight trends over time.
 - **Push Notifications:** Easily integrate with Home Assistant, Discord, Slack, or Ntfy to receive instant alerts when a cat uses the box or when the waste bin is full.
 - **Built-In Setup Wizard:** No more scary packet sniffing! Pawbby Reborn features a beautifully illustrated, step-by-step setup wizard that guides you through connecting your device securely in under 5 minutes.
+- **Single Sign-On:** Optionally log in with your own OpenID Connect provider, such as Authentik, Authelia or Keycloak. See [`OIDC.md`](OIDC.md).
 - **1-Click Updates:** When new features drop, simply click the "Update Available" banner in the UI to seamlessly download and apply updates without ever touching a terminal.
 
 ---

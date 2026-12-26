@@ -258,6 +258,20 @@
     "testConnection": "Test Connection",
     "testing": "Testing...",
     "testSuccess": "The provider was found.",
-    "saved": "Settings saved."
+    "saved": "Settings saved.",
+    "enable": "Enable Single Sign-On",
+    "signInWith": "Sign in with {provider}",
+    "link": "Link account",
+    "unlink": "Unlink",
+    "linked": "Linked. You can use it to log in.",
+    "notLinked": "Not linked to your account.",
+    "confirmUnlink": "Unlink this account? You can still log in with your password.",
+    "errors": {
+      "failed": "The login failed. Please try again.",
+      "unavailable": "The provider cannot be reached right now.",
+      "not_linked": "This account is not linked yet. Log in with your password, then link it on your profile page.",
+      "login_first": "Log in with your password first, then link your account on your profile page.",
+      "already_linked": "This account is already linked to another user."
+    }
   }
 }

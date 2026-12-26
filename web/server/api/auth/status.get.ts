@@ -1,5 +1,6 @@
 import prisma from '../../utils/prisma'
 import { anyUserHasPassword } from '../../utils/auth'
+import { findEnabledOidcConfig } from '../../utils/oidc'
 import { getSessionUser } from '../../utils/session'
 
 export default defineEventHandler(async (event) => {
@@ -10,6 +11,8 @@ export default defineEventHandler(async (event) => {
   const firstUser = await prisma.user.findFirst()
   const hasPassword = await anyUserHasPassword()
 
+  const oidc = await findEnabledOidcConfig()
+
   const isAuthenticated = !!sessionUser
   const isAdmin = sessionUser?.role === 'ADMIN'
 
@@ -19,6 +22,8 @@ export default defineEventHandler(async (event) => {
     hasUser: !!firstUser,
     hasPassword,
     legacyName: firstUser && !hasPassword ? firstUser.name : null,
-    legacyEmail: firstUser && !hasPassword ? firstUser.email : null
+    legacyEmail: firstUser && !hasPassword ? firstUser.email : null,
+    // The login always starts at the dashboard URL, so its cookie is sent to the callback
+    oidc: oidc && { providerName: oidc.providerName, loginUrl: `${oidc.dashboardUrl}/api/auth/oidc/login` }
   }
 })

@@ -258,6 +258,20 @@
     "testConnection": "Verbinding testen",
     "testing": "Testen...",
     "testSuccess": "De provider is gevonden.",
-    "saved": "Instellingen opgeslagen."
+    "saved": "Instellingen opgeslagen.",
+    "enable": "Single Sign-On inschakelen",
+    "signInWith": "Inloggen met {provider}",
+    "link": "Account koppelen",
+    "unlink": "Ontkoppelen",
+    "linked": "Gekoppeld. Je kunt hiermee inloggen.",
+    "notLinked": "Niet gekoppeld aan je account.",
+    "confirmUnlink": "Dit account ontkoppelen? Je kunt nog steeds inloggen met je wachtwoord.",
+    "errors": {
+      "failed": "Inloggen is mislukt. Probeer het opnieuw.",
+      "unavailable": "De provider is nu niet bereikbaar.",
+      "not_linked": "Dit account is nog niet gekoppeld. Log in met je wachtwoord en koppel het op je profielpagina.",
+      "login_first": "Log eerst in met je wachtwoord en koppel daarna je account op je profielpagina.",
+      "already_linked": "Dit account is al gekoppeld aan een andere gebruiker."
+    }
   }
 }

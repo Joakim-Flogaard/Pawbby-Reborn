@@ -23,6 +23,7 @@ export default defineEventHandler(async (event) => {
     const issuer = parseHttpUrl(body.issuer, 'Issuer URL').href
 
     const data = {
+      enabled: body.enabled === true,
       providerName: String(body.providerName || '').trim() || 'SSO',
       issuer,
       clientId: String(body.clientId || '').trim(),

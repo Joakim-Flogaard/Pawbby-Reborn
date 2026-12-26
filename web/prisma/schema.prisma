@@ -40,6 +40,19 @@ model User {
   mqttUsername          String?
   mqttPassword          String?
   mqttBaseTopic         String?  @default("pawbby")
+
+  identity              UserIdentity?
+}
+
+// Links a user to their account at the OpenID Connect provider
+model UserIdentity {
+  id      String @id @default(cuid())
+  userId  String @unique
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  issuer  String
+  subject String
+
+  @@unique([issuer, subject])
 }
 
 // Single row (id 1) with the OpenID Connect settings

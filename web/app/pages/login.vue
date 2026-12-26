@@ -34,6 +34,13 @@
         </button>
       </form>
 
+      <div v-if="oidc" class="mt-5 relative z-10">
+        <a :href="oidc.loginUrl"
+          class="w-full py-4 border border-white/10 bg-white/5 text-white font-bold rounded-xl hover:bg-white/10 transition-colors flex justify-center items-center">
+          {{ $t('oidc.signInWith', { provider: oidc.providerName }) }}
+        </a>
+      </div>
+
       <div class="mt-6 text-center">
         <NuxtLink to="/register" class="text-xs text-pawbby-muted hover:text-white transition-colors">
           Need to set up your admin account? <span class="text-[#3D7A41] font-semibold underline">Create Account</span>
@@ -50,10 +57,21 @@ const form = ref({
 })
 const isLoading = ref(false)
 const errorMsg = ref('')
+const oidc = ref<{ providerName: string; loginUrl: string } | null>(null)
+
+const { t } = useI18n()
+const route = useRoute()
+const SSO_ERRORS = ['failed', 'unavailable', 'not_linked', 'login_first']
 
 onMounted(async () => {
+  // Show why a login with the provider did not work
+  if (SSO_ERRORS.includes(String(route.query.sso))) {
+    errorMsg.value = t(`oidc.errors.${route.query.sso}`)
+  }
+
   try {
-    const { hasUser, hasPassword } = await $fetch('/api/auth/status')
+    const { hasUser, hasPassword, oidc: oidcStatus } = await $fetch('/api/auth/status')
+    oidc.value = oidcStatus
     if (!hasUser) {
       window.location.href = '/register'
     } else if (hasUser && !hasPassword) {
