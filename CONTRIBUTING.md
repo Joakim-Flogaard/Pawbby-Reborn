@@ -48,5 +48,6 @@ When you're ready to contribute code, follow these quick guidelines:
 - **Fork & Branch:** Fork the repository and create your branch from `main`.
 - **Keep it Focused:** Try to keep your PRs tightly scoped to a single fix or feature so it’s easy to review.
 - **Code Style:** Ensure your code matches the existing style and conventions of the codebase.
+- **Tests:** Run `npm run build` and `npm test` in the `web` folder before opening your PR.
 
 Thank you again for your support, your time, and for helping us protect independent open-source development!

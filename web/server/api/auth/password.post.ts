@@ -1,5 +1,6 @@
 import prisma from '../../utils/prisma'
 import { verifyPassword, hashPassword } from '../../utils/auth'
+import { getSessionUser } from '../../utils/session'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -14,17 +15,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Get current user from session
-  const sessionConfig = {
-    password: process.env.SESSION_PASSWORD || 'pawbby-reborn-local-secret-32-chars!',
-  }
-  const session = await useSession(event, sessionConfig)
-  const userId = session.data.userId
-
-  if (!userId) {
-    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
-  }
-
-  const user = await prisma.user.findUnique({ where: { id: userId } })
+  const user = await getSessionUser(event)
 
   if (!user || !user.passwordHash) {
     throw createError({ statusCode: 401, statusMessage: 'User not found or no password set' })
