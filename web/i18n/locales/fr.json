@@ -242,5 +242,22 @@
       "sufficient": "Suffisant",
       "low": "Litière basse"
     }
+  },
+  "oidc": {
+    "title": "Authentification unique (OIDC)",
+    "description": "Permettez aux utilisateurs de se connecter avec votre propre fournisseur d'identité, comme Authentik, Authelia ou Keycloak.",
+    "providerName": "Nom du fournisseur",
+    "issuer": "URL de l'émetteur (issuer)",
+    "insecureIssuer": "Cette adresse n'utilise pas HTTPS. Utilisez-la uniquement sur un réseau de confiance.",
+    "clientId": "ID client",
+    "clientSecret": "Secret client",
+    "clientSecretSaved": "Enregistré. Laissez vide pour le conserver.",
+    "dashboardUrl": "URL du tableau de bord",
+    "dashboardUrlHint": "L'adresse que vous utilisez pour ouvrir ce tableau de bord.",
+    "callbackUrl": "URL de rappel (à ajouter chez votre fournisseur)",
+    "testConnection": "Tester la connexion",
+    "testing": "Test en cours...",
+    "testSuccess": "Le fournisseur a été trouvé.",
+    "saved": "Paramètres enregistrés."
   }
 }

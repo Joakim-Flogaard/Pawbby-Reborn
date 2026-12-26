@@ -158,6 +158,9 @@
         </div>
       </button>
 
+      <!-- Single Sign-On (OIDC) -->
+      <OidcSettings v-if="user?.role === 'ADMIN'" />
+
       <!-- Automated Daily Backups -->
       <button @click="toggleAutomatedBackups" v-if="user" class="w-full flex items-center justify-between text-white/90 hover:text-white group">
         <div class="flex items-center space-x-4">

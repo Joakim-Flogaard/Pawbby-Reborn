@@ -242,5 +242,22 @@
       "sufficient": "Voldoende",
       "low": "Grit bijna op"
     }
+  },
+  "oidc": {
+    "title": "Single Sign-On (OIDC)",
+    "description": "Laat gebruikers inloggen met je eigen identiteitsprovider, zoals Authentik, Authelia of Keycloak.",
+    "providerName": "Naam van de provider",
+    "issuer": "Issuer-URL",
+    "insecureIssuer": "Dit adres gebruikt geen HTTPS. Gebruik het alleen op een netwerk dat je vertrouwt.",
+    "clientId": "Client-ID",
+    "clientSecret": "Client-secret",
+    "clientSecretSaved": "Opgeslagen. Laat leeg om te behouden.",
+    "dashboardUrl": "Dashboard-URL",
+    "dashboardUrlHint": "Het adres waarmee je dit dashboard opent.",
+    "callbackUrl": "Callback-URL (voeg deze toe bij je provider)",
+    "testConnection": "Verbinding testen",
+    "testing": "Testen...",
+    "testSuccess": "De provider is gevonden.",
+    "saved": "Instellingen opgeslagen."
   }
 }

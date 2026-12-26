@@ -79,6 +79,9 @@ async function run() {
     }
   });
 
+  // Remove the OpenID Connect settings
+  await prisma.oidcConfig.deleteMany();
+
   // Redact Pet Names
   const pets = await prisma.pet.findMany({
     orderBy: { id: 'asc' }
