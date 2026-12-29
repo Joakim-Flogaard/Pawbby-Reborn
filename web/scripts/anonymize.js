@@ -1,3 +1,4 @@
+import { PrismaLibSql } from '@prisma/adapter-libsql';
 import { PrismaClient } from '@prisma/client';
 import fs from 'fs';
 import path from 'path';
@@ -36,46 +37,22 @@ if (dbUrl.startsWith('file:')) {
 }
 
 const src = dbPath;
-const dest = path.join(path.dirname(src), 'share.db');
+const dest = process.argv[2] || path.join(path.dirname(src), 'share.db');
 
 if (!fs.existsSync(src)) {
   console.error(`❌ Error: Database not found at ${src}`);
   process.exit(1);
 }
 
-// Create a copy of the database
-fs.copyFileSync(src, dest);
-console.log(`✅ Created a copy of the database: ${dest}`);
-
-// Connect Prisma to the copied database by overriding the datasource URL
-const prisma = new PrismaClient({
-  datasources: {
-    db: {
-      url: `file:${dest}`
-    }
-  }
-});
-
-async function run() {
-  console.log('🔒 Redacting sensitive information...');
-  
-  // Redact Device Keys
+async function anonymize(prisma) {
   await prisma.device.updateMany({
     data: {
+      name: 'Litter box',
+      deviceId: 'REDACTED',
       localKey: 'REDACTED',
       ipAddress: 'REDACTED',
-      tuyaClientId: '',
-      tuyaClientSecret: ''
-    }
-  });
-
-  // Redact User Information
-  await prisma.user.updateMany({
-    data: {
-      name: 'Anonymous User',
-      email: 'anon@example.com',
-      avatarUrl: '',
-      passwordHash: null
+      tuyaClientId: null,
+      tuyaClientSecret: null
     }
   });
 
@@ -83,25 +60,50 @@ async function run() {
   await prisma.oidcConfig.deleteMany();
   await prisma.userIdentity.deleteMany();
 
-  // Redact Pet Names
-  const pets = await prisma.pet.findMany({
-    orderBy: { id: 'asc' }
-  });
-  for (let i = 0; i < pets.length; i++) {
-    await prisma.pet.update({
-      where: { id: pets[i].id },
-      data: { name: `Pet ${i + 1}` }
+  const users = await prisma.user.findMany({ select: { id: true }, orderBy: { id: 'asc' } });
+  for (const [i, { id }] of users.entries()) {
+    await prisma.user.update({
+      where: { id },
+      data: {
+        name: `User ${i + 1}`,
+        email: `user${i + 1}@example.com`,
+        avatarUrl: null,
+        passwordHash: null,
+        apiKey: null,
+        webhookUrl: null,
+        mqttHost: null,
+        mqttUsername: null,
+        mqttPassword: null,
+        mqttBaseTopic: null
+      }
     });
   }
 
-  console.log('🎉 Success! Your database is now anonymized and completely safe to share.');
-  console.log(`👉 You can find the safe file here: ${dest}`);
+  const pets = await prisma.pet.findMany({ select: { id: true }, orderBy: { id: 'asc' } });
+  for (const [i, { id }] of pets.entries()) {
+    await prisma.pet.update({ where: { id }, data: { name: `Pet ${i + 1}`, imageBase64: null } });
+  }
+
+  // SQLite keeps old values in unused parts of the file, so write it again without them
+  await prisma.$executeRawUnsafe('VACUUM');
 }
 
-run()
-  .catch((e) => {
-    console.error('❌ Failed to anonymize:', e);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+fs.copyFileSync(src, dest);
+const prisma = new PrismaClient({ adapter: new PrismaLibSql({ url: `file:${dest}` }) });
+try {
+  console.log('🔒 Redacting sensitive information...');
+  await anonymize(prisma);
+  await prisma.$disconnect();
+  console.log('🎉 Success! Your database is now anonymized and completely safe to share.');
+  console.log(`👉 You can find the safe file here: ${dest}`);
+} catch (e) {
+  console.error('❌ Failed to anonymize:', e);
+  process.exitCode = 1;
+  await prisma.$disconnect();
+  try {
+    fs.rmSync(dest, { force: true });
+  } catch {
+    // Windows can keep the file locked until this process ends
+    console.error(`⚠️ Delete this file, because it still has private data: ${dest}`);
+  }
+}

@@ -1,14 +1,19 @@
-import { exec } from 'child_process'
+import { execFile } from 'child_process'
 import { promisify } from 'util'
 import fs from 'fs'
+import os from 'os'
 import path from 'path'
 
-const execPromise = promisify(exec)
+const execFilePromise = promisify(execFile)
 
 // Simple in-memory mutex to prevent concurrent file generation/corruption
 let isExporting = false
 
 export default defineEventHandler(async (event) => {
+  if (event.context.userRole !== 'ADMIN') {
+    throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
+  }
+
   // Basic CSRF Protection: Ensure the request came from our own dashboard
   const referer = getHeader(event, 'referer') || ''
   const host = getHeader(event, 'host') || ''
@@ -28,41 +33,27 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  // The file has private data until the script is done, so use a folder that only this user can read
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pawbby-export-'))
+  isExporting = true
+  const cleanUp = () => {
+    fs.rmSync(dir, { recursive: true, force: true })
+    isExporting = false
+  }
+
   try {
-    isExporting = true
-    
-    // 1. Run the anonymization script
-    const { stdout } = await execPromise('node scripts/anonymize.js', {
-      cwd: process.cwd()
-    })
+    const file = path.join(dir, 'share.db')
+    await execFilePromise(process.execPath, ['scripts/anonymize.js', file])
 
-    // 2. Locate the generated share.db
-    let shareDbPath = path.resolve(process.cwd(), 'prisma/share.db')
-    const match = stdout.match(/👉 You can find the safe file here: (.*)/)
-    if (match && match[1]) {
-      shareDbPath = match[1].trim()
-    }
-    
-    if (!fs.existsSync(shareDbPath)) {
-      throw createError({
-        statusCode: 500,
-        statusMessage: 'Failed to generate anonymized database'
-      })
-    }
-
-    // 3. Serve the file for download
     setHeader(event, 'Content-Disposition', 'attachment; filename="pawbby-share.db"')
     setHeader(event, 'Content-Type', 'application/x-sqlite3')
-    
-    const stream = fs.createReadStream(shareDbPath)
-    
-    // Release the lock when the stream finishes or errors out
-    stream.on('close', () => { isExporting = false })
-    stream.on('error', () => { isExporting = false })
-    
+
+    const stream = fs.createReadStream(file)
+    stream.on('close', cleanUp) // When the download finishes or fails
+    event.node.res.on('close', () => stream.destroy()) // Also when the user cancels it
     return sendStream(event, stream)
   } catch (error) {
-    isExporting = false
+    cleanUp()
     console.error('[Anonymize] Error:', error)
     throw createError({
       statusCode: 500,
