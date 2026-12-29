@@ -79,8 +79,9 @@ async function run() {
     }
   });
 
-  // Remove the OpenID Connect settings
+  // Remove the OpenID Connect settings and linked accounts
   await prisma.oidcConfig.deleteMany();
+  await prisma.userIdentity.deleteMany();
 
   // Redact Pet Names
   const pets = await prisma.pet.findMany({

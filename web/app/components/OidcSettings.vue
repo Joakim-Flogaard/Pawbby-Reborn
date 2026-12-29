@@ -8,7 +8,7 @@
         <span class="font-medium text-lg">{{ $t('oidc.title') }}</span>
       </div>
       <div class="flex items-center space-x-2">
-        <span class="text-sm text-pawbby-mutedDark group-hover:text-pawbby-muted transition-colors">{{ config ? $t('settings.configured') : $t('settings.setup') }}</span>
+        <span class="text-sm text-pawbby-mutedDark group-hover:text-pawbby-muted transition-colors">{{ config?.enabled ? $t('settings.enabled') : $t('settings.setup') }}</span>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pawbby-mutedDark group-hover:text-pawbby-muted transition-colors" viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
         </svg>
@@ -20,6 +20,10 @@
         <h3 class="text-xl font-bold text-white mb-2">{{ $t('oidc.title') }}</h3>
         <p class="text-xs text-pawbby-muted mb-6">{{ $t('oidc.description') }}</p>
         <div class="space-y-4">
+          <label class="flex items-center justify-between text-sm text-white/90 cursor-pointer">
+            <span class="font-medium">{{ $t('oidc.enable') }}</span>
+            <input type="checkbox" v-model="form.enabled" class="accent-pawbby-primary w-5 h-5 rounded" />
+          </label>
           <div>
             <label for="oidc-provider-name" class="block text-sm text-pawbby-muted mb-1">{{ $t('oidc.providerName') }}</label>
             <input id="oidc-provider-name" v-model="form.providerName" type="text" placeholder="SSO"
@@ -84,7 +88,7 @@ const isSaving = ref(false)
 const isTesting = ref(false)
 const errorMsg = ref('')
 const successMsg = ref('')
-const form = ref<OidcConfig>({ providerName: '', issuer: '', clientId: '', clientSecret: '', dashboardUrl: '' })
+const form = ref<OidcConfig>({ enabled: false, providerName: '', issuer: '', clientId: '', clientSecret: '', dashboardUrl: '' })
 
 const callbackUrl = computed(() => `${form.value.dashboardUrl.trim().replace(/\/+$/, '')}/api/auth/oidc/callback`)
 
@@ -101,7 +105,7 @@ onMounted(() => {
 
 const openModal = () => {
   form.value = {
-    ...(config.value || { providerName: '', issuer: '', clientId: '', dashboardUrl: window.location.origin }),
+    ...(config.value || { enabled: true, providerName: '', issuer: '', clientId: '', dashboardUrl: window.location.origin }),
     clientSecret: ''
   }
   errorMsg.value = ''

@@ -258,6 +258,20 @@
     "testConnection": "Verbindung testen",
     "testing": "Wird getestet...",
     "testSuccess": "Der Anbieter wurde gefunden.",
-    "saved": "Einstellungen gespeichert."
+    "saved": "Einstellungen gespeichert.",
+    "enable": "Single Sign-On aktivieren",
+    "signInWith": "Mit {provider} anmelden",
+    "link": "Konto verknüpfen",
+    "unlink": "Trennen",
+    "linked": "Verknüpft. Sie können sich damit anmelden.",
+    "notLinked": "Nicht mit Ihrem Konto verknüpft.",
+    "confirmUnlink": "Dieses Konto trennen? Sie können sich weiterhin mit Ihrem Passwort anmelden.",
+    "errors": {
+      "failed": "Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "unavailable": "Der Anbieter ist derzeit nicht erreichbar.",
+      "not_linked": "Dieses Konto ist noch nicht verknüpft. Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie es auf Ihrer Profilseite.",
+      "login_first": "Melden Sie sich zuerst mit Ihrem Passwort an und verknüpfen Sie dann Ihr Konto auf Ihrer Profilseite.",
+      "already_linked": "Dieses Konto ist bereits mit einem anderen Benutzer verknüpft."
+    }
   }
 }

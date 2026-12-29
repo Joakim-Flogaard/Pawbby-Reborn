@@ -20,11 +20,18 @@ export interface User {
 }
 
 export interface OidcConfig {
+  enabled: boolean
   providerName: string
   issuer: string
   clientId: string
   clientSecret?: string // Only sent when saving, never returned
   dashboardUrl: string
+}
+
+export interface OidcLink {
+  hasPassword: boolean
+  provider: { name: string; dashboardUrl: string } | null // null when OIDC is turned off
+  isLinked: boolean
 }
 
 export interface Pet {
@@ -221,6 +228,20 @@ export const useApi = () => {
     await $fetch('/api/oidc/test', { method: 'POST', body: { issuer } })
   }
 
+  const getOidcLink = async (): Promise<OidcLink> => {
+    return await $fetch('/api/oidc/link') as OidcLink
+  }
+
+  /** Returns the provider's URL to open. */
+  const startOidcLink = async (): Promise<string> => {
+    const { url } = await $fetch('/api/oidc/link', { method: 'POST', body: {} }) as any
+    return url
+  }
+
+  const unlinkOidc = async () => {
+    await $fetch('/api/oidc/link', { method: 'DELETE' })
+  }
+
   const getPets = async (): Promise<Pet[]> => {
     return await $fetch('/api/pets') as Pet[]
   }
@@ -338,6 +359,9 @@ export const useApi = () => {
     getOidcConfig,
     updateOidcConfig,
     testOidcProvider,
+    getOidcLink,
+    startOidcLink,
+    unlinkOidc,
     getDevices,
     createDevice,
     updateDevice,

@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { createClient } from '@libsql/client'
 
+export const SESSION_PASSWORD = 'session-password-for-automated-tests'
 const WEB_DIR = path.resolve(import.meta.dirname, '..')
 
 function getFreePort() {
@@ -52,7 +53,7 @@ export async function startApp(t) {
 
   const server = spawn(process.execPath, ['.output/server/index.mjs'], {
     cwd: WEB_DIR,
-    env: { ...process.env, DATABASE_URL: `file:${dbFile}`, HOST: '127.0.0.1', PORT: String(port), DISABLE_UPDATES: 'true' },
+    env: { ...process.env, DATABASE_URL: `file:${dbFile}`, HOST: '127.0.0.1', PORT: String(port), DISABLE_UPDATES: 'true', SESSION_PASSWORD },
     stdio: 'pipe'
   })
   let output = ''

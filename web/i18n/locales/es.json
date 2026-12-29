@@ -258,6 +258,20 @@
     "testConnection": "Probar conexión",
     "testing": "Probando...",
     "testSuccess": "Se encontró el proveedor.",
-    "saved": "Ajustes guardados."
+    "saved": "Ajustes guardados.",
+    "enable": "Activar inicio de sesión único",
+    "signInWith": "Iniciar sesión con {provider}",
+    "link": "Vincular cuenta",
+    "unlink": "Desvincular",
+    "linked": "Vinculada. Puedes usarla para iniciar sesión.",
+    "notLinked": "No vinculada a tu cuenta.",
+    "confirmUnlink": "¿Desvincular esta cuenta? Podrás seguir iniciando sesión con tu contraseña.",
+    "errors": {
+      "failed": "El inicio de sesión ha fallado. Inténtalo de nuevo.",
+      "unavailable": "No se puede contactar con el proveedor en este momento.",
+      "not_linked": "Esta cuenta aún no está vinculada. Inicia sesión con tu contraseña y vincúlala en tu página de perfil.",
+      "login_first": "Primero inicia sesión con tu contraseña y luego vincula tu cuenta en tu página de perfil.",
+      "already_linked": "Esta cuenta ya está vinculada a otro usuario."
+    }
   }
 }

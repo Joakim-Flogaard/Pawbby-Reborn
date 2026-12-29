@@ -129,6 +129,19 @@
       </NuxtLink>
     </div>
 
+    <!-- Single Sign-On -->
+    <div v-if="oidcLink?.provider" class="bg-pawbby-card rounded-2xl p-4 border border-white/5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-medium text-white/90">{{ oidcLink.provider.name }}</h3>
+          <p class="text-xs text-pawbby-muted mt-0.5">{{ oidcLink.isLinked ? $t('oidc.linked') : $t('oidc.notLinked') }}</p>
+        </div>
+        <button v-if="!oidcLink.isLinked" @click="linkOidc" class="text-pawbby-primary hover:text-pawbby-secondary transition-colors text-sm font-medium">{{ $t('oidc.link') }}</button>
+        <button v-else-if="oidcLink.hasPassword" @click="unlinkOidc" class="text-red-400 hover:text-red-300 transition-colors text-sm font-medium">{{ $t('oidc.unlink') }}</button>
+      </div>
+      <p v-if="oidcError" class="text-[#D84C4C] text-xs mt-2">{{ oidcError }}</p>
+    </div>
+
     <!-- GitHub Link Card -->
     <div class="pt-4">
       <a href="https://github.com/larsjarred9/Pawbby-Reborn/" target="_blank"
@@ -317,7 +330,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useApi, type User, type Pet } from '~/composables/useApi'
+import { useApi, type User, type Pet, type OidcLink } from '~/composables/useApi'
 import { version } from '../../package.json'
 import { useAuthState } from '~/composables/useAuthState'
 
@@ -327,9 +340,38 @@ const api = useApi()
 const user = ref<User | null>(null)
 const pets = ref<Pet[]>([])
 
+// Single Sign-On
+const { t } = useI18n()
+const route = useRoute()
+const oidcLink = ref<OidcLink | null>(null)
+const oidcError = ref(['failed', 'already_linked'].includes(String(route.query.sso)) ? t(`oidc.errors.${route.query.sso}`) : '')
+
+const linkOidc = async () => {
+  // The provider returns to the dashboard URL, so linking has to start there too
+  const dashboardUrl = oidcLink.value!.provider!.dashboardUrl
+  if (window.location.origin !== dashboardUrl) {
+    window.location.href = `${dashboardUrl}/profile`
+    return
+  }
+
+  oidcError.value = ''
+  try {
+    window.location.href = await api.startOidcLink()
+  } catch (e) {
+    oidcError.value = t('oidc.errors.unavailable')
+  }
+}
+
+const unlinkOidc = async () => {
+  if (!confirm(t('oidc.confirmUnlink'))) return
+  await api.unlinkOidc()
+  await loadData()
+}
+
 const loadData = async () => {
   user.value = await api.getUser()
   pets.value = await api.getPets()
+  oidcLink.value = await api.getOidcLink()
 }
 
 onMounted(() => {

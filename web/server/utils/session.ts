@@ -12,12 +12,12 @@ export const SESSION_CONFIG = {
 const TEN_YEARS = 60 * 60 * 24 * 365 * 10
 
 /** Log a user in by storing their ID in the session cookie. */
-export async function startSession(event: H3Event, userId: string) {
+export async function startSession(event: H3Event, userId: string, { maxAge = TEN_YEARS, secure = false } = {}) {
   const session = await useSession(event, {
     ...SESSION_CONFIG,
-    cookie: { ...SESSION_CONFIG.cookie, maxAge: TEN_YEARS }
+    cookie: { ...SESSION_CONFIG.cookie, maxAge, secure }
   })
-  await session.update({ userId })
+  await session.update({ userId, expiresAt: Date.now() + maxAge * 1000 })
 }
 
 /**
@@ -27,6 +27,12 @@ export async function startSession(event: H3Event, userId: string) {
 export async function getSessionUser(event: H3Event) {
   const session = await useSession(event, SESSION_CONFIG)
   if (!session.data.userId) return null
+
+  // Sessions from older versions have no expiry date
+  if (session.data.expiresAt && session.data.expiresAt < Date.now()) {
+    await session.clear()
+    return null
+  }
 
   const user = await prisma.user.findUnique({ where: { id: session.data.userId } })
   if (!user) await session.clear()

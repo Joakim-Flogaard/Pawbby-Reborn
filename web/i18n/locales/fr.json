@@ -258,6 +258,20 @@
     "testConnection": "Tester la connexion",
     "testing": "Test en cours...",
     "testSuccess": "Le fournisseur a été trouvé.",
-    "saved": "Paramètres enregistrés."
+    "saved": "Paramètres enregistrés.",
+    "enable": "Activer l'authentification unique",
+    "signInWith": "Se connecter avec {provider}",
+    "link": "Associer le compte",
+    "unlink": "Dissocier",
+    "linked": "Associé. Vous pouvez l'utiliser pour vous connecter.",
+    "notLinked": "Non associé à votre compte.",
+    "confirmUnlink": "Dissocier ce compte ? Vous pourrez toujours vous connecter avec votre mot de passe.",
+    "errors": {
+      "failed": "La connexion a échoué. Veuillez réessayer.",
+      "unavailable": "Le fournisseur est actuellement injoignable.",
+      "not_linked": "Ce compte n'est pas encore associé. Connectez-vous avec votre mot de passe, puis associez-le sur votre page de profil.",
+      "login_first": "Connectez-vous d'abord avec votre mot de passe, puis associez votre compte sur votre page de profil.",
+      "already_linked": "Ce compte est déjà associé à un autre utilisateur."
+    }
   }
 }

@@ -258,6 +258,20 @@
     "testConnection": "Prova connessione",
     "testing": "Prova in corso...",
     "testSuccess": "Il provider è stato trovato.",
-    "saved": "Impostazioni salvate."
+    "saved": "Impostazioni salvate.",
+    "enable": "Attiva Single Sign-On",
+    "signInWith": "Accedi con {provider}",
+    "link": "Collega account",
+    "unlink": "Scollega",
+    "linked": "Collegato. Puoi usarlo per accedere.",
+    "notLinked": "Non collegato al tuo account.",
+    "confirmUnlink": "Scollegare questo account? Potrai ancora accedere con la tua password.",
+    "errors": {
+      "failed": "Accesso non riuscito. Riprova.",
+      "unavailable": "Il provider non è raggiungibile al momento.",
+      "not_linked": "Questo account non è ancora collegato. Accedi con la tua password, poi collegalo nella pagina del profilo.",
+      "login_first": "Accedi prima con la tua password, poi collega il tuo account nella pagina del profilo.",
+      "already_linked": "Questo account è già collegato a un altro utente."
+    }
   }
 }
