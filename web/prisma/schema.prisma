@@ -42,6 +42,21 @@ model User {
   mqttBaseTopic         String?  @default("pawbby")
 }
 
+// Single row (id 1) with the OpenID Connect settings
+model OidcConfig {
+  id              Int     @id @default(1)
+  enabled         Boolean @default(false)
+  providerName    String  @default("SSO")
+  issuer          String
+  clientId        String
+  clientSecret    String
+  dashboardUrl    String  // Origin users open, e.g. "https://pawbby.example.com"
+  autoCreateUsers Boolean @default(false)
+  groupsClaim     String  @default("groups")
+  adminGroup      String?
+  allowedGroup    String?
+}
+
 model Pet {
   id          String   @id @default(cuid())
   name        String

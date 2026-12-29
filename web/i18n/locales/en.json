@@ -242,5 +242,22 @@
       "sufficient": "Sufficient",
       "low": "Low Litter"
     }
+  },
+  "oidc": {
+    "title": "Single Sign-On (OIDC)",
+    "description": "Let users log in with your own identity provider, such as Authentik, Authelia or Keycloak.",
+    "providerName": "Provider Name",
+    "issuer": "Issuer URL",
+    "insecureIssuer": "This address does not use HTTPS. Only use it on a network you trust.",
+    "clientId": "Client ID",
+    "clientSecret": "Client Secret",
+    "clientSecretSaved": "Saved. Leave empty to keep it.",
+    "dashboardUrl": "Dashboard URL",
+    "dashboardUrlHint": "The address you use to open this dashboard.",
+    "callbackUrl": "Callback URL (add this to your provider)",
+    "testConnection": "Test Connection",
+    "testing": "Testing...",
+    "testSuccess": "The provider was found.",
+    "saved": "Settings saved."
   }
 }

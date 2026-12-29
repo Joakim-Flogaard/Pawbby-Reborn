@@ -242,5 +242,22 @@
       "sufficient": "Sufficiente",
       "low": "Lettiera quasi esaurita"
     }
+  },
+  "oidc": {
+    "title": "Single Sign-On (OIDC)",
+    "description": "Consenti agli utenti di accedere con il tuo provider di identità, ad esempio Authentik, Authelia o Keycloak.",
+    "providerName": "Nome del provider",
+    "issuer": "URL dell'emittente (issuer)",
+    "insecureIssuer": "Questo indirizzo non usa HTTPS. Usalo solo su una rete attendibile.",
+    "clientId": "ID client",
+    "clientSecret": "Segreto client",
+    "clientSecretSaved": "Salvato. Lascia vuoto per mantenerlo.",
+    "dashboardUrl": "URL della dashboard",
+    "dashboardUrlHint": "L'indirizzo che usi per aprire questa dashboard.",
+    "callbackUrl": "URL di callback (da aggiungere nel provider)",
+    "testConnection": "Prova connessione",
+    "testing": "Prova in corso...",
+    "testSuccess": "Il provider è stato trovato.",
+    "saved": "Impostazioni salvate."
   }
 }

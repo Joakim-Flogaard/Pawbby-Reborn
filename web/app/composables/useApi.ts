@@ -19,6 +19,14 @@ export interface User {
   mqttBaseTopic?: string
 }
 
+export interface OidcConfig {
+  providerName: string
+  issuer: string
+  clientId: string
+  clientSecret?: string // Only sent when saving, never returned
+  dashboardUrl: string
+}
+
 export interface Pet {
   id?: string
   name: string
@@ -200,6 +208,19 @@ export const useApi = () => {
     return await $fetch('/api/users', { method: 'POST', body: userData })
   }
 
+  const getOidcConfig = async (): Promise<OidcConfig | null> => {
+    const { config } = await $fetch('/api/oidc/config') as any
+    return config
+  }
+
+  const updateOidcConfig = async (config: OidcConfig) => {
+    await $fetch('/api/oidc/config', { method: 'POST', body: config })
+  }
+
+  const testOidcProvider = async (issuer: string) => {
+    await $fetch('/api/oidc/test', { method: 'POST', body: { issuer } })
+  }
+
   const getPets = async (): Promise<Pet[]> => {
     return await $fetch('/api/pets') as Pet[]
   }
@@ -314,6 +335,9 @@ export const useApi = () => {
     addUser,
     generateApiKey,
     updateUser,
+    getOidcConfig,
+    updateOidcConfig,
+    testOidcProvider,
     getDevices,
     createDevice,
     updateDevice,

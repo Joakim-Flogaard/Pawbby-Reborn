@@ -242,5 +242,22 @@
       "sufficient": "Suficiente",
       "low": "Arena baja"
     }
+  },
+  "oidc": {
+    "title": "Inicio de sesión único (OIDC)",
+    "description": "Permite que los usuarios inicien sesión con tu propio proveedor de identidad, como Authentik, Authelia o Keycloak.",
+    "providerName": "Nombre del proveedor",
+    "issuer": "URL del emisor (issuer)",
+    "insecureIssuer": "Esta dirección no usa HTTPS. Úsala solo en una red de confianza.",
+    "clientId": "ID de cliente",
+    "clientSecret": "Secreto de cliente",
+    "clientSecretSaved": "Guardado. Déjalo vacío para conservarlo.",
+    "dashboardUrl": "URL del panel",
+    "dashboardUrlHint": "La dirección que usas para abrir este panel.",
+    "callbackUrl": "URL de retorno (añádela en tu proveedor)",
+    "testConnection": "Probar conexión",
+    "testing": "Probando...",
+    "testSuccess": "Se encontró el proveedor.",
+    "saved": "Ajustes guardados."
   }
 }

@@ -242,5 +242,22 @@
       "sufficient": "Ausreichend",
       "low": "Wenig Streu"
     }
+  },
+  "oidc": {
+    "title": "Single Sign-On (OIDC)",
+    "description": "Benutzer können sich über Ihren eigenen Identitätsanbieter anmelden, z. B. Authentik, Authelia oder Keycloak.",
+    "providerName": "Name des Anbieters",
+    "issuer": "Issuer-URL",
+    "insecureIssuer": "Diese Adresse verwendet kein HTTPS. Nutzen Sie sie nur in einem vertrauenswürdigen Netzwerk.",
+    "clientId": "Client-ID",
+    "clientSecret": "Client-Secret",
+    "clientSecretSaved": "Gespeichert. Leer lassen, um es zu behalten.",
+    "dashboardUrl": "Dashboard-URL",
+    "dashboardUrlHint": "Die Adresse, unter der Sie dieses Dashboard öffnen.",
+    "callbackUrl": "Callback-URL (beim Anbieter eintragen)",
+    "testConnection": "Verbindung testen",
+    "testing": "Wird getestet...",
+    "testSuccess": "Der Anbieter wurde gefunden.",
+    "saved": "Einstellungen gespeichert."
   }
 }
