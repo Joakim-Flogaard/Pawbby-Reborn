@@ -33,6 +33,7 @@ export async function startProvider(t) {
         jwks_uri: `${provider.issuer}/jwks`,
         userinfo_endpoint: provider.userInfo && `${provider.issuer}/userinfo`,
         token_endpoint_auth_methods_supported: provider.authMethods,
+        scopes_supported: provider.scopes,
         response_types_supported: ['code'],
         subject_types_supported: ['public'],
         id_token_signing_alg_values_supported: ['RS256']

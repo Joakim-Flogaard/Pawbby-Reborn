@@ -120,8 +120,8 @@ const confirmDelete = async (userToDelete: User) => {
         await api.deleteUser(userToDelete.id)
         await loadUsers()
       }
-    } catch (e) {
-      alert('Failed to delete user')
+    } catch (e: any) {
+      alert(e.data?.statusMessage || 'Failed to delete user')
     }
   }
 }

@@ -63,6 +63,24 @@
             <input type="checkbox" v-model="form.autoCreateUsers" class="accent-pawbby-primary w-5 h-5 rounded shrink-0" />
           </label>
 
+          <div>
+            <label for="oidc-admin-group" class="block text-sm text-pawbby-muted mb-1">{{ $t('oidc.adminGroup') }}</label>
+            <input id="oidc-admin-group" v-model="form.adminGroup" type="text"
+              class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
+            <p class="text-xs text-pawbby-muted mt-1">{{ $t('oidc.adminGroupHint') }}</p>
+          </div>
+          <div>
+            <label for="oidc-allowed-group" class="block text-sm text-pawbby-muted mb-1">{{ $t('oidc.allowedGroup') }}</label>
+            <input id="oidc-allowed-group" v-model="form.allowedGroup" type="text"
+              class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
+            <p class="text-xs text-pawbby-muted mt-1">{{ $t('oidc.allowedGroupHint') }}</p>
+          </div>
+          <div>
+            <label for="oidc-groups-claim" class="block text-sm text-pawbby-muted mb-1">{{ $t('oidc.groupsClaim') }}</label>
+            <input id="oidc-groups-claim" v-model="form.groupsClaim" type="text" placeholder="groups"
+              class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
+          </div>
+
           <button type="button" @click="testConnection" :disabled="isTesting || !form.issuer"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
             {{ isTesting ? $t('oidc.testing') : $t('oidc.testConnection') }}
@@ -95,7 +113,19 @@ const isSaving = ref(false)
 const isTesting = ref(false)
 const errorMsg = ref('')
 const successMsg = ref('')
-const form = ref<OidcConfig>({ enabled: false, providerName: '', issuer: '', clientId: '', clientSecret: '', dashboardUrl: '', autoCreateUsers: true })
+const EMPTY_CONFIG: OidcConfig = {
+  enabled: true,
+  providerName: '',
+  issuer: '',
+  clientId: '',
+  clientSecret: '',
+  dashboardUrl: '',
+  autoCreateUsers: true,
+  groupsClaim: '',
+  adminGroup: '',
+  allowedGroup: ''
+}
+const form = ref<OidcConfig>({ ...EMPTY_CONFIG })
 
 const callbackUrl = computed(() => `${form.value.dashboardUrl.trim().replace(/\/+$/, '')}/api/auth/oidc/callback`)
 
@@ -112,7 +142,7 @@ onMounted(() => {
 
 const openModal = () => {
   form.value = {
-    ...(config.value || { enabled: true, providerName: '', issuer: '', clientId: '', dashboardUrl: window.location.origin, autoCreateUsers: true }),
+    ...(config.value || { ...EMPTY_CONFIG, dashboardUrl: window.location.origin }),
     clientSecret: ''
   }
   errorMsg.value = ''

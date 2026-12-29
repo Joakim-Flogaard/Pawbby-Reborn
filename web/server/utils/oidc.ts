@@ -97,9 +97,12 @@ export async function startProviderLogin(event: H3Event, config: OidcConfig, lin
     secure: config.dashboardUrl.startsWith('https:')
   })
 
+  // Some providers only send the groups when asked, and refuse the request when this client may not
+  const needsGroupsScope = (config.adminGroup || config.allowedGroup) && server.serverMetadata().scopes_supported?.includes('groups')
+
   return client.buildAuthorizationUrl(server, {
     redirect_uri: getCallbackUrl(config),
-    scope: 'openid profile email',
+    scope: needsGroupsScope ? 'openid profile email groups' : 'openid profile email',
     state: login.state,
     nonce: login.nonce,
     code_challenge: await client.calculatePKCECodeChallenge(login.codeVerifier),

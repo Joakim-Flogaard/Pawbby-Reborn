@@ -273,9 +273,15 @@
       "login_first": "Primero inicia sesión con tu contraseña y luego vincula tu cuenta en tu página de perfil.",
       "already_linked": "Esta cuenta ya está vinculada a otro usuario.",
       "no_email": "Tu proveedor no envió una dirección de correo, necesaria para crear una cuenta.",
-      "email_exists": "Ya existe una cuenta con tu correo. Inicia sesión con tu contraseña y vincúlala en tu página de perfil."
+      "email_exists": "Ya existe una cuenta con tu correo. Inicia sesión con tu contraseña y vincúlala en tu página de perfil.",
+      "not_allowed": "No tienes acceso. Pide a tu administrador que te añada al grupo correcto."
     },
     "autoCreateUsers": "Crear cuentas de usuario automáticamente",
-    "autoCreateUsersHint": "Todos los que tengan permiso para iniciar sesión con tu proveedor obtienen una cuenta aquí. Desactívalo si no confías en todos ellos."
+    "autoCreateUsersHint": "Todos los que tengan permiso para iniciar sesión con tu proveedor obtienen una cuenta aquí. Desactívalo si no confías en todos ellos.",
+    "adminGroup": "Grupo de administradores (opcional)",
+    "adminGroupHint": "Los miembros son administradores; los demás usuarios, no. Se actualiza en cada inicio de sesión. La primera cuenta siempre es administradora.",
+    "allowedGroup": "Grupo permitido (opcional)",
+    "allowedGroupHint": "Solo los miembros de este grupo y del grupo de administradores pueden iniciar sesión con el proveedor.",
+    "groupsClaim": "Claim de grupos"
   }
 }
