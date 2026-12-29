@@ -1,8 +1,27 @@
+import crypto from 'node:crypto'
+import fs from 'node:fs'
 import type { H3Event } from 'h3'
 import prisma from './prisma'
 
+/** Get the secret that signs the sessions. It is created once and stored next to the database. */
+function getSessionPassword(): string {
+  if (process.env.SESSION_PASSWORD) return process.env.SESSION_PASSWORD
+
+  const file = `${(process.env.DATABASE_URL || 'file:./dev.db').replace(/^file:/, '')}.session-secret`
+  try {
+    if (!fs.existsSync(file)) fs.writeFileSync(file, crypto.randomBytes(32).toString('hex'), { mode: 0o600 })
+    const password = fs.readFileSync(file, 'utf8').trim()
+    if (password.length >= 32) return password
+    console.error(`[Session] ${file} is too short. Delete it to create a new one.`)
+  } catch (e) {
+    console.error(`[Session] Could not store the session secret in ${file}:`, e)
+  }
+  console.error('[Session] Everyone has to log in again after the next restart.')
+  return crypto.randomBytes(32).toString('hex')
+}
+
 export const SESSION_CONFIG = {
-  password: process.env.SESSION_PASSWORD || 'pawbby-reborn-local-secret-32-chars!',
+  password: getSessionPassword(),
   cookie: {
     secure: false,
     sameSite: 'lax' as const // Do not send the session along with requests from other websites

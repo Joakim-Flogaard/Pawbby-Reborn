@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
 import { suite, test } from 'node:test'
+import { defaults, seal } from 'iron-webcrypto'
 import { ADMIN, createBrowser, registerAdmin, startApp } from './helpers.js'
 
 suite('auth', { concurrency: true }, () => {
@@ -19,6 +22,28 @@ suite('auth', { concurrency: true }, () => {
 
     await browser.request('/api/auth/logout', { method: 'POST' })
     assert.equal((await browser.request('/api/pets')).status, 401)
+  })
+
+  test('every installation signs sessions with its own secret', async (t) => {
+    const app = await startApp(t, { SESSION_PASSWORD: '' })
+    const admin = await registerAdmin(app)
+    assert.equal((await admin.request('/api/pets')).status, 200)
+
+    const { rows } = await app.db.execute('SELECT id FROM User')
+    const forgeSession = async (secret) => {
+      const session = { id: crypto.randomUUID(), createdAt: Date.now(), data: { userId: rows[0].id } }
+      const cookie = `h3=${await seal(crypto.webcrypto, session, secret, defaults)}`
+      return (await fetch(`${app.url}/api/pets`, { headers: { cookie } })).status
+    }
+    const secret = fs.readFileSync(`${app.dbFile}.session-secret`, 'utf8')
+    assert.match(secret, /^[0-9a-f]{64}$/)
+    assert.equal(await forgeSession(secret), 200) // Proves that this test forges sessions correctly
+    assert.equal(await forgeSession('pawbby-reborn-local-secret-32-chars!'), 401) // Used by older versions
+
+    // Users stay logged in after a restart
+    const restarted = await startApp(t, { SESSION_PASSWORD: '', DATABASE_URL: `file:${app.dbFile}` })
+    const cookie = [...admin.cookies].map(([name, value]) => `${name}=${value}`).join('; ')
+    assert.equal((await fetch(`${restarted.url}/api/pets`, { headers: { cookie } })).status, 200)
   })
 
   test('role changes and deleted accounts take effect without a new login', async (t) => {
