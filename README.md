@@ -24,6 +24,11 @@ Say goodbye to slow app loading times, server outages, and data privacy concerns
 
 ---
 
+> [!NOTE]
+> This is a continuation of [larsjarred9/Pawbby-Reborn](https://github.com/larsjarred9/Pawbby-Reborn), with its own releases, Docker image and Home Assistant add-on.
+> The PM2, Docker and NPM guides are still in the original wiki: use this repository's URL with the `release` branch (`git clone -b release ...`) and the image `ghcr.io/joakim-flogaard/pawbby-reborn` instead of the ones shown there.
+> The Umbrel app still installs the original version.
+
 ## 🛠️ Setup & Installation
 
 To run Pawbby Reborn, you will need a device that stays powered on 24/7 on your home network. A **Raspberry Pi**, an old laptop, or a home server (like a Synology NAS or Unraid) is perfect!
@@ -33,7 +38,7 @@ There are three primary ways to run the dashboard. Choose the one that best fits
 | Method                | Guide                                                                                             | Use Case                                                    | Pros                                                                                              | Cons                                                                                     |
 | :-------------------- | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------- | :------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------- |
 | **PM2**               | [📖 Read Guide](https://github.com/larsjarred9/Pawbby-Reborn/wiki/PM2-Deployment-\(Recommended\)) | Best for most users, Raspberry Pi, or direct Linux installs | ⚡ Very lightweight<br>✨ Full support for 1-Click Updates<br>🔄 Restarts automatically on reboot | ℹ️ Requires installing PM2 globally                                                      |
-| **Home Assistant**    | [📖 Read Guide](https://github.com/larsjarred9/Pawbby-Reborn/wiki/Home-Assistant-Add%E2%80%90on) | Best for Home Assistant OS users                            | 🏠 Natively integrated<br>🔄 1-click install & updates<br>🛡️ Bulletproof data persistence        | ℹ️ Requires Home Assistant OS                                                            |
+| **Home Assistant**    | [📖 Read Guide](https://github.com/Joakim-Flogaard/Pawbby-Reborn-HA#readme) | Best for Home Assistant OS users                            | 🏠 Natively integrated<br>🔄 1-click install & updates<br>🛡️ Bulletproof data persistence        | ℹ️ Requires Home Assistant OS                                                            |
 | **Umbrel**            | [📦 Umbrel App Store](https://github.com/larsjarred9/Pawbby-Reborn-Umbrel)                       | Best for users running an Umbrel Home or UmbrelOS NAS       | ☂️ One-click install from Umbrel App Store<br>🔒 Sandboxed & managed<br>🔄 Automatic updates      | ℹ️ Requires an UmbrelOS device/server                                                   |
 | **Docker**            | [📖 Read Guide](https://github.com/larsjarred9/Pawbby-Reborn/wiki/Docker-Deployment-\(Advanced\)) | Best for advanced users with Synology or Unraid servers     | 🐳 Cleanest installation<br>📦 Keeps dependencies isolated<br>🔄 Restarts automatically on reboot | ❌ 1-Click Update feature disabled (requires manual `docker compose pull` instead)       |
 | **NPM (Dev)**         | [📖 Read Guide](https://github.com/larsjarred9/Pawbby-Reborn/wiki/NPM-Setup-\(Development\))      | Best for testing and development                            | 🛠️ Hot Module Replacement (HMR)<br>🚀 Instant feedback when coding                                | 🛑 Shuts down when terminal closes<br>🛑 Not suitable for 24/7 background usage          |
