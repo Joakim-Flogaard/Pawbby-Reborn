@@ -80,7 +80,7 @@ suite('oidc login', { concurrency: true }, () => {
     assert.equal((await createBrowser(app.url).request('/api/oidc/link', { method: 'POST', body: {} })).status, 401)
 
     const callbackUrl = await getCallbackUrl(admin, LINK)
-    await admin.request('/api/auth/logout', { method: 'POST' })
+    await admin.request('/api/auth/logout', { method: 'POST', body: {} })
     assert.equal((await admin.request(callbackUrl)).location, '/login?sso=login_first')
     assert.equal((await admin.request('/api/pets')).status, 401)
   })

@@ -17,7 +17,7 @@ suite('auth', { concurrency: true }, () => {
     assert.equal((await browser.request('/api/pets')).status, 200)
     assert.equal((await browser.request('/api/auth/status')).data.isAdmin, true)
 
-    await browser.request('/api/auth/logout', { method: 'POST' })
+    await browser.request('/api/auth/logout', { method: 'POST', body: {} })
     assert.equal((await browser.request('/api/pets')).status, 401)
   })
 

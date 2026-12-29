@@ -49,6 +49,41 @@ suite('access', { concurrency: true }, () => {
     assert.equal((await admin.request('/api/webhook/test', { method: 'POST', body: {} })).status, 400)
   })
 
+  test('another website cannot make changes with the session of an admin', async (t) => {
+    const { app, admin } = await startAppWithUsers(t)
+    const cookie = [...admin.cookies].map(([name, value]) => `${name}=${value}`).join('; ')
+    const newUser = { name: 'New', email: 'new@example.com', password: 'new-password' }
+    for (const [path, method, body] of [
+      ['/api/users', 'POST', newUser],
+      ['/api/auth/setup', 'POST', newUser],
+      ['/api/auth/api-key', 'POST', {}],
+      ['/api/settings', 'POST', { user: { mqttHost: 'attacker.example.com' } }],
+      ['/api/devices', 'PUT', { id: 'box', name: 'Changed' }]
+    ]) {
+      // What a browser can send to another website without asking for permission
+      for (const contentType of [undefined, 'text/plain', 'application/x-www-form-urlencoded', 'multipart/form-data']) {
+        const { status } = await fetch(app.url + path, {
+          method,
+          headers: { cookie, ...(contentType && { 'content-type': contentType }) },
+          body: new TextEncoder().encode(JSON.stringify(body))
+        })
+        assert.equal(status, 415, `${path} ${contentType}`)
+      }
+    }
+    const { rows } = await app.db.execute('SELECT mqttHost, apiKey FROM User')
+    assert.equal(rows.length, 2)
+    for (const { mqttHost, apiKey } of rows) assert.deepEqual([mqttHost, apiKey], [null, null])
+  })
+
+  test('the external API only needs its key', async (t) => {
+    const { app, admin } = await startAppWithUsers(t)
+    const { data } = await admin.request('/api/auth/api-key', { method: 'POST', body: {} })
+    const send = (key) => fetch(`${app.url}/api/external/action`, { method: 'POST', headers: { authorization: `Bearer ${key}` } })
+    assert.equal((await send('wrong')).status, 401)
+    assert.notEqual((await send(data.apiKey)).status, 401)
+    assert.notEqual((await send(data.apiKey)).status, 415)
+  })
+
   test('only admins see the keys of the litter box', async (t) => {
     const { app, admin, member } = await startAppWithUsers(t)
     const reset = { method: 'PUT', body: { id: 'box', deodorizerDuration: 60 } }

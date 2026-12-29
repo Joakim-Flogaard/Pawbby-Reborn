@@ -192,7 +192,7 @@ export const useApi = () => {
   }
 
   const generateApiKey = async (): Promise<string> => {
-    const { apiKey } = await $fetch('/api/auth/api-key', { method: 'POST' }) as any
+    const { apiKey } = await $fetch('/api/auth/api-key', { method: 'POST', body: {} }) as any
     return apiKey
   }
 

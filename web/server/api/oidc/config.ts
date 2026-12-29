@@ -1,5 +1,4 @@
 import prisma from '../../utils/prisma'
-import { requireJsonRequest } from '../../utils/csrf'
 import { parseHttpUrl } from '../../utils/oidc'
 
 export default defineEventHandler(async (event) => {
@@ -18,7 +17,6 @@ export default defineEventHandler(async (event) => {
   }
 
   if (event.method === 'POST') {
-    requireJsonRequest(event)
     const body = await readBody(event)
     const issuer = parseHttpUrl(body.issuer, 'Issuer URL').href
 

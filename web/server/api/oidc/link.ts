@@ -1,5 +1,4 @@
 import prisma from '../../utils/prisma'
-import { requireJsonRequest } from '../../utils/csrf'
 import { findEnabledOidcConfig, getOidcConfig, startProviderLogin } from '../../utils/oidc'
 
 // The logged-in user's own link to the provider
@@ -18,7 +17,6 @@ export default defineEventHandler(async (event) => {
 
   if (event.method === 'POST') {
     // Returns the URL to open. /api/auth/oidc/callback saves the link when the user comes back.
-    requireJsonRequest(event)
     return { url: await startProviderLogin(event, await getOidcConfig(), user.id) }
   }
 
