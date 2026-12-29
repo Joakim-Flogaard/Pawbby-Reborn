@@ -37,7 +37,7 @@ if [ -n "$(git status --porcelain)" ]; then
     echo "⚠️ Local git changes detected. Stashing changes to allow clean pull..."
     git stash
 fi
-git pull origin main
+git pull origin release
 
 # 2. Navigate to web app
 cd web || { echo "❌ Failed to enter 'web' directory"; exit 1; }

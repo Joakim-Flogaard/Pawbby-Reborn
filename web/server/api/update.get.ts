@@ -17,7 +17,7 @@ export default defineCachedEventHandler(async (event) => {
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), 5000)
     
-    const response = await fetch('https://api.github.com/repos/larsjarred9/Pawbby-Reborn/releases/latest', {
+    const response = await fetch('https://api.github.com/repos/Joakim-Flogaard/Pawbby-Reborn/releases/latest', {
       signal: controller.signal,
       headers: {
         'User-Agent': 'Pawbby-Reborn-Local-Server',

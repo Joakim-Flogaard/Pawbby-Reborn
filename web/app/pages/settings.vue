@@ -293,7 +293,7 @@
             automatically refresh when complete.</span>
           <span v-else-if="updatesDisabled">A new version of the dashboard is available! However, automatic updates are
             disabled in your environment. Please run the upgrade commands manually. <br><br><a
-              href="https://github.com/larsjarred9/Pawbby-Reborn/#-updating-to-the-latest-version" target="_blank"
+              href="https://github.com/Joakim-Flogaard/Pawbby-Reborn/#-updating-to-the-latest-version" target="_blank"
               class="text-white hover:text-white/80 underline font-bold transition-colors">View Upgrade
               Instructions</a></span>
           <span v-else>A new version of the dashboard is available! Would you like to automatically download and install
