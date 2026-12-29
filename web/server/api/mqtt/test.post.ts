@@ -3,6 +3,10 @@ import mqtt from 'mqtt'
 // Attempts a short-lived connection to the configured broker so the user can verify
 // their settings from the dashboard. Session-authed (not under /api/external).
 export default defineEventHandler(async (event) => {
+  if (event.context.userRole !== 'ADMIN') {
+    throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
+  }
+
   const body = await readBody(event)
   const { mqttHost, mqttPort, mqttUsername, mqttPassword } = body || {}
 

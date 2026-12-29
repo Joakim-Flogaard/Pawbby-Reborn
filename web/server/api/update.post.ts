@@ -3,6 +3,10 @@ import path from 'path'
 import fs from 'fs'
 
 export default defineEventHandler(async (event) => {
+  if (event.context.userRole !== 'ADMIN') {
+    throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
+  }
+
   // Guard against environments where updates should not run (e.g. Docker)
   if (process.env.DISABLE_UPDATES === 'true') {
     throw createError({ statusCode: 403, statusMessage: 'Updates are disabled on this instance' })

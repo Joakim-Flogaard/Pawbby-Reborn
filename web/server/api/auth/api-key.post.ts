@@ -1,7 +1,13 @@
 import crypto from 'crypto'
 import prisma from '../../utils/prisma'
+import { getSessionUser } from '../../utils/session'
 
 export default defineEventHandler(async (event) => {
+  // The login check in the middleware does not cover /api/auth/
+  if ((await getSessionUser(event))?.role !== 'ADMIN') {
+    throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
+  }
+
   // Find the primary user
   const user = await prisma.user.findFirst()
   

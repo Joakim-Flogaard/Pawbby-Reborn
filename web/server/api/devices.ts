@@ -1,8 +1,16 @@
 import prisma from "../utils/prisma";
+import type { Device } from "@prisma/client";
 import { computeDeviceState } from "../utils/deviceState";
+
+/** Only admins get the keys of the litter box, and nobody gets the Tuya secret back. */
+function hideSecrets({ localKey, tuyaClientId, tuyaClientSecret, ...device }: Device, isAdmin: boolean) {
+  if (!isAdmin) return device;
+  return { ...device, localKey, tuyaClientId, tuyaClientSecret: tuyaClientSecret ? "********" : null };
+}
 
 export default defineEventHandler(async (event) => {
   const method = getMethod(event);
+  const isAdmin = event.context.userRole === "ADMIN";
 
   if (method === "GET") {
     const devices = await prisma.device.findMany();
@@ -10,8 +18,7 @@ export default defineEventHandler(async (event) => {
       devices.map(async (d) => {
         const state = await computeDeviceState(d);
         return {
-          ...d,
-          tuyaClientSecret: d.tuyaClientSecret ? '********' : null,
+          ...hideSecrets(d, isAdmin),
           ...state,
         };
       }),
@@ -45,7 +52,7 @@ export default defineEventHandler(async (event) => {
     await nitro.hooks.callHook("tuya:restart" as any);
     await nitro.hooks.callHook("mqtt:refresh" as any);
 
-    return { device };
+    return { device: hideSecrets(device, isAdmin) };
   }
 
   if (method === "PUT") {
@@ -88,7 +95,7 @@ export default defineEventHandler(async (event) => {
     await nitro.hooks.callHook("tuya:restart" as any);
     await nitro.hooks.callHook("mqtt:refresh" as any);
 
-    return { device };
+    return { device: hideSecrets(device, isAdmin) };
   }
 
   if (method === "DELETE") {

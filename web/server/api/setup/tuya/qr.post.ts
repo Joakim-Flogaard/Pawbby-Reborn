@@ -1,6 +1,10 @@
 import { mintTuyaQrToken } from '../../../utils/tuyaSharing'
 
 export default defineEventHandler(async (event) => {
+  if (event.context.userRole !== 'ADMIN') {
+    throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
+  }
+
   const body = await readBody(event)
   const userCode = body?.userCode
 

@@ -1,7 +1,7 @@
 import { getSessionUser } from '../utils/session'
 
 export default defineEventHandler(async (event) => {
-  // 1. Always allow auth endpoints (login, setup, logout)
+  // 1. Always allow auth endpoints (login, setup, logout). They check the session themselves when needed.
   if (event.path.startsWith('/api/auth/')) {
     return
   }
@@ -11,13 +11,7 @@ export default defineEventHandler(async (event) => {
     return
   }
   
-  // 3. We allow the Tuya update webhook from the device to pass through if it exists.
-  // We already have webhook validation in those routes.
-  if (event.path.startsWith('/api/webhook/')) {
-    return
-  }
-
-  // 4. The external API (Home Assistant & other integrations) authenticates with a
+  // 3. The external API (Home Assistant & other integrations) authenticates with a
   // Bearer API key inside each handler, not the dashboard session cookie. Let it
   // through here so that Bearer check can actually run.
   if (event.path.startsWith('/api/external/')) {
