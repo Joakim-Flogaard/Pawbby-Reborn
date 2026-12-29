@@ -1,13 +1,10 @@
+import { SESSION_CONFIG } from '../../utils/session'
+
 export default defineEventHandler(async (event) => {
-  const sessionConfig = {
-    password: process.env.SESSION_PASSWORD || 'pawbby-reborn-local-secret-32-chars!',
-    cookie: {
-      maxAge: 0, // Expire immediately
-      secure: false
-    }
-  }
-  
-  const session = await useSession(event, sessionConfig)
+  const session = await useSession(event, {
+    ...SESSION_CONFIG,
+    cookie: { ...SESSION_CONFIG.cookie, maxAge: 0 } // Expire immediately
+  })
   await session.clear()
 
   return { success: true }

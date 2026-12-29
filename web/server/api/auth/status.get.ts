@@ -1,23 +1,14 @@
 import prisma from '../../utils/prisma'
+import { anyUserHasPassword } from '../../utils/auth'
+import { getSessionUser } from '../../utils/session'
 
 export default defineEventHandler(async (event) => {
-  // Check if session exists
-  const sessionConfig = {
-    password: process.env.SESSION_PASSWORD || 'pawbby-reborn-local-secret-32-chars!',
-  }
-  const session = await useSession(event, sessionConfig)
-
-  // Verify that the session user actually exists in the DB
-  let sessionUser = null
-  if (session.data.userId) {
-    sessionUser = await prisma.user.findUnique({ where: { id: session.data.userId } })
-    if (!sessionUser) {
-      await session.clear()
-    }
-  }
+  // Check if the session exists and its user is still in the DB
+  const sessionUser = await getSessionUser(event)
 
   // Check if any user exists in the DB
   const firstUser = await prisma.user.findFirst()
+  const hasPassword = await anyUserHasPassword()
 
   const isAuthenticated = !!sessionUser
   const isAdmin = sessionUser?.role === 'ADMIN'
@@ -26,8 +17,8 @@ export default defineEventHandler(async (event) => {
     isAuthenticated,
     isAdmin,
     hasUser: !!firstUser,
-    hasPassword: !!firstUser?.passwordHash,
-    legacyName: firstUser && !firstUser.passwordHash ? firstUser.name : null,
-    legacyEmail: firstUser && !firstUser.passwordHash ? firstUser.email : null
+    hasPassword,
+    legacyName: firstUser && !hasPassword ? firstUser.name : null,
+    legacyEmail: firstUser && !hasPassword ? firstUser.email : null
   }
 })

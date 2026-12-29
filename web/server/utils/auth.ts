@@ -1,4 +1,10 @@
 import crypto from 'crypto'
+import prisma from './prisma'
+
+/** False only before setup and when upgrading from a version without passwords. */
+export async function anyUserHasPassword(): Promise<boolean> {
+  return !!(await prisma.user.findFirst({ where: { passwordHash: { not: null } } }))
+}
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex')
