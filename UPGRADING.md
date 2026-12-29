@@ -2,6 +2,12 @@
 
 Pawbby Reborn version `0.4.0` introduces **Authentication and Local Admin Accounts** to secure your dashboard. Because of these fundamental changes, there are a few things you need to know depending on which version you are upgrading from.
 
+## Upgrading to v1.2.0
+
+Everyone has to log in again once after this upgrade. Sessions are now signed with a random secret that belongs to your installation, instead of one that was the same everywhere.
+
+The secret is stored next to the database, in a file that ends in `.session-secret`. Keep it private. To use your own secret, set `SESSION_PASSWORD` to a random text of at least 32 characters.
+
 ## 1. Upgrading from v0.3.0 to v0.4.0
 
 Version `0.4.0` can be upgraded seamlessly via the 1-Click Update button on your dashboard. 
