@@ -271,7 +271,11 @@
       "unavailable": "De provider is nu niet bereikbaar.",
       "not_linked": "Dit account is nog niet gekoppeld. Log in met je wachtwoord en koppel het op je profielpagina.",
       "login_first": "Log eerst in met je wachtwoord en koppel daarna je account op je profielpagina.",
-      "already_linked": "Dit account is al gekoppeld aan een andere gebruiker."
-    }
+      "already_linked": "Dit account is al gekoppeld aan een andere gebruiker.",
+      "no_email": "Je provider heeft geen e-mailadres gestuurd. Dat is nodig om een account aan te maken.",
+      "email_exists": "Er bestaat al een account met je e-mailadres. Log in met je wachtwoord en koppel het op je profielpagina."
+    },
+    "autoCreateUsers": "Gebruikersaccounts automatisch aanmaken",
+    "autoCreateUsersHint": "Iedereen die met je provider mag inloggen, krijgt hier een account. Zet dit uit als je niet iedereen vertrouwt."
   }
 }

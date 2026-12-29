@@ -12,8 +12,9 @@ function signJwt(claims, key) {
 
 /**
  * Start a local OpenID Connect provider for test `t`. It uses plain HTTP.
- * Set `provider.user` to choose who logs in, and `provider.idToken` or
- * `provider.useWrongKey` to send a bad ID token.
+ * Set `provider.user` to choose who logs in, `provider.userInfo` to send a separate
+ * user info response, and `provider.idToken` or `provider.useWrongKey` to send a bad
+ * ID token.
  */
 export async function startProvider(t) {
   const codes = new Map()
@@ -30,6 +31,7 @@ export async function startProvider(t) {
         authorization_endpoint: `${provider.issuer}/authorize`,
         token_endpoint: `${provider.issuer}/token`,
         jwks_uri: `${provider.issuer}/jwks`,
+        userinfo_endpoint: provider.userInfo && `${provider.issuer}/userinfo`,
         token_endpoint_auth_methods_supported: provider.authMethods,
         response_types_supported: ['code'],
         subject_types_supported: ['public'],
@@ -52,6 +54,8 @@ export async function startProvider(t) {
       res.writeHead(302, { location: callback.href })
       return res.end()
     }
+
+    if (pathname === '/userinfo') return sendJson(provider.userInfo)
 
     if (pathname === '/token') {
       let body = ''

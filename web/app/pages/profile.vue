@@ -194,7 +194,7 @@
               class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-pawbby-primary" />
           </div>
           
-          <div class="border-t border-white/10 pt-4 mt-2">
+          <div v-if="oidcLink?.hasPassword" class="border-t border-white/10 pt-4 mt-2">
             <button @click="showPasswordFields = !showPasswordFields" class="flex items-center justify-between w-full text-left group">
               <h4 class="text-sm font-bold text-white group-hover:text-pawbby-primary transition-colors">{{ $t('profile.changePassword') }}</h4>
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pawbby-muted transition-transform duration-300" :class="{ 'rotate-180': showPasswordFields }" viewBox="0 0 20 20" fill="currentColor">

@@ -55,6 +55,13 @@
             <p class="text-sm text-pawbby-muted mb-1">{{ $t('oidc.callbackUrl') }}</p>
             <p class="text-xs text-white/90 break-all select-all">{{ callbackUrl }}</p>
           </div>
+          <label class="flex items-center justify-between text-sm text-white/90 cursor-pointer">
+            <span>
+              <span class="font-medium">{{ $t('oidc.autoCreateUsers') }}</span>
+              <span class="block text-xs text-pawbby-muted mt-1 pr-4">{{ $t('oidc.autoCreateUsersHint') }}</span>
+            </span>
+            <input type="checkbox" v-model="form.autoCreateUsers" class="accent-pawbby-primary w-5 h-5 rounded shrink-0" />
+          </label>
 
           <button type="button" @click="testConnection" :disabled="isTesting || !form.issuer"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
@@ -88,7 +95,7 @@ const isSaving = ref(false)
 const isTesting = ref(false)
 const errorMsg = ref('')
 const successMsg = ref('')
-const form = ref<OidcConfig>({ enabled: false, providerName: '', issuer: '', clientId: '', clientSecret: '', dashboardUrl: '' })
+const form = ref<OidcConfig>({ enabled: false, providerName: '', issuer: '', clientId: '', clientSecret: '', dashboardUrl: '', autoCreateUsers: true })
 
 const callbackUrl = computed(() => `${form.value.dashboardUrl.trim().replace(/\/+$/, '')}/api/auth/oidc/callback`)
 
@@ -105,7 +112,7 @@ onMounted(() => {
 
 const openModal = () => {
   form.value = {
-    ...(config.value || { enabled: true, providerName: '', issuer: '', clientId: '', dashboardUrl: window.location.origin }),
+    ...(config.value || { enabled: true, providerName: '', issuer: '', clientId: '', dashboardUrl: window.location.origin, autoCreateUsers: true }),
     clientSecret: ''
   }
   errorMsg.value = ''

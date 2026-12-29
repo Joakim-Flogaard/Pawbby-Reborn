@@ -271,7 +271,11 @@
       "unavailable": "Der Anbieter ist derzeit nicht erreichbar.",
       "not_linked": "Dieses Konto ist noch nicht verknüpft. Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie es auf Ihrer Profilseite.",
       "login_first": "Melden Sie sich zuerst mit Ihrem Passwort an und verknüpfen Sie dann Ihr Konto auf Ihrer Profilseite.",
-      "already_linked": "Dieses Konto ist bereits mit einem anderen Benutzer verknüpft."
-    }
+      "already_linked": "Dieses Konto ist bereits mit einem anderen Benutzer verknüpft.",
+      "no_email": "Ihr Anbieter hat keine E-Mail-Adresse gesendet. Sie wird zum Erstellen eines Kontos benötigt.",
+      "email_exists": "Es gibt bereits ein Konto mit Ihrer E-Mail-Adresse. Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie es auf Ihrer Profilseite."
+    },
+    "autoCreateUsers": "Benutzerkonten automatisch erstellen",
+    "autoCreateUsersHint": "Jeder, der sich mit Ihrem Anbieter anmelden darf, erhält hier ein Konto. Schalten Sie dies aus, wenn Sie nicht allen vertrauen."
   }
 }

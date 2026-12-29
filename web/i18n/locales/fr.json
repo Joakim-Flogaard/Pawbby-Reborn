@@ -271,7 +271,11 @@
       "unavailable": "Le fournisseur est actuellement injoignable.",
       "not_linked": "Ce compte n'est pas encore associé. Connectez-vous avec votre mot de passe, puis associez-le sur votre page de profil.",
       "login_first": "Connectez-vous d'abord avec votre mot de passe, puis associez votre compte sur votre page de profil.",
-      "already_linked": "Ce compte est déjà associé à un autre utilisateur."
-    }
+      "already_linked": "Ce compte est déjà associé à un autre utilisateur.",
+      "no_email": "Votre fournisseur n'a pas envoyé d'adresse e-mail, nécessaire pour créer un compte.",
+      "email_exists": "Un compte existe déjà avec votre adresse e-mail. Connectez-vous avec votre mot de passe, puis associez-le sur votre page de profil."
+    },
+    "autoCreateUsers": "Créer automatiquement les comptes utilisateur",
+    "autoCreateUsersHint": "Toute personne autorisée à se connecter avec votre fournisseur obtient un compte ici. Désactivez cette option si vous ne faites pas confiance à tout le monde."
   }
 }

@@ -26,6 +26,7 @@ export interface OidcConfig {
   clientId: string
   clientSecret?: string // Only sent when saving, never returned
   dashboardUrl: string
+  autoCreateUsers: boolean
 }
 
 export interface OidcLink {

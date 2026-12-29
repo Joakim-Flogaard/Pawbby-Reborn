@@ -29,7 +29,8 @@ export default defineEventHandler(async (event) => {
       clientId: String(body.clientId || '').trim(),
       // An empty secret means "keep the current one", but never send it to a new provider
       clientSecret: String(body.clientSecret || '').trim() || (saved?.issuer === issuer ? saved.clientSecret : ''),
-      dashboardUrl: parseHttpUrl(body.dashboardUrl, 'Dashboard URL').origin
+      dashboardUrl: parseHttpUrl(body.dashboardUrl, 'Dashboard URL').origin,
+      autoCreateUsers: body.autoCreateUsers === true
     }
     if (!data.clientId || !data.clientSecret) {
       throw createError({ statusCode: 400, statusMessage: 'Client ID and client secret are required' })
