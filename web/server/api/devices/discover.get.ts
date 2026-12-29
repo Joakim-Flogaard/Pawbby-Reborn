@@ -1,6 +1,10 @@
 import TuyAPI from 'tuyapi'
 
 export default defineEventHandler(async (event) => {
+  if (event.context.userRole !== 'ADMIN') {
+    throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
+  }
+
   // We must instantiate TuyAPI with dummy credentials just to access its UDP discovery methods.
   // The 'tuyapi' library throws an error if id/key are missing from the constructor.
   const device = new TuyAPI({

@@ -1,6 +1,10 @@
 import { pollTuyaQrLogin, fetchTuyaDevices } from '../../../utils/tuyaSharing'
 
 export default defineEventHandler(async (event) => {
+  if (event.context.userRole !== 'ADMIN') {
+    throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
+  }
+
   const query = getQuery(event)
   const token = query.token as string
   const userCode = query.userCode as string

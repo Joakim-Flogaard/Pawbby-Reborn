@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict'
+import { suite, test } from 'node:test'
+import { createBrowser, registerAdmin, startApp } from './helpers.js'
+
+const MEMBER = { name: 'Member', email: 'member@example.com', password: 'member-password' }
+
+/** Start the app with a litter box, and return an admin, a normal user and a visitor. */
+async function startAppWithUsers(t) {
+  const app = await startApp(t)
+  const admin = await registerAdmin(app)
+  await admin.request('/api/users', { method: 'POST', body: MEMBER })
+  const member = createBrowser(app.url)
+  await member.request('/api/auth/login', { method: 'POST', body: MEMBER })
+  await app.db.execute(`INSERT INTO Device (id, name, mode, deviceId, localKey, tuyaClientId, tuyaClientSecret)
+    VALUES ('box', 'Box', 'cloud', 'device', 'the-local-key', 'the-client-id', 'the-client-secret')`)
+  return { app, admin, member, visitor: createBrowser(app.url) }
+}
+
+suite('access', { concurrency: true }, () => {
+  test('only admins can create an API key', async (t) => {
+    const { app, admin, member, visitor } = await startAppWithUsers(t)
+    const createKey = (browser) => browser.request('/api/auth/api-key', { method: 'POST', body: {} })
+    const { data } = await createKey(admin)
+    assert.ok(data.apiKey)
+
+    assert.equal((await createKey(visitor)).status, 403)
+    assert.equal((await createKey(member)).status, 403)
+    const { rows } = await app.db.execute("SELECT apiKey FROM User WHERE role = 'ADMIN'")
+    assert.equal(rows[0].apiKey, data.apiKey)
+  })
+
+  test('only admins can start an update or reach other systems', async (t) => {
+    const { admin, member, visitor } = await startAppWithUsers(t)
+    for (const [path, method] of [
+      ['/api/update', 'POST'],
+      ['/api/webhook/test', 'POST'],
+      ['/api/mqtt/test', 'POST'],
+      ['/api/setup/tuya/qr', 'POST'],
+      ['/api/setup/tuya/status', 'GET'],
+      ['/api/devices/discover', 'GET']
+    ]) {
+      const options = { method, ...(method === 'POST' && { body: {} }) }
+      assert.equal((await visitor.request(path, options)).status, 401, path)
+      const { status, data } = await member.request(path, options)
+      assert.equal(status, 403, path)
+      assert.equal(data.statusMessage, 'Forbidden - Admins only', path)
+    }
+    // An admin gets past that check, and is only told that the URL is missing
+    assert.equal((await admin.request('/api/webhook/test', { method: 'POST', body: {} })).status, 400)
+  })
+
+  test('only admins see the keys of the litter box', async (t) => {
+    const { app, admin, member } = await startAppWithUsers(t)
+    const reset = { method: 'PUT', body: { id: 'box', deodorizerDuration: 60 } }
+
+    for (const { status, data } of [await member.request('/api/devices'), await member.request('/api/devices', reset)]) {
+      assert.equal(status, 200)
+      assert.match(JSON.stringify(data), /"name":"Box"/)
+      assert.doesNotMatch(JSON.stringify(data), /the-local-key|the-client-id|the-client-secret/)
+    }
+    for (const { data } of [await admin.request('/api/devices'), await admin.request('/api/devices', reset)]) {
+      assert.match(JSON.stringify(data), /the-local-key/)
+      assert.doesNotMatch(JSON.stringify(data), /the-client-secret/)
+    }
+    const { rows } = await app.db.execute('SELECT deodorizerDuration, tuyaClientSecret FROM Device')
+    assert.equal(rows[0].deodorizerDuration, 60)
+    assert.equal(rows[0].tuyaClientSecret, 'the-client-secret')
+  })
+})
