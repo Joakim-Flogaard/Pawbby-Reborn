@@ -661,7 +661,7 @@ const handleUpdateClick = () => {
 const triggerUpdate = async () => {
   isUpdating.value = true
   try {
-    await fetch('/api/update', { method: 'POST' })
+    await $fetch('/api/update', { method: 'POST', body: {} })
     pollForServer()
   } catch (e) {
     pollForServer()

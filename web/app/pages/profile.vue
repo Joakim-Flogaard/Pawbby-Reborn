@@ -380,7 +380,7 @@ onMounted(() => {
 
 const doLogout = async () => {
   try {
-    await $fetch('/api/auth/logout', { method: 'POST' })
+    await $fetch('/api/auth/logout', { method: 'POST', body: {} })
     window.location.href = '/login'
   } catch (e) {
     console.error(e)
