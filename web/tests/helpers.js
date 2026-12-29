@@ -43,9 +43,9 @@ function getSchemaFile() {
 
 /**
  * Start the built app (run `npm run build` first) with its own empty database.
- * It is stopped when test `t` ends.
+ * It is stopped when test `t` ends. Use `env` to change its environment variables.
  */
-export async function startApp(t) {
+export async function startApp(t, env) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pawbby-test-'))
   const dbFile = path.join(dir, 'test.db')
   fs.copyFileSync(getSchemaFile(), dbFile)
@@ -53,7 +53,7 @@ export async function startApp(t) {
 
   const server = spawn(process.execPath, ['.output/server/index.mjs'], {
     cwd: WEB_DIR,
-    env: { ...process.env, DATABASE_URL: `file:${dbFile}`, HOST: '127.0.0.1', PORT: String(port), DISABLE_UPDATES: 'true', SESSION_PASSWORD },
+    env: { ...process.env, DATABASE_URL: `file:${dbFile}`, HOST: '127.0.0.1', PORT: String(port), DISABLE_UPDATES: 'true', SESSION_PASSWORD, ...env },
     stdio: 'pipe'
   })
   let output = ''
@@ -74,7 +74,7 @@ export async function startApp(t) {
   const url = `http://127.0.0.1:${port}`
   for (let i = 0; i < 300 && server.exitCode === null; i++) {
     const res = await fetch(`${url}/api/auth/status`).catch(() => null)
-    if (res?.ok) return { url, db }
+    if (res?.ok) return { url, db, dbFile }
     await new Promise((resolve) => setTimeout(resolve, 100))
   }
   throw new Error(`The app did not start. Did you run "npm run build"?\n${output}`)
