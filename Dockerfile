@@ -1,4 +1,4 @@
-FROM node:22-alpine
+FROM node:26-alpine
 
 # Install the security updates that the base image does not have yet, and openssl for Prisma
 RUN apk upgrade --no-cache && apk add --no-cache openssl
