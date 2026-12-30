@@ -317,15 +317,23 @@
       <div
         class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up">
         <h3 class="text-xl font-bold text-white mb-2">Push Notifications</h3>
-        <p class="text-xs text-pawbby-muted mb-6">Receive an instant alert via Discord or Slack when your cat uses the
+        <p class="text-xs text-pawbby-muted mb-6">Receive an instant alert via Discord, Slack or ntfy when your cat uses the
           litter box.</p>
         <div class="space-y-4">
           <div>
             <label class="block text-sm text-pawbby-muted mb-1">Webhook URL</label>
             <input v-model="webhookUrl" @change="saveWebhookUrl" type="url"
-              placeholder="Paste Discord or Slack Webhook URL..."
+              placeholder="Paste Discord, Slack or ntfy URL..."
               class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
           </div>
+
+          <label v-if="user" class="flex items-center justify-between gap-4 text-sm text-white/90 cursor-pointer">
+            <span>
+              Send as text only
+              <span class="block text-xs text-pawbby-muted">For ntfy and other services that show the message as it is sent. Leave this off for Discord and Slack.</span>
+            </span>
+            <input type="checkbox" v-model="user.webhookTextOnly" @change="saveWebhookTextOnly" class="accent-pawbby-primary w-5 h-5 rounded shrink-0" />
+          </label>
 
           <button @click="testWebhook" :disabled="testingWebhook || !webhookUrl"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
@@ -741,6 +749,11 @@ const saveWebhookUrl = async () => {
   await api.updateUser({ webhookUrl: webhookUrl.value })
 }
 
+const saveWebhookTextOnly = async () => {
+  if (!user.value) return
+  await api.updateUser({ webhookTextOnly: user.value.webhookTextOnly })
+}
+
 const toggleAutomatedBackups = async () => {
   if (!user.value) return
   user.value.enableAutomatedBackups = !user.value.enableAutomatedBackups
@@ -772,7 +785,7 @@ const testWebhook = async () => {
     const res = await fetch('/api/webhook/test', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ webhookUrl: webhookUrl.value })
+      body: JSON.stringify({ webhookUrl: webhookUrl.value, webhookTextOnly: user.value?.webhookTextOnly })
     })
     if (!res.ok) throw new Error('Test failed')
     alert('Test notification sent successfully!')
