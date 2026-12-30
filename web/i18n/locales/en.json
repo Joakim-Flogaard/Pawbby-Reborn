@@ -15,7 +15,20 @@
     "close": "Close",
     "download": "Download",
     "all": "All",
-    "saveChanges": "Save Changes"
+    "saveChanges": "Save Changes",
+    "on": "on",
+    "off": "off",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "seconds": "{n} s",
+    "optional": "(optional)",
+    "recommended": "Recommended",
+    "selected": "Selected",
+    "testing": "Testing...",
+    "resetting": "Resetting...",
+    "saving": "Saving...",
+    "hide": "Hide",
+    "show": "Show"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -33,7 +46,9 @@
     "times": "times",
     "updateAvailable": "Update Available",
     "updateDesc": "A new version is ready to install.",
-    "view": "View"
+    "view": "View",
+    "litterBox": "Smart Litter Box",
+    "defaultName": "PAWBBY Smart Litter Box"
   },
   "profile": {
     "myPets": "My Pets",
@@ -59,7 +74,12 @@
     "startDate": "Start Date",
     "endDate": "End Date",
     "viewOnGithub": "View on GitHub",
-    "githubRepo": "Pawbby-Reborn Repository"
+    "githubRepo": "Pawbby-Reborn Repository",
+    "passwordMismatch": "New passwords do not match",
+    "exportEmpty": "No data available to export.",
+    "exportFailed": "An error occurred while preparing the export data.",
+    "noEmail": "No email",
+    "passwordFailed": "Failed to update password"
   },
   "settings": {
     "title": "Settings",
@@ -92,7 +112,62 @@
     "updateAvailable": "Update Available!",
     "upToDate": "Up to date",
     "exportDatabase": "Export Database",
-    "exportDatabaseText": "This will securely download an anonymized copy of your database. All Wi-Fi passwords, Tuya keys, IPs, and names have been permanently erased."
+    "exportDatabaseText": "This will securely download an anonymized copy of your database. All Wi-Fi passwords, Tuya keys, IPs, and names have been permanently erased.",
+    "updatingText": "Pawbby Reborn is currently updating. This usually takes 1-2 minutes. The page will automatically refresh when complete.",
+    "updateInstructions": "View Upgrade Instructions",
+    "updateQuestion": "A new version of the dashboard is available! Would you like to automatically download and install it now?",
+    "confirmUpdate": "Confirm & Update",
+    "webhook": {
+      "description": "Receive an instant alert via Discord, Slack or ntfy when your cat uses the litter box.",
+      "url": "Webhook URL",
+      "urlPlaceholder": "Paste Discord, Slack or ntfy URL...",
+      "textOnlyHint": "For ntfy and other services that show the message as it is sent. Leave this off for Discord and Slack.",
+      "testSuccess": "Test notification sent successfully!",
+      "testFailed": "Failed to send test notification. Check the URL.",
+      "textOnly": "Send as text only",
+      "test": "Test Notification"
+    },
+    "mqttModal": {
+      "description": "Publish your litter box to Home Assistant via MQTT auto-discovery. Entities (sensors + action buttons) appear automatically — no YAML required. Point this at your broker (e.g. the Mosquitto add-on).",
+      "enable": "Enable MQTT Bridge",
+      "host": "Broker Host",
+      "hostPlaceholder": "192.168.1.10 or homeassistant.local",
+      "port": "Port",
+      "baseTopic": "Base Topic",
+      "testSuccess": "Successfully connected to the MQTT broker!",
+      "username": "Username",
+      "testHint": "Check host, port and credentials.",
+      "testFailed": "Failed to connect: {reason}"
+    },
+    "controls": {
+      "description": "Configure which events trigger webhooks and what shows on your timeline.",
+      "push": "Push Notifications (Webhook)",
+      "timeline": "Dashboard Timeline",
+      "visits": "Cat Usage",
+      "autoClean": "Auto Clean",
+      "manualClean": "Manual Clean",
+      "empty": "Empty Bin",
+      "flatten": "Flatten Litter",
+      "hardware": "Hardware Alerts"
+    },
+    "api": {
+      "description": "Generate an API key to control Pawbby from external apps.",
+      "yourKey": "Your API Key",
+      "copy": "Copy API Key",
+      "documentation": "View API Documentation",
+      "confirmRegenerate": "Are you sure you want to regenerate your API key? Any existing apps using the old key will stop working.",
+      "generateFailed": "Failed to generate API key.",
+      "copied": "API Key copied to clipboard!",
+      "copyFailed": "Failed to copy to clipboard.",
+      "generating": "Generating...",
+      "regenerate": "Regenerate API Key",
+      "generate": "Generate API Key"
+    },
+    "confirmClear": "Are you sure you want to clear all stored data? This will reset your profile and pets.",
+    "cleared": "Cache cleared. The app will now reload.",
+    "exportDatabaseShare": "Once downloaded, join our [Discord Server](https://discord.gg/Tw43AKZkge) and drag-and-drop the file into the **#database-dump** channel to help us find new features!",
+    "updating": "Updating...",
+    "updateManual": "A new version of the dashboard is available! However, automatic updates are disabled in your environment. Please run the upgrade commands manually."
   },
   "users": {
     "title": "User Management",
@@ -104,7 +179,12 @@
     "displayNamePlaceholder": "e.g. Jane Doe",
     "emailAddress": "Email Address",
     "password": "Password",
-    "adding": "Adding..."
+    "adding": "Adding...",
+    "roleAdmin": "Admin",
+    "roleUser": "User",
+    "confirmDelete": "Are you sure you want to delete {name}'s account?",
+    "deleteFailed": "Failed to delete user",
+    "addFailed": "An error occurred while creating the user."
   },
   "setup": {
     "steps": {
@@ -118,7 +198,115 @@
       "step8": "All Done! 🎉"
     },
     "step1Desc": "Let's get your smart litter box connected! First, what should we call it?",
-    "namePlaceholder": "e.g. Living Room Box"
+    "namePlaceholder": "e.g. Living Room Box",
+    "app": {
+      "intro": "If you just unboxed your Pawbby, you'll need to set it up first. Since the manufacturer's original app is dead, and the litter box is powered by Tuya under the hood, you should download the official **Smart Life** app.",
+      "done": "I have the app"
+    },
+    "pairing": {
+      "intro": "Next, let's put the litter box into WiFi pairing mode so the Smart Life app can find it.",
+      "step1": "On the physical litter box, press the **circle icon** multiple times [icon] until the screen says \"Connect to WiFi\".",
+      "step2": "Press the **checkmark icon** [icon] to confirm.",
+      "step3": "The WiFi icon on the screen should now be rapidly blinking.",
+      "done": "It's blinking!"
+    },
+    "network": {
+      "intro": "Now that the box is blinking, open the Smart Life app on your phone and add the device to your home WiFi network.",
+      "howTo": "How to add in Smart Life",
+      "step1": "Open the **Smart Life** app.",
+      "step2": "Tap the **+ icon** in the top right corner and select **Add Device**.",
+      "step3": "The app should automatically discover the blinking litter box via Bluetooth. Follow the prompts to enter your WiFi password.",
+      "emptyApp": "**Don't panic if the Smart Life app looks empty!** The manufacturer never built a user interface for it there, so it won't actually let you control the box. Once it's on your WiFi, Pawbby Reborn takes over as the translation layer to bring it all back to life.",
+      "check": "Prerequisite Check",
+      "confirm": "I have successfully connected the litter box to my WiFi network using the Smart Life app."
+    },
+    "link": {
+      "intro": "Connect your litter box locally! Extract your credentials instantly using your Smart Life app, or enter them manually.",
+      "qrTab": "⚡ Instant QR Link",
+      "manualTab": "🛠️ Manual Developer Guide",
+      "qrStep1": "1. Enter Smart Life User Code",
+      "userCodeHint": "Open **Smart Life** → tap **Me** (Profile) → tap **⚙️ Settings** → **Account and Security** → copy your **User Code**.",
+      "userCodePlaceholder": "e.g. ay159... (Tuya User Code)",
+      "qrStep2": "2. Scan with Smart Life App",
+      "verified": "✓ Verified!",
+      "scanHint": "Open **Smart Life**, tap the **+** in the top-right corner, select **Scan**, scan this QR code, and tap **Confirm Login**.",
+      "scanNote": "**Note:** The app will prompt to authorize *\"Home Assistant\"*. This is expected—it uses Tuya's official public device-sharing gateway to extract your local key without needing a paid developer account.",
+      "qrStep3": "3. Discovered Devices",
+      "pawbbyBox": "Pawbby Box",
+      "selected": "✓ Selected",
+      "select": "Select",
+      "extractedKey": "Extracted Local Key",
+      "readyToConnect": "Ready to connect",
+      "networkScan": "Local Network Scan",
+      "scanAgain": "Scan Again",
+      "scanning": "Scanning WiFi for Tuya devices...",
+      "smartDevice": "Smart Device",
+      "noDevices": "No devices currently detected via broadcast. You can enter the Device ID manually below.",
+      "deviceId": "Device ID",
+      "localIp": "Local IP Address (Optional)",
+      "localIpPlaceholder": "e.g. 192.168.1.100 (Leave empty for auto-find)",
+      "localKeyPlaceholder": "16-character secret key",
+      "connectNow": "Connect Now",
+      "refreshQr": "Refresh QR",
+      "generateQr": "Generate QR Code",
+      "waitingForScan": "Waiting for scan...",
+      "found": "{count} found",
+      "unnamedDevice": "Unnamed Device",
+      "key": "Key"
+    },
+    "guide": {
+      "title": "How to link your app",
+      "screenshot": "Screenshot of step {n}",
+      "step1": "**Step 1.** Go to [iot.tuya.com](https://iot.tuya.com/) and sign up for a free developer account.",
+      "step2": "**Step 2.** After you create an account, click on **Cloud** on the left menu, then **Project Management**.",
+      "step3": "**Step 3.** Click on the blue **Create Cloud Project** button.",
+      "step4": "**Step 4.** Fill in the form: Industry → *Smart Home*, Development Method → *Custom*.\n**Important:** Select the Data Center that geographically matches where your Smart Life app is registered!",
+      "step5": "**Step 5.** In the API Services section, make sure to add **Smart Home Basic Service**, then click Authorize.",
+      "step6": "**Step 6.** Click on the **Devices** tab at the top, then **Link Tuya App Account**, and click **Add App Account** to show a QR code.",
+      "step7": "**Step 7.** Open the Smart Life app on your phone, tap the `+` or scanner icon, and scan the QR code on your computer screen. Tap **Confirm Login** on your phone.",
+      "step8": "**Step 8.** Back on your computer screen, an authorization box will pop up. Leave it on *Automatic Link* and click **OK**.",
+      "step9": "**Step 9.** Tuya might show you an overview of your linked devices. You can just click away/close that overview panel to get back to the project page.",
+      "step10": "**Step 10.** Click on **Cloud** on the left menu, then click on **API Explorer**.",
+      "step11": "**Step 11.** Search for *Query Device Details*. Enter the **Device ID** located directly below this text into the input field, click Submit, and copy the **local_key** from the right panel!",
+      "expanded": "Expanded setup screenshot"
+    },
+    "litter": {
+      "intro": "Select the cat litter you pour into your box. This calibrates the drum's weight sensor and algorithm for the correct density.",
+      "zeroTitle": "Drum Empty? Zero the scale now",
+      "zeroHint": "Calibrating (taring) on a flat floor with an empty drum ensures accurate cat weighing and prevents false low-litter warnings.",
+      "zeroing": "Zeroing...",
+      "zeroed": "Scale Zeroed",
+      "zero": "Zero Scale"
+    },
+    "delay": {
+      "intro": "How long should the box wait after your cat leaves before cycling? Letting clumps settle for a few minutes prevents sticky residue and keeps the drum clean.",
+      "custom": "Custom wait time",
+      "customHint": "Select any delay between 1 and 60 minutes",
+      "summary": "The box will clean itself **{n} min** after your cat leaves it.",
+      "quick": "Quick Clump",
+      "quickDesc": "Rapid clumping & odor reduction",
+      "standard": "Standard Clump",
+      "standardDesc": "Best balance of cleanliness & clump cohesion",
+      "firm": "Firm Clumps",
+      "firmDesc": "Ideal for plant pellets & tofu litters",
+      "deep": "Deep Clumping",
+      "deepDesc": "Allows complete moisture absorption",
+      "multiCat": "Multi-Cat",
+      "multiCatDesc": "Longer pause for homes with several cats",
+      "default": "{n} min (Default)"
+    },
+    "success": {
+      "title": "Connection Successful!",
+      "intro": "Pawbby Reborn is now securely talking to your litter box 100% locally. You've completely bypassed the Tuya cloud!",
+      "apps": "**What about the apps?**\nYou can safely delete your Tuya IoT Developer Account entirely, and you can uninstall the Smart Life app from your phone. You'll manage everything through Pawbby Reborn from now on!",
+      "important": "**Important:** Do not \"Remove Device\" from your Smart Life account before uninstalling the app, and do not delete your Smart Life consumer account. If the device is removed from the consumer cloud, it will drop off your WiFi entirely.",
+      "finish": "Finish & Go to Dashboard"
+    },
+    "errors": {
+      "userCode": "Please enter your Smart Life User Code first.",
+      "deviceId": "Device ID is required.",
+      "addDevice": "Failed to add device"
+    }
   },
   "litter": {
     "tabs": {
@@ -130,14 +318,20 @@
     "record": {
       "title": "Detailed Record",
       "pawIdHint": "PawID matches cats based on their weight, so please update it promptly if there are any changes in your cat's weight.",
-      "unknownCats": "Unknown cats"
+      "unknownCats": "Unknown cats",
+      "assign": "Assign",
+      "empty": "No records found.",
+      "assignTitle": "Assign to Pet",
+      "assignQuestion": "Which cat used the litter box?",
+      "assignFailed": "Failed to assign pet"
     },
     "history": {
       "title": "Historical Data",
       "dailyVisits": "Daily Visit Count",
       "avgWeight": "Average Weight ({unit})",
       "avgDuration": "Average Duration (seconds)",
-      "estWaste": "Estimated Waste Output (g)"
+      "estWaste": "Estimated Waste Output (g)",
+      "empty": "No historical data available."
     },
     "settings": {
       "title": "Litter Box Settings",
@@ -156,7 +350,16 @@
       "quietPeriodActive": "Auto-clean pauses from {start} to {stop}",
       "litterType": "Litter type",
       "litterTypeDesc": "Calibrates the drum scale for your litter density",
-      "reportedBy": "Reported by the device {age}"
+      "reportedBy": "Reported by the device {age}",
+      "waitingHint": "A first snapshot was requested; the box answers within a few seconds when it is online.",
+      "from": "From",
+      "to": "to",
+      "waiting": "Waiting for the litter box to report its settings.",
+      "quietPeriodLength": "The original app recommended a window between 1 and 12 hours ({hours} h selected).",
+      "quietPeriodClock": "Times follow the box's clock, which is kept in sync with your account time zone ({timezone}).",
+      "waitingForDevice": "Waiting for the device...",
+      "updateFailed": "Failed to update setting",
+      "litterTypeNumber": "Type {id}"
     },
     "deviceSettings": {
       "title": "Device Settings",
@@ -166,7 +369,9 @@
       "ipAddress": "IP Address",
       "localKey": "Local Key",
       "saveChanges": "Save Changes",
-      "deleteDevice": "Delete Device"
+      "deleteDevice": "Delete Device",
+      "updateFailed": "Failed to update device",
+      "confirmDelete": "Are you sure you want to delete this device?"
     },
     "modal": {
       "selectType": "Select Litter Type",
@@ -224,7 +429,8 @@
       "emptyDesc": "Dump all litter into waste bin",
       "tare": "Zero / Tare Scale",
       "tareDesc": "Calibrate empty scale to 0g",
-      "cancelClean": "Stop Cycle"
+      "cancelClean": "Stop Cycle",
+      "title": "Device Controls"
     },
     "status": {
       "idle": "Standby",
@@ -242,6 +448,59 @@
       "catNear": "Cat Near",
       "sufficient": "Sufficient",
       "low": "Low Litter"
+    },
+    "pod": {
+      "counter": "Deodorizing pod counter",
+      "counterHint": "Firmware reports **{days} days** left — reset after inserting a new pod",
+      "reset": "Reset",
+      "title": "Deodorizing Pod",
+      "neverReset": "Never Reset",
+      "reset30": "Reset for 30 Days (Recommended)",
+      "reset60": "Reset for 60 Days",
+      "resetFailed": "Failed to reset deodorizer",
+      "confirmReset": "Reset the deodorizing pod counter on the litter box? Do this after inserting a new pod.",
+      "lastReset": "Last Reset: {date}"
+    },
+    "confirm": {
+      "safetyTitle": "Safety Warning",
+      "safetyText": "**Never initiate a manual cycle if a cat is inside or near the litter box.**\n\nBy proceeding, you accept full responsibility for ensuring the machine is clear and safe to operate.",
+      "safetyConfirm": "I Understand, Proceed",
+      "emptyTitle": "Empty Litter Box?",
+      "emptyText": "This will dump **all clean and dirty litter** directly into the waste bin. This action cannot be undone and will require a full refill.",
+      "emptyConfirm": "Yes, Empty Litter",
+      "tareText": "Ensure the litter box is empty of cats, on a flat surface, and steady before calibrating the scale.",
+      "tareConfirm": "Zero Scale Now"
+    },
+    "events": {
+      "unknownCat": "An unknown cat",
+      "aCat": "A cat",
+      "toileted": "{name} used the litter box (Weight: {weight}, Duration: {seconds}s)",
+      "quick-visit": "{name} visited but didn't use it (Weight: {weight}, Duration: {seconds}s)",
+      "reset-deodorizer": "Deodorizing pod reset for {days} days.",
+      "settings-changed": "Device setting changed via Pawbby Reborn.",
+      "settingChanged": "{setting}: {value} (changed via Pawbby Reborn)",
+      "podCounterReset": "Deodorizing pod counter reset on the device (via Pawbby Reborn).",
+      "manual-clean": "Manual cleaning cycle was physically triggered on the device.",
+      "manual-clean-app": "Manual cleaning cycle started via Pawbby App.",
+      "auto-clean": "Automatic cleaning cycle started.",
+      "clean-completed": "Cleaning cycle completed successfully.",
+      "flatten": "Litter flattening cycle was physically triggered on the device.",
+      "flatten-app": "Litter flattening cycle started via Pawbby App.",
+      "auto-flatten": "Litter box automatically flattened the litter after use.",
+      "empty": "Waste bin emptying cycle was physically triggered on the device.",
+      "empty-app": "Waste bin emptying cycle started via Pawbby App.",
+      "lid-removed": "Safety trigger: The lid was removed from the litter box.",
+      "lid-replaced": "The lid was put back on the litter box.",
+      "bin-removed": "Safety trigger: The waste collection bin was removed.",
+      "bin-replaced": "The waste collection bin was installed.",
+      "litter-added": "{weight} of fresh litter was added to the box.",
+      "litter-removed": "{weight} of litter was removed from the box.",
+      "bin-normal": "Waste bin level is back to normal.",
+      "bin-full": "Waste bin is full.",
+      "litter-low": "Sensor alert: Litter level is low. Refill required.",
+      "litter-sufficient": "Litter level is back to sufficient.",
+      "drum-removed": "Safety trigger: The drum/roller was removed from the litter box.",
+      "drum-installed": "The drum/roller was re-installed."
     }
   },
   "oidc": {
@@ -284,5 +543,159 @@
     "allowedGroup": "Allowed group (optional)",
     "allowedGroupHint": "Only members of this group and the admin group can log in with the provider.",
     "groupsClaim": "Groups claim"
+  },
+  "auth": {
+    "welcomeBack": "Welcome Back!",
+    "loginHint": "Enter your password to access the dashboard.",
+    "namePlaceholder": "e.g. John Doe",
+    "welcome": "Welcome!",
+    "registerHint": "Create your local admin account to secure your Pawbby Reborn dashboard.",
+    "yourName": "Your Name",
+    "setPasswordHint": "To protect your dashboard from unauthorized local network access and enable subuser management, please create an admin password.",
+    "signingIn": "Signing in...",
+    "signIn": "Sign In",
+    "needAccount": "Need to set up your admin account?",
+    "createAccount": "Create Account",
+    "creatingAccount": "Creating Account...",
+    "welcomeToVersion": "Welcome to {version}!",
+    "securingDashboard": "Securing Dashboard...",
+    "secureDashboard": "Secure Dashboard"
+  },
+  "about": {
+    "support": "Community Support",
+    "license": "Open Source License",
+    "dco": "DCO License",
+    "credits": "Created with ❤️ by [author] & community"
+  },
+  "errorPage": {
+    "title": "Something ain't right...",
+    "description": "We encountered a critical error while trying to boot up or serve your request. This is usually caused by a missing database connection or a configuration issue.",
+    "quickFixes": "Quick Fixes:",
+    "fixUrl": "Check if your `DATABASE_URL` is set correctly in your environment or `.env` file.",
+    "fixFile": "Ensure the database file (e.g. `pawbby.db`, `dev.db`) actually exists and is readable.",
+    "fixDocker": "If you're running in Docker, try running `docker compose down` followed by `docker compose up --build -d`.",
+    "retry": "Refresh & Try Again"
+  },
+  "errors": {
+    "general": "An error occurred.",
+    "registration": "An error occurred during registration.",
+    "loginRequired": "Please log in again.",
+    "adminsOnly": "Only administrators can do this.",
+    "emailPasswordRequired": "Enter your email address and password.",
+    "nameEmailPasswordRequired": "Enter a name, an email address and a password.",
+    "invalidLogin": "Invalid email or password.",
+    "passwordsRequired": "Enter your current and new password.",
+    "passwordTooShort": "The new password must be at least 6 characters.",
+    "noPassword": "Your account has no password.",
+    "wrongPassword": "The current password is incorrect.",
+    "emailInUse": "This email address is already in use.",
+    "userNotFound": "This user was not found.",
+    "ownAccount": "You cannot delete your own account.",
+    "firstAccount": "The first account cannot be deleted.",
+    "oidcDisabled": "Single Sign-On is not enabled.",
+    "oidcClientRequired": "Enter the client ID and client secret.",
+    "unlinkWithoutPassword": "You cannot unlink an account without a password.",
+    "invalidUrl": "{field} must be a valid http or https URL.",
+    "providerFailed": "Could not load the provider: {details}",
+    "deviceNotFound": "This device was not found.",
+    "deviceUnreachable": "The litter box cannot be reached.",
+    "invalidSetting": "This setting or value is not valid.",
+    "sameTimes": "The start and end time must be different.",
+    "mqttHostRequired": "Enter the broker host.",
+    "connectionFailed": "The connection failed.",
+    "connectionTimedOut": "The connection timed out.",
+    "userCodeInvalid": "Enter a valid Smart Life User Code.",
+    "qrFailed": "Failed to generate a QR code. Check your User Code in the Smart Life app.",
+    "tuyaUnreachable": "The Tuya server cannot be reached.",
+    "tuyaExpired": "The Tuya session expired. Please generate a new QR code.",
+    "tuyaNoDevices": "You are logged in, but your devices could not be loaded."
+  },
+  "apiDocs": {
+    "title": "API Documentation",
+    "auth": {
+      "title": "Authentication",
+      "intro": "All external API endpoints require an API Key. You can generate one in the Settings page.",
+      "header": "Include the API Key in the `Authorization` header of your requests:"
+    },
+    "action": {
+      "title": "Trigger Device Action",
+      "intro": "Triggers an action on your Pawbby litter box."
+    },
+    "requestBody": "Request Body (JSON)",
+    "exampleCurl": "Example cURL",
+    "setting": {
+      "title": "Change Device Setting",
+      "intro": "Changes a hardware setting stored on the litter box itself (the options the original app exposed). The box confirms by pushing a fresh status snapshot, which shows up under `settings` in `/api/external/state` a few seconds later.",
+      "settings": "Settings",
+      "toggles": "`auto_clean`, `sleep_mode`, `soft_clumps`, `auto_off_screen`, `child_lock` — `true` / `false`",
+      "delay": "`auto_clean_delay` — minutes to wait after the cat leaves, `1`–`60`",
+      "window": "`sleep_window` — `{windowExample}` (device local time; auto-clean pauses in this window while `sleep_mode` — the quiet period — is on)",
+      "litterType": "`litter_type` — `0` Pawbby Natural, `1` Tofu, `2` Bentonite, `3` Mixed (the box uses the litter density for its litter-level estimate)",
+      "deodorant": "`reset_deodorant` — no value; resets the pod-life counter on the box",
+      "refresh": "`refresh` — no value; makes sure a settings snapshot is cached. The box pushes its settings on every change and every ~10 min, so this only sends something (a harmless time-zone push) when no snapshot exists yet; the response's `method` is `cached` or `timezone`",
+      "notSettable": "The box's weight unit and time zone are not settable here: they always mirror the dashboard account (Settings → weight unit / time zone) and are pushed to the device automatically.",
+      "mqtt": "Over MQTT the same settings are exposed as Home Assistant `switch`, `number` and `select` entities automatically, and can be set by publishing to `{deviceTopic}` (e.g. `ON`, `5`, or `22:00-07:00`)."
+    },
+    "events": {
+      "title": "Get Event History",
+      "intro": "Retrieves the recent event history for a device (e.g., cat visits, cleans, flattening).",
+      "deviceId": "`deviceId` (required) - The ID of your device.",
+      "limit": "`limit` (optional) - Number of events to return. Default is 50.",
+      "from": "`from` (optional) - Start date for filtering events (ISO 8601 string, e.g., `2023-10-01T00:00:00Z`).",
+      "to": "`to` (optional) - End date for filtering events (ISO 8601 string)."
+    },
+    "queryParameters": "Query Parameters",
+    "state": {
+      "title": "Get Live State",
+      "intro": "Returns the current state of a device (status, waste bin, litter level, last visit, deodorizer). Ideal for polling from Home Assistant. Omit `deviceId` to receive an array of all devices.",
+      "deviceId": "`deviceId` (optional) - The ID of your device. If omitted, all devices are returned under a `devices` array.",
+      "exampleResponse": "Example Response",
+      "pets": "The `pets` array lists every cat with raw datapoints: last visit time, latest visit weight (kg), last visit duration (seconds) and visits today. These are intentionally raw — Home Assistant keeps long-term statistics, so you can build weight/duration trends yourself with a statistics or derivative helper. Over MQTT, each cat is published as its own Home Assistant device automatically (the weight and duration sensors use `state_class: measurement` so HA records their history)."
+    },
+    "ha": {
+      "title": "🏠 Home Assistant",
+      "intro": "Pawbby Reborn works with Home Assistant out of the box using the built-in `rest` integration — no custom component required. Add the following to your `configuration.yaml`, replacing `YOUR_PAWBBY_IP`, `YOUR_DEVICE_ID` and `YOUR_API_KEY`, then restart Home Assistant.",
+      "sensors": "Sensors (polls live state)",
+      "buttons": "Buttons (trigger actions)",
+      "commands": "Call the commands from an automation or a `script` via `service: rest_command.pawbby_clean`. Home Assistant must be able to reach Pawbby over your local network. `WEBHOOK_STRICT_MODE` only affects outbound webhooks, not this inbound API.",
+      "actions": "✨ All actions (`clean`, `flatten`, `empty`, `tare`, and `cancel_clean`) are fully supported via local LAN control and protected by safety interlocks."
+    },
+    "mqtt": {
+      "title": "📡 MQTT & Home Assistant Auto-Discovery",
+      "intro": "Pawbby Reborn features a built-in MQTT bridge that connects directly to your broker (e.g. Mosquitto). Configure your broker credentials under [Settings > MQTT Broker](/settings).",
+      "discovery": "Once connected, Pawbby automatically announces all litter boxes, cats, sensors, buttons, the device settings (switches, auto-clean delay number, litter type select) and the new **Event entity** to Home Assistant via MQTT Discovery (`homeassistant/#`). **No YAML configuration required!**",
+      "eventEntity": "🏠 Home Assistant Event Entity (`{entityName}`)",
+      "eventEntityIntro": "Instead of polling or relying on state changes, every lifecycle event is published instantaneously as a native Home Assistant Event entity. Perfect for instant notifications and triggering automations!",
+      "eventTypes": "Supported event_types:",
+      "toileted": "`toileted` — Cat finished visiting (includes `pet`, `weight` in kg, and `duration` in seconds)",
+      "quickVisit": "`quick-visit` — Cat stepped inside briefly and hopped out",
+      "clean": "`auto-clean` / `manual-clean` — Cleaning cycle started",
+      "cleanCompleted": "`clean-completed` — Cleaning cycle finished successfully",
+      "flatten": "`flatten` / `auto-flatten` — Litter bed flattened",
+      "empty": "`empty` — Drum emptying cycle",
+      "binFull": "`bin-full` / `bin-normal` — Waste bin full / emptied",
+      "binRemoved": "`bin-removed` / `bin-replaced` — Waste drawer detached / re-inserted",
+      "lid": "`lid-removed` / `lid-replaced` — Top cover removed / re-attached",
+      "drum": "`drum-removed` / `drum-installed` — Main drum removed / installed",
+      "litter": "`litter-low` / `litter-sufficient` — Litter level warning / normal",
+      "automation": "Example Home Assistant Automation (Instant Visit Notification)",
+      "topics": "MQTT Topics Reference",
+      "eventStream": "Live Event Stream:",
+      "eventStreamTopics": "`{eventTopic}` (device-specific) and `pawbby/events` (global stream)",
+      "liveState": "Live State:",
+      "liveStateTopic": "`{stateTopic}` (retained JSON with status, wasteBin, litterLevel, cleaning, etc.)",
+      "catTelemetry": "Cat Telemetry:",
+      "catTelemetryTopic": "`{petTopic}` (retained JSON with latestWeight, lastDuration, visitsToday, lastUsedAt)",
+      "availability": "Availability (LWT):",
+      "actionControl": "Action Control:",
+      "actionControlTopic": "`{commandTopic}` — Actions: `clean`, `flatten`, `empty`, `tare`, `cancel_clean`",
+      "actionPayload": "Payload: `PRESS` or any payload triggers the action.",
+      "entities": "Entities Created in Home Assistant Automatically",
+      "entityEvent": "**Event Entity:** `{deviceEntity}`",
+      "entitySensors": "**Sensors:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
+      "entityBinary": "**Binary Sensors:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
+      "entityButtons": "**Action Buttons:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
+      "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp."
+    }
   }
 }

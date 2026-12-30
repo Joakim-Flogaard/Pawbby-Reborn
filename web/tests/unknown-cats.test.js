@@ -34,9 +34,9 @@ test('visits by unknown cats are counted separately and in the totals', async (t
 
   const { charts } = (await admin.request('/api/history?deviceId=box&days=7')).data
   const today = (chart) => Object.fromEntries(charts[chart].map(({ label, data }) => [label, data.at(-1)]))
-  assert.deepEqual(today('visits'), { Milo: 1, 'Unknown cats': 3 })
-  assert.deepEqual(today('weight'), { Milo: 4, 'Unknown cats': 7 }) // Without the visit that was not weighed
-  assert.equal(charts.visits.find(({ label }) => label === 'Unknown cats').data.reduce((a, b) => a + b), 4)
+  assert.deepEqual(today('visits'), { Milo: 1, null: 3 })
+  assert.deepEqual(today('weight'), { Milo: 4, null: 7 }) // Without the visit that was not weighed
+  assert.equal(charts.visits.find(({ label }) => label === null).data.reduce((a, b) => a + b), 4)
 
   await admin.request('/api/events', { method: 'PUT', body: { id: 'unknown', petId: 'milo' } })
   assert.deepEqual(await getCounts(), [4, 2])

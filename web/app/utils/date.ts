@@ -1,7 +1,7 @@
-export const formatLogTime = (rawTimestamp: string, timeZone?: string) => {
+export const formatLogTime = (rawTimestamp: string, timeZone?: string, locale = 'en') => {
   const tz = timeZone || 'UTC'
   try {
-    return new Date(rawTimestamp).toLocaleString('en-US', { 
+    return new Date(rawTimestamp).toLocaleString(locale, {
       month: 'numeric', 
       day: 'numeric', 
       hour: '2-digit', 
@@ -10,7 +10,7 @@ export const formatLogTime = (rawTimestamp: string, timeZone?: string) => {
       timeZone: tz 
     })
   } catch (err) {
-    return new Date(rawTimestamp).toLocaleString('en-US', { 
+    return new Date(rawTimestamp).toLocaleString(locale, {
       month: 'numeric', 
       day: 'numeric', 
       hour: '2-digit', 

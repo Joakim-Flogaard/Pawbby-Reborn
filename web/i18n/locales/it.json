@@ -15,7 +15,20 @@
     "close": "Chiudi",
     "download": "Scarica",
     "all": "Tutti",
-    "saveChanges": "Salva modifiche"
+    "saveChanges": "Salva modifiche",
+    "on": "sì",
+    "off": "no",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "seconds": "{n} s",
+    "optional": "(facoltativo)",
+    "recommended": "Consigliato",
+    "selected": "Selezionato",
+    "testing": "Prova in corso...",
+    "resetting": "Azzeramento...",
+    "saving": "Salvataggio...",
+    "hide": "Nascondi",
+    "show": "Mostra"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -33,7 +46,9 @@
     "times": "volte",
     "updateAvailable": "Aggiornamento disponibile",
     "updateDesc": "Una nuova versione è pronta per l'installazione.",
-    "view": "Visualizza"
+    "view": "Visualizza",
+    "litterBox": "Lettiera intelligente",
+    "defaultName": "Lettiera intelligente PAWBBY"
   },
   "profile": {
     "myPets": "I miei animali",
@@ -59,7 +74,12 @@
     "startDate": "Data inizio",
     "endDate": "Data fine",
     "viewOnGithub": "Vedi su GitHub",
-    "githubRepo": "Repository Pawbby-Reborn"
+    "githubRepo": "Repository Pawbby-Reborn",
+    "passwordMismatch": "Le nuove password non coincidono",
+    "exportEmpty": "Nessun dato disponibile da esportare.",
+    "exportFailed": "Si è verificato un errore durante la preparazione dei dati da esportare.",
+    "noEmail": "Nessuna email",
+    "passwordFailed": "Impossibile aggiornare la password"
   },
   "settings": {
     "title": "Impostazioni",
@@ -92,7 +112,62 @@
     "updateAvailable": "Aggiornamento disponibile!",
     "upToDate": "Aggiornato",
     "exportDatabase": "Esporta database",
-    "exportDatabaseText": "Scarica una copia di backup sicura e anonimizzata del tuo database."
+    "exportDatabaseText": "Scarica una copia di backup sicura e anonimizzata del tuo database.",
+    "updatingText": "Pawbby Reborn si sta aggiornando. Di solito servono 1-2 minuti. La pagina si ricaricherà automaticamente al termine.",
+    "updateInstructions": "Vedi istruzioni di aggiornamento",
+    "updateQuestion": "È disponibile una nuova versione della dashboard! Vuoi scaricarla e installarla automaticamente ora?",
+    "confirmUpdate": "Conferma e aggiorna",
+    "webhook": {
+      "description": "Ricevi un avviso immediato tramite Discord, Slack o ntfy quando il tuo gatto usa la lettiera.",
+      "url": "URL del webhook",
+      "urlPlaceholder": "Incolla l'URL di Discord, Slack o ntfy...",
+      "textOnlyHint": "Per ntfy e altri servizi che mostrano il messaggio così com'è inviato. Lascia disattivato per Discord e Slack.",
+      "testSuccess": "Notifica di prova inviata con successo!",
+      "testFailed": "Impossibile inviare la notifica di prova. Controlla l'URL.",
+      "textOnly": "Invia solo testo",
+      "test": "Prova notifica"
+    },
+    "mqttModal": {
+      "description": "Pubblica la tua lettiera su Home Assistant tramite il rilevamento automatico MQTT. Le entità (sensori + pulsanti di azione) compaiono automaticamente, senza YAML. Indica il tuo broker (ad es. il componente aggiuntivo Mosquitto).",
+      "enable": "Attiva bridge MQTT",
+      "host": "Host del broker",
+      "hostPlaceholder": "192.168.1.10 o homeassistant.local",
+      "port": "Porta",
+      "baseTopic": "Topic di base",
+      "testSuccess": "Connessione al broker MQTT riuscita!",
+      "username": "Nome utente",
+      "testHint": "Controlla host, porta e credenziali.",
+      "testFailed": "Connessione non riuscita: {reason}"
+    },
+    "controls": {
+      "description": "Scegli quali eventi attivano i webhook e cosa compare nella cronologia.",
+      "push": "Notifiche push (webhook)",
+      "timeline": "Cronologia dashboard",
+      "visits": "Utilizzo del gatto",
+      "autoClean": "Pulizia automatica",
+      "manualClean": "Pulizia manuale",
+      "empty": "Svuota cassetto",
+      "flatten": "Livella lettiera",
+      "hardware": "Avvisi hardware"
+    },
+    "api": {
+      "description": "Genera una chiave API per controllare Pawbby da app esterne.",
+      "yourKey": "La tua chiave API",
+      "copy": "Copia chiave API",
+      "documentation": "Vedi documentazione API",
+      "confirmRegenerate": "Vuoi davvero rigenerare la chiave API? Le app che usano la vecchia chiave smetteranno di funzionare.",
+      "generateFailed": "Impossibile generare la chiave API.",
+      "copied": "Chiave API copiata negli appunti!",
+      "copyFailed": "Impossibile copiare negli appunti.",
+      "generating": "Generazione...",
+      "regenerate": "Rigenera chiave API",
+      "generate": "Genera chiave API"
+    },
+    "confirmClear": "Vuoi davvero cancellare tutti i dati salvati? Il tuo profilo e gli animali verranno azzerati.",
+    "cleared": "Cache svuotata. L'app ora si ricaricherà.",
+    "exportDatabaseShare": "Dopo il download, entra nel nostro [server Discord](https://discord.gg/Tw43AKZkge) e trascina il file nel canale **#database-dump** per aiutarci a scoprire nuove funzioni!",
+    "updating": "Aggiornamento...",
+    "updateManual": "È disponibile una nuova versione della dashboard! Tuttavia, gli aggiornamenti automatici sono disattivati nel tuo ambiente. Esegui manualmente i comandi di aggiornamento."
   },
   "users": {
     "title": "Gestione utenti",
@@ -104,7 +179,12 @@
     "displayNamePlaceholder": "es. Mario Rossi",
     "emailAddress": "Indirizzo email",
     "password": "Password",
-    "adding": "Aggiunta..."
+    "adding": "Aggiunta...",
+    "roleAdmin": "Admin",
+    "roleUser": "Utente",
+    "confirmDelete": "Vuoi davvero eliminare l'account di {name}?",
+    "deleteFailed": "Impossibile eliminare l'utente",
+    "addFailed": "Si è verificato un errore durante la creazione dell'utente."
   },
   "setup": {
     "steps": {
@@ -118,7 +198,115 @@
       "step8": "Tutto pronto! 🎉"
     },
     "step1Desc": "Colleghiamo la tua lettiera intelligente! Come vorresti chiamarla?",
-    "namePlaceholder": "es. Lettiera Soggiorno"
+    "namePlaceholder": "es. Lettiera Soggiorno",
+    "app": {
+      "intro": "Se hai appena tolto Pawbby dalla scatola, prima devi configurarla. Poiché l'app originale del produttore non funziona più e la lettiera si basa su Tuya, scarica l'app ufficiale **Smart Life**.",
+      "done": "Ho l'app"
+    },
+    "pairing": {
+      "intro": "Ora mettiamo la lettiera in modalità di associazione WiFi, così l'app Smart Life può trovarla.",
+      "step1": "Sulla lettiera, premi più volte l'**icona del cerchio** [icon] finché sullo schermo compare \"Connect to WiFi\".",
+      "step2": "Premi l'**icona della spunta** [icon] per confermare.",
+      "step3": "L'icona WiFi sullo schermo ora dovrebbe lampeggiare rapidamente.",
+      "done": "Lampeggia!"
+    },
+    "network": {
+      "intro": "Ora che la lettiera lampeggia, apri l'app Smart Life sul telefono e aggiungi il dispositivo alla rete WiFi di casa.",
+      "howTo": "Come aggiungerla in Smart Life",
+      "step1": "Apri l'app **Smart Life**.",
+      "step2": "Tocca l'**icona +** in alto a destra e seleziona **Aggiungi dispositivo**.",
+      "step3": "L'app dovrebbe trovare automaticamente via Bluetooth la lettiera che lampeggia. Segui le istruzioni per inserire la password del WiFi.",
+      "emptyApp": "**Niente panico se l'app Smart Life sembra vuota!** Il produttore non vi ha mai creato un'interfaccia per la lettiera, quindi da lì non puoi controllarla. Una volta collegata al WiFi, Pawbby Reborn fa da traduttore e la riporta in vita.",
+      "check": "Verifica preliminare",
+      "confirm": "Ho collegato la lettiera alla mia rete WiFi con l'app Smart Life."
+    },
+    "link": {
+      "intro": "Collega la lettiera in locale! Estrai subito le credenziali con l'app Smart Life oppure inseriscile a mano.",
+      "qrTab": "⚡ Collegamento QR rapido",
+      "manualTab": "🛠️ Guida manuale sviluppatore",
+      "qrStep1": "1. Inserisci lo User Code di Smart Life",
+      "userCodeHint": "Apri **Smart Life** → tocca **Me** (Profilo) → tocca **⚙️ Impostazioni** → **Account e sicurezza** → copia il tuo **User Code**.",
+      "userCodePlaceholder": "es. ay159... (User Code Tuya)",
+      "qrStep2": "2. Scansiona con l'app Smart Life",
+      "verified": "✓ Verificato!",
+      "scanHint": "Apri **Smart Life**, tocca il **+** in alto a destra, seleziona **Scansiona**, inquadra questo codice QR e tocca **Conferma accesso**.",
+      "scanNote": "**Nota:** l'app chiederà di autorizzare *\"Home Assistant\"*. È normale: usa il gateway pubblico ufficiale di Tuya per la condivisione dei dispositivi, così estrae la chiave locale senza un account sviluppatore a pagamento.",
+      "qrStep3": "3. Dispositivi trovati",
+      "pawbbyBox": "Lettiera Pawbby",
+      "selected": "✓ Selezionato",
+      "select": "Seleziona",
+      "extractedKey": "Chiave locale estratta",
+      "readyToConnect": "Pronto a connettersi",
+      "networkScan": "Scansione rete locale",
+      "scanAgain": "Ripeti scansione",
+      "scanning": "Ricerca di dispositivi Tuya sul WiFi...",
+      "smartDevice": "Dispositivo smart",
+      "noDevices": "Nessun dispositivo rilevato in broadcast. Puoi inserire l'ID dispositivo a mano qui sotto.",
+      "deviceId": "ID dispositivo",
+      "localIp": "Indirizzo IP locale (facoltativo)",
+      "localIpPlaceholder": "es. 192.168.1.100 (vuoto = ricerca automatica)",
+      "localKeyPlaceholder": "Chiave segreta di 16 caratteri",
+      "connectNow": "Connetti ora",
+      "refreshQr": "Aggiorna QR",
+      "generateQr": "Genera codice QR",
+      "waitingForScan": "In attesa della scansione...",
+      "found": "Trovati: {count}",
+      "unnamedDevice": "Dispositivo senza nome",
+      "key": "Chiave"
+    },
+    "guide": {
+      "title": "Come collegare la tua app",
+      "screenshot": "Schermata del passo {n}",
+      "step1": "**Passo 1.** Vai su [iot.tuya.com](https://iot.tuya.com/) e registra un account sviluppatore gratuito.",
+      "step2": "**Passo 2.** Dopo aver creato l'account, clicca su **Cloud** nel menu a sinistra, poi su **Project Management**.",
+      "step3": "**Passo 3.** Clicca sul pulsante blu **Create Cloud Project**.",
+      "step4": "**Passo 4.** Compila il modulo: Industry → *Smart Home*, Development Method → *Custom*.\n**Importante:** seleziona il Data Center corrispondente all'area geografica in cui è registrata la tua app Smart Life!",
+      "step5": "**Passo 5.** Nella sezione API Services, assicurati di aggiungere **Smart Home Basic Service**, poi clicca su Authorize.",
+      "step6": "**Passo 6.** Clicca sulla scheda **Devices** in alto, poi su **Link Tuya App Account** e su **Add App Account** per mostrare un codice QR.",
+      "step7": "**Passo 7.** Apri l'app Smart Life sul telefono, tocca il `+` o l'icona dello scanner e inquadra il codice QR sullo schermo del computer. Tocca **Conferma accesso** sul telefono.",
+      "step8": "**Passo 8.** Sullo schermo del computer comparirà una finestra di autorizzazione. Lascia *Automatic Link* e clicca su **OK**.",
+      "step9": "**Passo 9.** Tuya potrebbe mostrarti un riepilogo dei dispositivi collegati. Chiudi quel pannello per tornare alla pagina del progetto.",
+      "step10": "**Passo 10.** Clicca su **Cloud** nel menu a sinistra, poi su **API Explorer**.",
+      "step11": "**Passo 11.** Cerca *Query Device Details*. Inserisci nel campo il **Device ID** che trovi subito sotto questo testo, clicca su Submit e copia la **local_key** dal pannello di destra!",
+      "expanded": "Schermata di configurazione ingrandita"
+    },
+    "litter": {
+      "intro": "Seleziona la lettiera che usi. Così il sensore di peso del tamburo e l'algoritmo vengono calibrati sulla densità corretta.",
+      "zeroTitle": "Tamburo vuoto? Tara subito la bilancia",
+      "zeroHint": "Tarare la bilancia su un pavimento piano e a tamburo vuoto garantisce una pesatura precisa del gatto ed evita falsi avvisi di lettiera scarsa.",
+      "zeroing": "Taratura...",
+      "zeroed": "Bilancia tarata",
+      "zero": "Tara bilancia"
+    },
+    "delay": {
+      "intro": "Quanto deve aspettare la lettiera dopo l'uscita del gatto prima di avviare il ciclo? Lasciare assestare i grumi per qualche minuto evita residui appiccicosi e mantiene pulito il tamburo.",
+      "custom": "Attesa personalizzata",
+      "customHint": "Scegli un ritardo tra 1 e 60 minuti",
+      "summary": "La lettiera si pulirà **{n} min** dopo l'uscita del gatto.",
+      "quick": "Grumi rapidi",
+      "quickDesc": "Agglomerazione veloce e meno odori",
+      "standard": "Grumi standard",
+      "standardDesc": "Miglior equilibrio tra pulizia e compattezza dei grumi",
+      "firm": "Grumi compatti",
+      "firmDesc": "Ideale per pellet vegetali e lettiere di tofu",
+      "deep": "Grumi profondi",
+      "deepDesc": "Permette il completo assorbimento dell'umidità",
+      "multiCat": "Più gatti",
+      "multiCatDesc": "Pausa più lunga per case con diversi gatti",
+      "default": "{n} min (predefinito)"
+    },
+    "success": {
+      "title": "Connessione riuscita!",
+      "intro": "Ora Pawbby Reborn comunica in modo sicuro con la tua lettiera, al 100% in locale. Hai aggirato completamente il cloud Tuya!",
+      "apps": "**E le app?**\nPuoi tranquillamente eliminare del tutto il tuo account sviluppatore Tuya IoT e disinstallare l'app Smart Life dal telefono. D'ora in poi gestirai tutto con Pawbby Reborn!",
+      "important": "**Importante:** non usare \"Rimuovi dispositivo\" nel tuo account Smart Life prima di disinstallare l'app e non eliminare il tuo account utente Smart Life. Se il dispositivo viene rimosso dal cloud utente, si scollegherà del tutto dal WiFi.",
+      "finish": "Termina e vai alla dashboard"
+    },
+    "errors": {
+      "userCode": "Inserisci prima il tuo User Code di Smart Life.",
+      "deviceId": "L'ID dispositivo è obbligatorio.",
+      "addDevice": "Impossibile aggiungere il dispositivo"
+    }
   },
   "litter": {
     "tabs": {
@@ -130,14 +318,20 @@
     "record": {
       "title": "Registro dettagliato",
       "pawIdHint": "PawID riconosce i gatti in base al loro peso. Aggiornalo tempestivamente se il peso del tuo gatto cambia.",
-      "unknownCats": "Gatti sconosciuti"
+      "unknownCats": "Gatti sconosciuti",
+      "assign": "Assegna",
+      "empty": "Nessuna registrazione trovata.",
+      "assignTitle": "Assegna a un animale",
+      "assignQuestion": "Quale gatto ha usato la lettiera?",
+      "assignFailed": "Impossibile assegnare l'animale"
     },
     "history": {
       "title": "Dati storici",
       "dailyVisits": "Visite giornaliere",
       "avgWeight": "Peso medio ({unit})",
       "avgDuration": "Durata media (secondi)",
-      "estWaste": "Rifiuti stimati (g)"
+      "estWaste": "Rifiuti stimati (g)",
+      "empty": "Nessun dato storico disponibile."
     },
     "settings": {
       "title": "Impostazioni lettiera",
@@ -156,7 +350,16 @@
       "quietPeriodActive": "Pulizia in pausa dalle {start} alle {stop}",
       "litterType": "Tipo di lettiera",
       "litterTypeDesc": "Calibra la bilancia del tamburo in base alla densità della tua lettiera",
-      "reportedBy": "Segnalato dal dispositivo {age} fa"
+      "reportedBy": "Segnalato dal dispositivo {age} fa",
+      "waitingHint": "È stata richiesta una prima istantanea; se è online, la lettiera risponde in pochi secondi.",
+      "from": "Dalle",
+      "to": "alle",
+      "waiting": "In attesa che la lettiera comunichi le sue impostazioni.",
+      "quietPeriodLength": "L'app originale consigliava una fascia tra 1 e 12 ore ({hours} h selezionate).",
+      "quietPeriodClock": "Gli orari seguono l'orologio della lettiera, sincronizzato con il fuso orario del tuo account ({timezone}).",
+      "waitingForDevice": "In attesa del dispositivo...",
+      "updateFailed": "Impossibile aggiornare l'impostazione",
+      "litterTypeNumber": "Tipo {id}"
     },
     "deviceSettings": {
       "title": "Impostazioni dispositivo",
@@ -166,7 +369,9 @@
       "ipAddress": "Indirizzo IP",
       "localKey": "Chiave locale (Local Key)",
       "saveChanges": "Salva modifiche",
-      "deleteDevice": "Elimina dispositivo"
+      "deleteDevice": "Elimina dispositivo",
+      "updateFailed": "Impossibile aggiornare il dispositivo",
+      "confirmDelete": "Vuoi davvero eliminare questo dispositivo?"
     },
     "modal": {
       "selectType": "Seleziona tipo di lettiera",
@@ -224,7 +429,8 @@
       "emptyDesc": "Scarica tutta la lettiera nel cassetto",
       "tare": "Tara bilancia",
       "tareDesc": "Calibra la bilancia vuota a 0g",
-      "cancelClean": "Interrompi ciclo"
+      "cancelClean": "Interrompi ciclo",
+      "title": "Comandi dispositivo"
     },
     "status": {
       "idle": "In attesa",
@@ -242,6 +448,59 @@
       "catNear": "Gatto nelle vicinanze",
       "sufficient": "Sufficiente",
       "low": "Lettiera quasi esaurita"
+    },
+    "pod": {
+      "counter": "Contatore capsula deodorante",
+      "counterHint": "Il firmware indica **{days} giorni** rimanenti: azzera dopo aver inserito una nuova capsula",
+      "reset": "Azzera",
+      "title": "Capsula deodorante",
+      "neverReset": "Mai azzerata",
+      "reset30": "Azzera per 30 giorni (consigliato)",
+      "reset60": "Azzera per 60 giorni",
+      "resetFailed": "Impossibile azzerare il deodorante",
+      "confirmReset": "Azzerare il contatore della capsula deodorante sulla lettiera? Fallo dopo aver inserito una nuova capsula.",
+      "lastReset": "Ultimo azzeramento: {date}"
+    },
+    "confirm": {
+      "safetyTitle": "Avviso di sicurezza",
+      "safetyText": "**Non avviare mai un ciclo manuale se un gatto è dentro o vicino alla lettiera.**\n\nProcedendo, ti assumi la piena responsabilità di verificare che la macchina sia libera e sicura da azionare.",
+      "safetyConfirm": "Ho capito, procedi",
+      "emptyTitle": "Svuotare la lettiera?",
+      "emptyText": "Verrà scaricata **tutta la lettiera, pulita e sporca,** direttamente nel cassetto. L'azione non può essere annullata e dovrai riempire di nuovo tutto.",
+      "emptyConfirm": "Sì, svuota",
+      "tareText": "Prima di tarare la bilancia, assicurati che nella lettiera non ci siano gatti e che sia ferma su una superficie piana.",
+      "tareConfirm": "Tara ora"
+    },
+    "events": {
+      "unknownCat": "Un gatto sconosciuto",
+      "aCat": "Un gatto",
+      "toileted": "{name} ha usato la lettiera (peso: {weight}, durata: {seconds}s)",
+      "quick-visit": "{name} ha fatto una visita senza usare la lettiera (peso: {weight}, durata: {seconds}s)",
+      "reset-deodorizer": "Capsula deodorante azzerata per {days} giorni.",
+      "settings-changed": "Impostazione del dispositivo modificata tramite Pawbby Reborn.",
+      "settingChanged": "{setting}: {value} (modifica tramite Pawbby Reborn)",
+      "podCounterReset": "Contatore della capsula deodorante azzerato sul dispositivo (tramite Pawbby Reborn).",
+      "manual-clean": "Ciclo di pulizia manuale avviato dai tasti del dispositivo.",
+      "manual-clean-app": "Ciclo di pulizia manuale avviato tramite l'app Pawbby.",
+      "auto-clean": "Ciclo di pulizia automatica avviato.",
+      "clean-completed": "Ciclo di pulizia completato con successo.",
+      "flatten": "Ciclo di livellamento avviato dai tasti del dispositivo.",
+      "flatten-app": "Ciclo di livellamento avviato tramite l'app Pawbby.",
+      "auto-flatten": "La lettiera ha livellato automaticamente la superficie dopo l'uso.",
+      "empty": "Ciclo di svuotamento nel cassetto avviato dai tasti del dispositivo.",
+      "empty-app": "Ciclo di svuotamento nel cassetto avviato tramite l'app Pawbby.",
+      "lid-removed": "Sicurezza: il coperchio è stato rimosso dalla lettiera.",
+      "lid-replaced": "Il coperchio è stato rimesso sulla lettiera.",
+      "bin-removed": "Sicurezza: il cassetto dei rifiuti è stato rimosso.",
+      "bin-replaced": "Il cassetto dei rifiuti è stato inserito.",
+      "litter-added": "Aggiunta lettiera nuova: {weight}.",
+      "litter-removed": "Lettiera rimossa: {weight}.",
+      "bin-normal": "Il livello del cassetto è tornato normale.",
+      "bin-full": "Il cassetto è pieno.",
+      "litter-low": "Avviso sensore: la lettiera è quasi esaurita. Aggiungine altra.",
+      "litter-sufficient": "Il livello della lettiera è di nuovo sufficiente.",
+      "drum-removed": "Sicurezza: il tamburo è stato rimosso dalla lettiera.",
+      "drum-installed": "Il tamburo è stato reinstallato."
     }
   },
   "oidc": {
@@ -284,5 +543,159 @@
     "allowedGroup": "Gruppo consentito (facoltativo)",
     "allowedGroupHint": "Solo i membri di questo gruppo e del gruppo amministratori possono accedere con il provider.",
     "groupsClaim": "Claim dei gruppi"
+  },
+  "auth": {
+    "welcomeBack": "Bentornato!",
+    "loginHint": "Inserisci la password per accedere alla dashboard.",
+    "namePlaceholder": "es. Mario Rossi",
+    "welcome": "Benvenuto!",
+    "registerHint": "Crea il tuo account amministratore locale per proteggere la dashboard di Pawbby Reborn.",
+    "yourName": "Il tuo nome",
+    "setPasswordHint": "Per proteggere la dashboard da accessi non autorizzati sulla rete locale e gestire gli utenti secondari, crea una password di amministratore.",
+    "signingIn": "Accesso in corso...",
+    "signIn": "Accedi",
+    "needAccount": "Devi configurare il tuo account amministratore?",
+    "createAccount": "Crea account",
+    "creatingAccount": "Creazione account...",
+    "welcomeToVersion": "Ti diamo il benvenuto in {version}!",
+    "securingDashboard": "Protezione in corso...",
+    "secureDashboard": "Proteggi dashboard"
+  },
+  "about": {
+    "support": "Supporto della community",
+    "license": "Licenza open source",
+    "dco": "Licenza DCO",
+    "credits": "Creato con ❤️ da [author] e dalla community"
+  },
+  "errorPage": {
+    "title": "Qualcosa non va...",
+    "description": "Si è verificato un errore critico durante l'avvio o l'elaborazione della richiesta. Di solito dipende da una connessione al database mancante o da un problema di configurazione.",
+    "quickFixes": "Soluzioni rapide:",
+    "fixUrl": "Controlla che `DATABASE_URL` sia impostato correttamente nell'ambiente o nel file `.env`.",
+    "fixFile": "Assicurati che il file del database (ad es. `pawbby.db`, `dev.db`) esista e sia leggibile.",
+    "fixDocker": "Se usi Docker, prova a eseguire `docker compose down` e poi `docker compose up --build -d`.",
+    "retry": "Ricarica e riprova"
+  },
+  "errors": {
+    "general": "Si è verificato un errore.",
+    "registration": "Si è verificato un errore durante la registrazione.",
+    "loginRequired": "Accedi di nuovo.",
+    "adminsOnly": "Solo gli amministratori possono farlo.",
+    "emailPasswordRequired": "Inserisci indirizzo email e password.",
+    "nameEmailPasswordRequired": "Inserisci un nome, un indirizzo email e una password.",
+    "invalidLogin": "Email o password non validi.",
+    "passwordsRequired": "Inserisci la password attuale e quella nuova.",
+    "passwordTooShort": "La nuova password deve avere almeno 6 caratteri.",
+    "noPassword": "Il tuo account non ha una password.",
+    "wrongPassword": "La password attuale non è corretta.",
+    "emailInUse": "Questo indirizzo email è già in uso.",
+    "userNotFound": "Utente non trovato.",
+    "ownAccount": "Non puoi eliminare il tuo account.",
+    "firstAccount": "Il primo account non può essere eliminato.",
+    "oidcDisabled": "Il Single Sign-On non è attivo.",
+    "oidcClientRequired": "Inserisci l'ID client e il segreto client.",
+    "unlinkWithoutPassword": "Non puoi scollegare un account senza password.",
+    "invalidUrl": "{field} deve essere un URL http o https valido.",
+    "providerFailed": "Impossibile caricare il provider: {details}",
+    "deviceNotFound": "Dispositivo non trovato.",
+    "deviceUnreachable": "La lettiera non è raggiungibile.",
+    "invalidSetting": "Impostazione o valore non valido.",
+    "sameTimes": "L'ora di inizio e quella di fine devono essere diverse.",
+    "mqttHostRequired": "Inserisci l'host del broker.",
+    "connectionFailed": "Connessione non riuscita.",
+    "connectionTimedOut": "Tempo di connessione scaduto.",
+    "userCodeInvalid": "Inserisci uno User Code di Smart Life valido.",
+    "qrFailed": "Impossibile generare un codice QR. Controlla il tuo User Code nell'app Smart Life.",
+    "tuyaUnreachable": "Il server Tuya non è raggiungibile.",
+    "tuyaExpired": "La sessione Tuya è scaduta. Genera un nuovo codice QR.",
+    "tuyaNoDevices": "Hai effettuato l'accesso, ma non è stato possibile caricare i tuoi dispositivi."
+  },
+  "apiDocs": {
+    "title": "Documentazione API",
+    "auth": {
+      "title": "Autenticazione",
+      "intro": "Tutti gli endpoint dell'API esterna richiedono una API Key. Puoi generarne una nella pagina Impostazioni.",
+      "header": "Includi la API Key nell'header `Authorization` delle richieste:"
+    },
+    "action": {
+      "title": "Attiva un'azione del dispositivo",
+      "intro": "Attiva un'azione sulla tua lettiera Pawbby."
+    },
+    "requestBody": "Corpo della richiesta (JSON)",
+    "exampleCurl": "Esempio cURL",
+    "setting": {
+      "title": "Modifica un'impostazione del dispositivo",
+      "intro": "Modifica un'impostazione hardware salvata sulla lettiera stessa (le opzioni offerte dall'app originale). La lettiera conferma inviando una nuova istantanea dello stato, che compare sotto `settings` in `/api/external/state` pochi secondi dopo.",
+      "settings": "Impostazioni",
+      "toggles": "`auto_clean`, `sleep_mode`, `soft_clumps`, `auto_off_screen`, `child_lock` — `true` / `false`",
+      "delay": "`auto_clean_delay` — minuti di attesa dopo l'uscita del gatto, `1`–`60`",
+      "window": "`sleep_window` — `{windowExample}` (ora locale del dispositivo; la pulizia automatica si ferma in questa fascia mentre `sleep_mode`, il periodo silenzioso, è attivo)",
+      "litterType": "`litter_type` — `0` Pawbby Natural, `1` Tofu, `2` Bentonite, `3` Mista (la lettiera usa la densità per stimare il livello)",
+      "deodorant": "`reset_deodorant` — nessun valore; azzera il contatore di durata della capsula sulla lettiera",
+      "refresh": "`refresh` — nessun valore; assicura che un'istantanea delle impostazioni sia in cache. La lettiera invia le impostazioni a ogni modifica e ogni ~10 min, quindi viene inviato qualcosa (un innocuo invio del fuso orario) solo se non esiste ancora un'istantanea; il `method` della risposta è `cached` o `timezone`",
+      "notSettable": "L'unità di peso e il fuso orario della lettiera non si impostano qui: rispecchiano sempre l'account della dashboard (Impostazioni → unità di peso / fuso orario) e vengono inviati automaticamente al dispositivo.",
+      "mqtt": "Tramite MQTT le stesse impostazioni sono esposte automaticamente come entità `switch`, `number` e `select` di Home Assistant e si possono impostare pubblicando su `{deviceTopic}` (ad es. `ON`, `5` o `22:00-07:00`)."
+    },
+    "events": {
+      "title": "Ottieni la cronologia eventi",
+      "intro": "Recupera la cronologia recente degli eventi di un dispositivo (ad es. visite dei gatti, pulizie, livellamenti).",
+      "deviceId": "`deviceId` (obbligatorio) - L'ID del tuo dispositivo.",
+      "limit": "`limit` (facoltativo) - Numero di eventi da restituire. Il valore predefinito è 50.",
+      "from": "`from` (facoltativo) - Data di inizio per filtrare gli eventi (stringa ISO 8601, ad es. `2023-10-01T00:00:00Z`).",
+      "to": "`to` (facoltativo) - Data di fine per filtrare gli eventi (stringa ISO 8601)."
+    },
+    "queryParameters": "Parametri di query",
+    "state": {
+      "title": "Ottieni lo stato in tempo reale",
+      "intro": "Restituisce lo stato attuale di un dispositivo (stato, cassetto, livello della lettiera, ultima visita, deodorante). Ideale per il polling da Home Assistant. Ometti `deviceId` per ricevere un array con tutti i dispositivi.",
+      "deviceId": "`deviceId` (facoltativo) - L'ID del tuo dispositivo. Se omesso, vengono restituiti tutti i dispositivi in un array `devices`.",
+      "exampleResponse": "Esempio di risposta",
+      "pets": "L'array `pets` elenca ogni gatto con i dati grezzi: ora dell'ultima visita, ultimo peso rilevato (kg), durata dell'ultima visita (secondi) e visite di oggi. Sono volutamente grezzi: Home Assistant conserva le statistiche a lungo termine, quindi puoi ricavare da te l'andamento di peso e durata con un helper statistiche o derivata. Tramite MQTT, ogni gatto viene pubblicato automaticamente come dispositivo Home Assistant a sé (i sensori di peso e durata usano `state_class: measurement`, così HA ne registra la cronologia)."
+    },
+    "ha": {
+      "title": "🏠 Home Assistant",
+      "intro": "Pawbby Reborn funziona subito con Home Assistant tramite l'integrazione `rest` inclusa, senza componenti personalizzati. Aggiungi quanto segue al tuo `configuration.yaml`, sostituendo `YOUR_PAWBBY_IP`, `YOUR_DEVICE_ID` e `YOUR_API_KEY`, poi riavvia Home Assistant.",
+      "sensors": "Sensori (polling dello stato in tempo reale)",
+      "buttons": "Pulsanti (attivano azioni)",
+      "commands": "Richiama i comandi da un'automazione o da uno `script` con `service: rest_command.pawbby_clean`. Home Assistant deve poter raggiungere Pawbby sulla rete locale. `WEBHOOK_STRICT_MODE` riguarda solo i webhook in uscita, non questa API in entrata.",
+      "actions": "✨ Tutte le azioni (`clean`, `flatten`, `empty`, `tare` e `cancel_clean`) sono pienamente supportate tramite controllo locale in LAN e protette da blocchi di sicurezza."
+    },
+    "mqtt": {
+      "title": "📡 MQTT e rilevamento automatico in Home Assistant",
+      "intro": "Pawbby Reborn include un bridge MQTT che si collega direttamente al tuo broker (ad es. Mosquitto). Configura le credenziali del broker in [Impostazioni > Broker MQTT](/settings).",
+      "discovery": "Una volta connesso, Pawbby annuncia automaticamente a Home Assistant tramite MQTT Discovery (`homeassistant/#`) tutte le lettiere, i gatti, i sensori, i pulsanti, le impostazioni del dispositivo (interruttori, numero per il ritardo della pulizia automatica, selettore del tipo di lettiera) e la nuova **entità Event**. **Nessuna configurazione YAML necessaria!**",
+      "eventEntity": "🏠 Entità Event di Home Assistant (`{entityName}`)",
+      "eventEntityIntro": "Senza polling né attesa di cambi di stato, ogni evento del ciclo di vita viene pubblicato all'istante come entità Event nativa di Home Assistant. Perfetto per notifiche immediate e per avviare automazioni!",
+      "eventTypes": "event_types supportati:",
+      "toileted": "`toileted` — Il gatto ha concluso la visita (include `pet`, `weight` in kg e `duration` in secondi)",
+      "quickVisit": "`quick-visit` — Il gatto è entrato un attimo ed è saltato fuori",
+      "clean": "`auto-clean` / `manual-clean` — Ciclo di pulizia avviato",
+      "cleanCompleted": "`clean-completed` — Ciclo di pulizia completato con successo",
+      "flatten": "`flatten` / `auto-flatten` — Lettiera livellata",
+      "empty": "`empty` — Ciclo di svuotamento del tamburo",
+      "binFull": "`bin-full` / `bin-normal` — Cassetto pieno / svuotato",
+      "binRemoved": "`bin-removed` / `bin-replaced` — Cassetto dei rifiuti estratto / reinserito",
+      "lid": "`lid-removed` / `lid-replaced` — Coperchio superiore rimosso / rimontato",
+      "drum": "`drum-removed` / `drum-installed` — Tamburo principale rimosso / installato",
+      "litter": "`litter-low` / `litter-sufficient` — Avviso lettiera scarsa / livello normale",
+      "automation": "Esempio di automazione Home Assistant (notifica immediata delle visite)",
+      "topics": "Riferimento dei topic MQTT",
+      "eventStream": "Flusso eventi in tempo reale:",
+      "eventStreamTopics": "`{eventTopic}` (specifico del dispositivo) e `pawbby/events` (flusso globale)",
+      "liveState": "Stato in tempo reale:",
+      "liveStateTopic": "`{stateTopic}` (JSON retained con status, wasteBin, litterLevel, cleaning, ecc.)",
+      "catTelemetry": "Telemetria dei gatti:",
+      "catTelemetryTopic": "`{petTopic}` (JSON retained con latestWeight, lastDuration, visitsToday, lastUsedAt)",
+      "availability": "Disponibilità (LWT):",
+      "actionControl": "Controllo azioni:",
+      "actionControlTopic": "`{commandTopic}` — Azioni: `clean`, `flatten`, `empty`, `tare`, `cancel_clean`",
+      "actionPayload": "Payload: `PRESS` o qualsiasi payload attiva l'azione.",
+      "entities": "Entità create automaticamente in Home Assistant",
+      "entityEvent": "**Entità Event:** `{deviceEntity}`",
+      "entitySensors": "**Sensori:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
+      "entityBinary": "**Sensori binari:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
+      "entityButtons": "**Pulsanti di azione:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
+      "entityCats": "**Dispositivi per gatto:** ogni animale viene aggiunto come dispositivo Home Assistant dedicato, con misura del peso (`state_class: measurement`), durata della visita, visite di oggi e data e ora dell'ultimo utilizzo."
+    }
   }
 }

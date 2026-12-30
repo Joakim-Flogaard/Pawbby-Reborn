@@ -15,7 +15,20 @@
     "close": "Sluiten",
     "download": "Downloaden",
     "all": "Alles",
-    "saveChanges": "Wijzigingen opslaan"
+    "saveChanges": "Wijzigingen opslaan",
+    "on": "aan",
+    "off": "uit",
+    "minutes": "{n} min",
+    "hours": "{n} u",
+    "seconds": "{n} s",
+    "optional": "(optioneel)",
+    "recommended": "Aanbevolen",
+    "selected": "Geselecteerd",
+    "testing": "Testen...",
+    "resetting": "Resetten...",
+    "saving": "Opslaan...",
+    "hide": "Verbergen",
+    "show": "Tonen"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -33,7 +46,9 @@
     "times": "keer",
     "updateAvailable": "Update beschikbaar",
     "updateDesc": "Een nieuwe versie is klaar om te installeren.",
-    "view": "Bekijken"
+    "view": "Bekijken",
+    "litterBox": "Slimme kattenbak",
+    "defaultName": "PAWBBY slimme kattenbak"
   },
   "profile": {
     "myPets": "Mijn huisdieren",
@@ -59,7 +74,12 @@
     "startDate": "Begindatum",
     "endDate": "Einddatum",
     "viewOnGithub": "Bekijk op GitHub",
-    "githubRepo": "Pawbby-Reborn Repository"
+    "githubRepo": "Pawbby-Reborn Repository",
+    "passwordMismatch": "De nieuwe wachtwoorden komen niet overeen",
+    "exportEmpty": "Geen gegevens om te exporteren.",
+    "exportFailed": "Er is een fout opgetreden bij het voorbereiden van de export.",
+    "noEmail": "Geen e-mail",
+    "passwordFailed": "Wachtwoord bijwerken mislukt"
   },
   "settings": {
     "title": "Instellingen",
@@ -92,7 +112,62 @@
     "updateAvailable": "Update beschikbaar!",
     "upToDate": "Up-to-date",
     "exportDatabase": "Database exporteren",
-    "exportDatabaseText": "Dit downloadt een veilige, geanonimiseerde kopie van je database. Alle wifi-wachtwoorden, Tuya-sleutels, IP-adressen en namen zijn permanent gewist."
+    "exportDatabaseText": "Dit downloadt een veilige, geanonimiseerde kopie van je database. Alle wifi-wachtwoorden, Tuya-sleutels, IP-adressen en namen zijn permanent gewist.",
+    "updatingText": "Pawbby Reborn wordt bijgewerkt. Dit duurt meestal 1-2 minuten. De pagina wordt automatisch vernieuwd als het klaar is.",
+    "updateInstructions": "Upgrade-instructies bekijken",
+    "updateQuestion": "Er is een nieuwe versie van het dashboard beschikbaar! Wil je die nu automatisch downloaden en installeren?",
+    "confirmUpdate": "Bevestigen en updaten",
+    "webhook": {
+      "description": "Ontvang direct een melding via Discord, Slack of ntfy wanneer je kat de kattenbak gebruikt.",
+      "url": "Webhook-URL",
+      "urlPlaceholder": "Plak Discord-, Slack- of ntfy-URL...",
+      "textOnlyHint": "Voor ntfy en andere diensten die het bericht tonen zoals het is verzonden. Laat dit uit voor Discord en Slack.",
+      "testSuccess": "Testmelding verzonden!",
+      "testFailed": "Testmelding verzenden mislukt. Controleer de URL.",
+      "textOnly": "Alleen als tekst verzenden",
+      "test": "Testmelding"
+    },
+    "mqttModal": {
+      "description": "Publiceer je kattenbak naar Home Assistant via MQTT auto-discovery. Entiteiten (sensoren + actieknoppen) verschijnen automatisch — geen YAML nodig. Verwijs naar je broker (bijv. de Mosquitto add-on).",
+      "enable": "MQTT-bridge inschakelen",
+      "host": "Brokerhost",
+      "hostPlaceholder": "192.168.1.10 of homeassistant.local",
+      "port": "Poort",
+      "baseTopic": "Basistopic",
+      "testSuccess": "Verbonden met de MQTT-broker!",
+      "username": "Gebruikersnaam",
+      "testHint": "Controleer host, poort en inloggegevens.",
+      "testFailed": "Verbinden mislukt: {reason}"
+    },
+    "controls": {
+      "description": "Stel in welke gebeurtenissen webhooks activeren en wat er op je tijdlijn verschijnt.",
+      "push": "Push-notificaties (Webhook)",
+      "timeline": "Tijdlijn op dashboard",
+      "visits": "Kattenbakbezoek",
+      "autoClean": "Automatisch reinigen",
+      "manualClean": "Handmatig reinigen",
+      "empty": "Bak legen",
+      "flatten": "Grit egaliseren",
+      "hardware": "Hardwaremeldingen"
+    },
+    "api": {
+      "description": "Genereer een API-sleutel om Pawbby vanuit externe apps te bedienen.",
+      "yourKey": "Je API-sleutel",
+      "copy": "API-sleutel kopiëren",
+      "documentation": "API-documentatie bekijken",
+      "confirmRegenerate": "Weet je zeker dat je een nieuwe API-sleutel wilt genereren? Apps die de oude sleutel gebruiken, werken dan niet meer.",
+      "generateFailed": "API-sleutel genereren mislukt.",
+      "copied": "API-sleutel gekopieerd naar klembord!",
+      "copyFailed": "Kopiëren naar klembord mislukt.",
+      "generating": "Genereren...",
+      "regenerate": "Nieuwe API-sleutel maken",
+      "generate": "API-sleutel genereren"
+    },
+    "confirmClear": "Weet je zeker dat je alle opgeslagen gegevens wilt wissen? Dit reset je profiel en huisdieren.",
+    "cleared": "Cache gewist. De app wordt nu herladen.",
+    "exportDatabaseShare": "Kom na het downloaden naar onze [Discord-server](https://discord.gg/Tw43AKZkge) en sleep het bestand naar het kanaal **#database-dump** om ons te helpen nieuwe functies te vinden!",
+    "updating": "Bijwerken...",
+    "updateManual": "Er is een nieuwe versie van het dashboard beschikbaar! Automatische updates zijn in jouw omgeving echter uitgeschakeld. Voer de upgradecommando's handmatig uit."
   },
   "users": {
     "title": "Gebruikersbeheer",
@@ -104,7 +179,12 @@
     "displayNamePlaceholder": "bijv. Jane Doe",
     "emailAddress": "E-mailadres",
     "password": "Wachtwoord",
-    "adding": "Toevoegen..."
+    "adding": "Toevoegen...",
+    "roleAdmin": "Beheerder",
+    "roleUser": "Gebruiker",
+    "confirmDelete": "Weet je zeker dat je het account van {name} wilt verwijderen?",
+    "deleteFailed": "Gebruiker verwijderen mislukt",
+    "addFailed": "Er is een fout opgetreden bij het aanmaken van de gebruiker."
   },
   "setup": {
     "steps": {
@@ -118,7 +198,115 @@
       "step8": "Helemaal klaar! 🎉"
     },
     "step1Desc": "Laten we je slimme kattenbak verbinden! Hoe wil je hem noemen?",
-    "namePlaceholder": "bijv. Woonkamer Kattenbak"
+    "namePlaceholder": "bijv. Woonkamer Kattenbak",
+    "app": {
+      "intro": "Heb je je Pawbby net uitgepakt, dan moet je hem eerst instellen. De originele app van de fabrikant werkt niet meer en de kattenbak draait onder de motorkap op Tuya, dus download de officiële **Smart Life**-app.",
+      "done": "Ik heb de app"
+    },
+    "pairing": {
+      "intro": "Nu zetten we de kattenbak in de wifi-koppelmodus, zodat de Smart Life-app hem kan vinden.",
+      "step1": "Druk op de kattenbak zelf meerdere keren op het **cirkelpictogram** [icon] tot op het scherm \"Connect to WiFi\" staat.",
+      "step2": "Druk op het **vinkje** [icon] om te bevestigen.",
+      "step3": "Het wifi-pictogram op het scherm knippert nu snel.",
+      "done": "Hij knippert!"
+    },
+    "network": {
+      "intro": "Nu de bak knippert, open je de Smart Life-app op je telefoon en voeg je het apparaat toe aan je wifi-netwerk thuis.",
+      "howTo": "Toevoegen in Smart Life",
+      "step1": "Open de **Smart Life**-app.",
+      "step2": "Tik rechtsboven op het **+ pictogram** en kies **Add Device**.",
+      "step3": "De app vindt de knipperende kattenbak normaal automatisch via Bluetooth. Volg de stappen om je wifi-wachtwoord in te voeren.",
+      "emptyApp": "**Geen paniek als de Smart Life-app leeg lijkt!** De fabrikant heeft daar nooit een bediening voor gemaakt, dus je kunt de bak er niet mee bedienen. Zodra hij op je wifi zit, neemt Pawbby Reborn het over als vertaallaag en brengt alles weer tot leven.",
+      "check": "Controle vooraf",
+      "confirm": "Ik heb de kattenbak met de Smart Life-app verbonden met mijn wifi-netwerk."
+    },
+    "link": {
+      "intro": "Verbind je kattenbak lokaal! Haal je gegevens direct op met je Smart Life-app, of voer ze handmatig in.",
+      "qrTab": "⚡ Snel koppelen met QR",
+      "manualTab": "🛠️ Handleiding voor ontwikkelaars",
+      "qrStep1": "1. Voer je Smart Life User Code in",
+      "userCodeHint": "Open **Smart Life** → tik op **Me** (profiel) → tik op **⚙️ Settings** → **Account and Security** → kopieer je **User Code**.",
+      "userCodePlaceholder": "bijv. ay159... (Tuya User Code)",
+      "qrStep2": "2. Scan met de Smart Life-app",
+      "verified": "✓ Geverifieerd!",
+      "scanHint": "Open **Smart Life**, tik rechtsboven op de **+**, kies **Scan**, scan deze QR-code en tik op **Confirm Login**.",
+      "scanNote": "**Let op:** de app vraagt om *\"Home Assistant\"* te autoriseren. Dat klopt: hiermee wordt via de officiële openbare deelfunctie van Tuya je lokale sleutel opgehaald, zonder betaald ontwikkelaarsaccount.",
+      "qrStep3": "3. Gevonden apparaten",
+      "pawbbyBox": "Pawbby-bak",
+      "selected": "✓ Geselecteerd",
+      "select": "Selecteren",
+      "extractedKey": "Opgehaalde lokale sleutel",
+      "readyToConnect": "Klaar om te verbinden",
+      "networkScan": "Lokaal netwerk scannen",
+      "scanAgain": "Opnieuw scannen",
+      "scanning": "Wifi scannen op Tuya-apparaten...",
+      "smartDevice": "Slim apparaat",
+      "noDevices": "Er zijn nu geen apparaten via broadcast gevonden. Je kunt de Device ID hieronder handmatig invoeren.",
+      "deviceId": "Device ID",
+      "localIp": "Lokaal IP-adres (optioneel)",
+      "localIpPlaceholder": "bijv. 192.168.1.100 (leeg = automatisch zoeken)",
+      "localKeyPlaceholder": "Geheime sleutel van 16 tekens",
+      "connectNow": "Nu verbinden",
+      "refreshQr": "QR vernieuwen",
+      "generateQr": "QR-code genereren",
+      "waitingForScan": "Wachten op scan...",
+      "found": "{count} gevonden",
+      "unnamedDevice": "Naamloos apparaat",
+      "key": "Sleutel"
+    },
+    "guide": {
+      "title": "Zo koppel je je app",
+      "screenshot": "Schermafbeelding van stap {n}",
+      "step1": "**Stap 1.** Ga naar [iot.tuya.com](https://iot.tuya.com/) en maak een gratis ontwikkelaarsaccount aan.",
+      "step2": "**Stap 2.** Klik na het aanmaken van je account in het linkermenu op **Cloud** en dan op **Project Management**.",
+      "step3": "**Stap 3.** Klik op de blauwe knop **Create Cloud Project**.",
+      "step4": "**Stap 4.** Vul het formulier in: Industry → *Smart Home*, Development Method → *Custom*.\n**Belangrijk:** kies het Data Center dat geografisch overeenkomt met waar je Smart Life-app is geregistreerd!",
+      "step5": "**Stap 5.** Voeg in het onderdeel API Services zeker **Smart Home Basic Service** toe en klik op Authorize.",
+      "step6": "**Stap 6.** Klik bovenaan op het tabblad **Devices**, dan op **Link Tuya App Account** en op **Add App Account** om een QR-code te tonen.",
+      "step7": "**Stap 7.** Open de Smart Life-app op je telefoon, tik op het `+` of het scanpictogram en scan de QR-code op je computerscherm. Tik op je telefoon op **Confirm Login**.",
+      "step8": "**Stap 8.** Op je computerscherm verschijnt nu een autorisatievenster. Laat het op *Automatic Link* staan en klik op **OK**.",
+      "step9": "**Stap 9.** Tuya toont misschien een overzicht van je gekoppelde apparaten. Klik ernaast of sluit dat paneel om terug te gaan naar de projectpagina.",
+      "step10": "**Stap 10.** Klik in het linkermenu op **Cloud** en dan op **API Explorer**.",
+      "step11": "**Stap 11.** Zoek op *Query Device Details*. Vul de **Device ID** die direct onder deze tekst staat in het invoerveld in, klik op Submit en kopieer de **local_key** uit het rechterpaneel!",
+      "expanded": "Vergrote schermafbeelding van de installatie"
+    },
+    "litter": {
+      "intro": "Kies het kattengrit dat je in je bak doet. Zo worden de gewichtssensor van de trommel en het algoritme op de juiste dichtheid afgestemd.",
+      "zeroTitle": "Trommel leeg? Zet de weegschaal op nul",
+      "zeroHint": "Kalibreren (tarreren) op een vlakke vloer met een lege trommel zorgt dat je kat goed wordt gewogen en voorkomt valse meldingen dat het grit bijna op is.",
+      "zeroing": "Nulstellen...",
+      "zeroed": "Weegschaal op nul",
+      "zero": "Op nul zetten"
+    },
+    "delay": {
+      "intro": "Hoe lang moet de bak wachten met reinigen nadat je kat eruit is? Als klonten een paar minuten kunnen uitharden, blijft er niets plakken en blijft de trommel schoon.",
+      "custom": "Eigen wachttijd",
+      "customHint": "Kies een vertraging tussen 1 en 60 minuten",
+      "summary": "De bak reinigt zichzelf **{n} min** nadat je kat eruit is.",
+      "quick": "Snelle klont",
+      "quickDesc": "Snel klonten en minder geur",
+      "standard": "Standaardklont",
+      "standardDesc": "Beste balans tussen hygiëne en stevige klonten",
+      "firm": "Stevige klonten",
+      "firmDesc": "Ideaal voor plantaardige korrels en tofugrit",
+      "deep": "Volledig klonten",
+      "deepDesc": "Vocht kan volledig worden opgenomen",
+      "multiCat": "Meerdere katten",
+      "multiCatDesc": "Langere pauze bij meerdere katten in huis",
+      "default": "{n} min (standaard)"
+    },
+    "success": {
+      "title": "Verbinding gelukt!",
+      "intro": "Pawbby Reborn praat nu veilig en 100% lokaal met je kattenbak. Je hebt de Tuya-cloud volledig omzeild!",
+      "apps": "**En de apps dan?**\nJe kunt je Tuya IoT-ontwikkelaarsaccount gerust helemaal verwijderen en de Smart Life-app van je telefoon halen. Vanaf nu regel je alles via Pawbby Reborn!",
+      "important": "**Belangrijk:** gebruik niet \"Remove Device\" in je Smart Life-account voordat je de app verwijdert, en verwijder je Smart Life-gebruikersaccount niet. Als het apparaat uit de cloud wordt verwijderd, verdwijnt het helemaal van je wifi.",
+      "finish": "Afronden en naar dashboard"
+    },
+    "errors": {
+      "userCode": "Voer eerst je Smart Life User Code in.",
+      "deviceId": "Device ID is verplicht.",
+      "addDevice": "Apparaat toevoegen mislukt"
+    }
   },
   "litter": {
     "tabs": {
@@ -130,14 +318,20 @@
     "record": {
       "title": "Gedetailleerd rapport",
       "pawIdHint": "PawID herkent katten op basis van gewicht, werk dit direct bij als het gewicht van je kat verandert.",
-      "unknownCats": "Onbekende katten"
+      "unknownCats": "Onbekende katten",
+      "assign": "Toewijzen",
+      "empty": "Geen registraties gevonden.",
+      "assignTitle": "Toewijzen aan huisdier",
+      "assignQuestion": "Welke kat heeft de kattenbak gebruikt?",
+      "assignFailed": "Huisdier toewijzen mislukt"
     },
     "history": {
       "title": "Historische gegevens",
       "dailyVisits": "Dagelijkse bezoeken",
       "avgWeight": "Gemiddeld gewicht ({unit})",
       "avgDuration": "Gemiddelde tijdsduur (seconden)",
-      "estWaste": "Geschatte hoeveelheid afval (g)"
+      "estWaste": "Geschatte hoeveelheid afval (g)",
+      "empty": "Geen historische gegevens beschikbaar."
     },
     "settings": {
       "title": "Kattenbak instellingen",
@@ -156,7 +350,16 @@
       "quietPeriodActive": "Automatisch reinigen gepauzeerd van {start} tot {stop}",
       "litterType": "Type kattenbakvulling",
       "litterTypeDesc": "Kalibreert de weegschaal voor de dichtheid van je grit",
-      "reportedBy": "Gemeld door het apparaat {age}"
+      "reportedBy": "Gemeld door het apparaat {age}",
+      "waitingHint": "Er is een eerste momentopname opgevraagd; als de bak online is, antwoordt hij binnen enkele seconden.",
+      "from": "Van",
+      "to": "tot",
+      "waiting": "Wachten tot de kattenbak zijn instellingen meldt.",
+      "quietPeriodLength": "De originele app raadde een periode van 1 tot 12 uur aan ({hours} u gekozen).",
+      "quietPeriodClock": "De tijden volgen de klok van de bak, die gelijkloopt met de tijdzone van je account ({timezone}).",
+      "waitingForDevice": "Wachten op het apparaat...",
+      "updateFailed": "Instelling bijwerken mislukt",
+      "litterTypeNumber": "Type {id}"
     },
     "deviceSettings": {
       "title": "Apparaatinstellingen",
@@ -166,7 +369,9 @@
       "ipAddress": "IP-adres",
       "localKey": "Lokale sleutel (Local Key)",
       "saveChanges": "Wijzigingen opslaan",
-      "deleteDevice": "Apparaat verwijderen"
+      "deleteDevice": "Apparaat verwijderen",
+      "updateFailed": "Apparaat bijwerken mislukt",
+      "confirmDelete": "Weet je zeker dat je dit apparaat wilt verwijderen?"
     },
     "modal": {
       "selectType": "Selecteer type kattenbakvulling",
@@ -224,7 +429,8 @@
       "emptyDesc": "Gooi alle vulling in de afvalbak",
       "tare": "Nulpunt kalibreren (Tare)",
       "tareDesc": "Kalibreer lege weegschaal naar 0g",
-      "cancelClean": "Cyclus stoppen"
+      "cancelClean": "Cyclus stoppen",
+      "title": "Apparaatbediening"
     },
     "status": {
       "idle": "Stand-by",
@@ -242,6 +448,59 @@
       "catNear": "Kat in de buurt",
       "sufficient": "Voldoende",
       "low": "Grit bijna op"
+    },
+    "pod": {
+      "counter": "Teller van de geurcapsule",
+      "counterHint": "De firmware meldt nog **{days} dagen** — reset na het plaatsen van een nieuwe capsule",
+      "reset": "Resetten",
+      "title": "Geurcapsule",
+      "neverReset": "Nooit gereset",
+      "reset30": "Resetten voor 30 dagen (aanbevolen)",
+      "reset60": "Resetten voor 60 dagen",
+      "resetFailed": "Geurcapsule resetten mislukt",
+      "confirmReset": "De teller van de geurcapsule op de kattenbak resetten? Doe dit na het plaatsen van een nieuwe capsule.",
+      "lastReset": "Laatst gereset: {date}"
+    },
+    "confirm": {
+      "safetyTitle": "Veiligheidswaarschuwing",
+      "safetyText": "**Start nooit een handmatige cyclus als er een kat in of bij de kattenbak is.**\n\nAls je doorgaat, ben je er zelf volledig verantwoordelijk voor dat de machine vrij is en veilig kan draaien.",
+      "safetyConfirm": "Ik begrijp het, doorgaan",
+      "emptyTitle": "Kattenbak legen?",
+      "emptyText": "Hiermee gaat **al het schone en vuile grit** direct in de opvangbak. Dit kan niet ongedaan worden gemaakt en je moet de bak daarna helemaal opnieuw vullen.",
+      "emptyConfirm": "Ja, grit legen",
+      "tareText": "Zorg dat er geen kat in de kattenbak zit en dat de bak vlak en stabiel staat voordat je de weegschaal kalibreert.",
+      "tareConfirm": "Nu op nul zetten"
+    },
+    "events": {
+      "unknownCat": "Een onbekende kat",
+      "aCat": "Een kat",
+      "toileted": "{name} heeft de kattenbak gebruikt (gewicht: {weight}, duur: {seconds}s)",
+      "quick-visit": "{name} kwam langs maar gebruikte de bak niet (gewicht: {weight}, duur: {seconds}s)",
+      "reset-deodorizer": "Geurcapsule gereset voor {days} dagen.",
+      "settings-changed": "Apparaatinstelling gewijzigd via Pawbby Reborn.",
+      "settingChanged": "{setting}: {value} (gewijzigd via Pawbby Reborn)",
+      "podCounterReset": "Teller van de geurcapsule gereset op het apparaat (via Pawbby Reborn).",
+      "manual-clean": "Handmatige reinigingscyclus gestart op het apparaat zelf.",
+      "manual-clean-app": "Handmatige reinigingscyclus gestart via de Pawbby-app.",
+      "auto-clean": "Automatische reinigingscyclus gestart.",
+      "clean-completed": "Reinigingscyclus voltooid.",
+      "flatten": "Egaliseercyclus gestart op het apparaat zelf.",
+      "flatten-app": "Egaliseercyclus gestart via de Pawbby-app.",
+      "auto-flatten": "De kattenbak heeft het grit na gebruik automatisch geëgaliseerd.",
+      "empty": "Legen naar de opvangbak gestart op het apparaat zelf.",
+      "empty-app": "Legen naar de opvangbak gestart via de Pawbby-app.",
+      "lid-removed": "Veiligheidsmelding: het deksel is van de kattenbak gehaald.",
+      "lid-replaced": "Het deksel is weer op de kattenbak geplaatst.",
+      "bin-removed": "Veiligheidsmelding: de opvangbak is verwijderd.",
+      "bin-replaced": "De opvangbak is geplaatst.",
+      "litter-added": "Er is {weight} vers grit in de bak gedaan.",
+      "litter-removed": "Er is {weight} grit uit de bak gehaald.",
+      "bin-normal": "Het niveau van de opvangbak is weer normaal.",
+      "bin-full": "De opvangbak is vol.",
+      "litter-low": "Sensormelding: het grit is bijna op. Bijvullen nodig.",
+      "litter-sufficient": "Er is weer voldoende grit.",
+      "drum-removed": "Veiligheidsmelding: de trommel is uit de kattenbak gehaald.",
+      "drum-installed": "De trommel is teruggeplaatst."
     }
   },
   "oidc": {
@@ -284,5 +543,159 @@
     "allowedGroup": "Toegestane groep (optioneel)",
     "allowedGroupHint": "Alleen leden van deze groep en de beheerdersgroep kunnen inloggen met de provider.",
     "groupsClaim": "Groups-claim"
+  },
+  "auth": {
+    "welcomeBack": "Welkom terug!",
+    "loginHint": "Voer je wachtwoord in om het dashboard te openen.",
+    "namePlaceholder": "bijv. John Doe",
+    "welcome": "Welkom!",
+    "registerHint": "Maak je lokale beheerdersaccount aan om je Pawbby Reborn-dashboard te beveiligen.",
+    "yourName": "Je naam",
+    "setPasswordHint": "Maak een beheerderswachtwoord aan om je dashboard te beschermen tegen onbevoegde toegang via het lokale netwerk en om subgebruikers te kunnen beheren.",
+    "signingIn": "Inloggen...",
+    "signIn": "Inloggen",
+    "needAccount": "Moet je je beheerdersaccount nog instellen?",
+    "createAccount": "Account aanmaken",
+    "creatingAccount": "Account aanmaken...",
+    "welcomeToVersion": "Welkom bij {version}!",
+    "securingDashboard": "Dashboard beveiligen...",
+    "secureDashboard": "Dashboard beveiligen"
+  },
+  "about": {
+    "support": "Hulp van de community",
+    "license": "Opensourcelicentie",
+    "dco": "DCO-licentie",
+    "credits": "Gemaakt met ❤️ door [author] en de community"
+  },
+  "errorPage": {
+    "title": "Er klopt iets niet...",
+    "description": "Er is een kritieke fout opgetreden bij het opstarten of bij het verwerken van je verzoek. Meestal komt dit door een ontbrekende databaseverbinding of een configuratiefout.",
+    "quickFixes": "Snelle oplossingen:",
+    "fixUrl": "Controleer of `DATABASE_URL` goed is ingesteld in je omgeving of `.env`-bestand.",
+    "fixFile": "Controleer of het databasebestand (bijv. `pawbby.db`, `dev.db`) echt bestaat en leesbaar is.",
+    "fixDocker": "Draai je in Docker, voer dan `docker compose down` uit en daarna `docker compose up --build -d`.",
+    "retry": "Vernieuwen en opnieuw"
+  },
+  "errors": {
+    "general": "Er is een fout opgetreden.",
+    "registration": "Er is een fout opgetreden bij het registreren.",
+    "loginRequired": "Log opnieuw in.",
+    "adminsOnly": "Alleen beheerders kunnen dit doen.",
+    "emailPasswordRequired": "Voer je e-mailadres en wachtwoord in.",
+    "nameEmailPasswordRequired": "Voer een naam, e-mailadres en wachtwoord in.",
+    "invalidLogin": "Ongeldig e-mailadres of wachtwoord.",
+    "passwordsRequired": "Voer je huidige en nieuwe wachtwoord in.",
+    "passwordTooShort": "Het nieuwe wachtwoord moet minstens 6 tekens lang zijn.",
+    "noPassword": "Je account heeft geen wachtwoord.",
+    "wrongPassword": "Het huidige wachtwoord is onjuist.",
+    "emailInUse": "Dit e-mailadres is al in gebruik.",
+    "userNotFound": "Deze gebruiker is niet gevonden.",
+    "ownAccount": "Je kunt je eigen account niet verwijderen.",
+    "firstAccount": "Het eerste account kan niet worden verwijderd.",
+    "oidcDisabled": "Single Sign-On is niet ingeschakeld.",
+    "oidcClientRequired": "Voer de client-ID en het client-secret in.",
+    "unlinkWithoutPassword": "Je kunt een account zonder wachtwoord niet ontkoppelen.",
+    "invalidUrl": "{field} moet een geldige http- of https-URL zijn.",
+    "providerFailed": "Kan de provider niet laden: {details}",
+    "deviceNotFound": "Dit apparaat is niet gevonden.",
+    "deviceUnreachable": "De kattenbak is niet bereikbaar.",
+    "invalidSetting": "Deze instelling of waarde is niet geldig.",
+    "sameTimes": "De begin- en eindtijd moeten verschillen.",
+    "mqttHostRequired": "Voer de brokerhost in.",
+    "connectionFailed": "De verbinding is mislukt.",
+    "connectionTimedOut": "De verbinding duurde te lang.",
+    "userCodeInvalid": "Voer een geldige Smart Life User Code in.",
+    "qrFailed": "QR-code genereren mislukt. Controleer je User Code in de Smart Life-app.",
+    "tuyaUnreachable": "De Tuya-server is niet bereikbaar.",
+    "tuyaExpired": "De Tuya-sessie is verlopen. Genereer een nieuwe QR-code.",
+    "tuyaNoDevices": "Je bent ingelogd, maar je apparaten konden niet worden geladen."
+  },
+  "apiDocs": {
+    "title": "API-documentatie",
+    "auth": {
+      "title": "Authenticatie",
+      "intro": "Voor alle externe API-endpoints is een API Key nodig. Je kunt er een genereren op de pagina Instellingen.",
+      "header": "Stuur de API Key mee in de `Authorization`-header van je requests:"
+    },
+    "action": {
+      "title": "Apparaatactie uitvoeren",
+      "intro": "Voert een actie uit op je Pawbby-kattenbak."
+    },
+    "requestBody": "Request body (JSON)",
+    "exampleCurl": "Voorbeeld met cURL",
+    "setting": {
+      "title": "Apparaatinstelling wijzigen",
+      "intro": "Wijzigt een hardware-instelling die op de kattenbak zelf is opgeslagen (de opties die de originele app bood). De bak bevestigt dit door een nieuwe status-snapshot te sturen, die een paar seconden later onder `settings` in `/api/external/state` verschijnt.",
+      "settings": "Instellingen",
+      "toggles": "`auto_clean`, `sleep_mode`, `soft_clumps`, `auto_off_screen`, `child_lock` — `true` / `false`",
+      "delay": "`auto_clean_delay` — aantal minuten wachten nadat de kat eruit is, `1`–`60`",
+      "window": "`sleep_window` — `{windowExample}` (lokale tijd van het apparaat; automatisch reinigen pauzeert in deze periode zolang `sleep_mode` — de rustperiode — aan staat)",
+      "litterType": "`litter_type` — `0` Pawbby Natural, `1` Tofu, `2` Bentoniet, `3` Mix (de bak gebruikt de dichtheid van het grit om het vulniveau te schatten)",
+      "deodorant": "`reset_deodorant` — geen waarde; reset de teller voor de levensduur van de geurcapsule op de bak",
+      "refresh": "`refresh` — geen waarde; zorgt dat er een snapshot van de instellingen in de cache staat. De bak stuurt zijn instellingen bij elke wijziging en ongeveer elke 10 min, dus dit verstuurt alleen iets (een onschuldige tijdzone-push) als er nog geen snapshot is; `method` in het antwoord is `cached` of `timezone`",
+      "notSettable": "De gewichtseenheid en tijdzone van de bak kun je hier niet instellen: die volgen altijd het dashboardaccount (Instellingen → gewichtseenheid / tijdzone) en worden automatisch naar het apparaat gestuurd.",
+      "mqtt": "Via MQTT zijn dezelfde instellingen automatisch beschikbaar als Home Assistant-entiteiten van het type `switch`, `number` en `select`, en je kunt ze instellen door te publiceren naar `{deviceTopic}` (bijv. `ON`, `5` of `22:00-07:00`)."
+    },
+    "events": {
+      "title": "Gebeurtenisgeschiedenis ophalen",
+      "intro": "Haalt de recente gebeurtenissen van een apparaat op (bijv. kattenbezoeken, reinigingen, egaliseren).",
+      "deviceId": "`deviceId` (verplicht) - De ID van je apparaat.",
+      "limit": "`limit` (optioneel) - Aantal gebeurtenissen dat wordt teruggegeven. Standaard 50.",
+      "from": "`from` (optioneel) - Begindatum voor het filteren van gebeurtenissen (ISO 8601-tekenreeks, bijv. `2023-10-01T00:00:00Z`).",
+      "to": "`to` (optioneel) - Einddatum voor het filteren van gebeurtenissen (ISO 8601-tekenreeks)."
+    },
+    "queryParameters": "Queryparameters",
+    "state": {
+      "title": "Live status ophalen",
+      "intro": "Geeft de huidige staat van een apparaat terug (status, opvangbak, gritniveau, laatste bezoek, geurcapsule). Ideaal om vanuit Home Assistant te pollen. Laat `deviceId` weg om een array met alle apparaten te krijgen.",
+      "deviceId": "`deviceId` (optioneel) - De ID van je apparaat. Zonder deze worden alle apparaten in een array `devices` teruggegeven.",
+      "exampleResponse": "Voorbeeldantwoord",
+      "pets": "De array `pets` bevat elke kat met ruwe meetwaarden: tijd van het laatste bezoek, gewicht bij het laatste bezoek (kg), duur van het laatste bezoek (seconden) en bezoeken vandaag. Ze zijn bewust ruw — Home Assistant bewaart langetermijnstatistieken, dus je kunt zelf trends in gewicht en duur maken met een statistics- of derivative-helper. Via MQTT wordt elke kat automatisch als eigen Home Assistant-apparaat gepubliceerd (de sensoren voor gewicht en duur gebruiken `state_class: measurement`, zodat HA hun geschiedenis bijhoudt)."
+    },
+    "ha": {
+      "title": "🏠 Home Assistant",
+      "intro": "Pawbby Reborn werkt direct met Home Assistant via de ingebouwde `rest`-integratie — geen custom component nodig. Voeg het volgende toe aan je `configuration.yaml`, vervang `YOUR_PAWBBY_IP`, `YOUR_DEVICE_ID` en `YOUR_API_KEY` en herstart Home Assistant.",
+      "sensors": "Sensoren (pollt de live status)",
+      "buttons": "Knoppen (voeren acties uit)",
+      "commands": "Roep de commando's aan vanuit een automatisering of een `script` via `service: rest_command.pawbby_clean`. Home Assistant moet Pawbby via je lokale netwerk kunnen bereiken. `WEBHOOK_STRICT_MODE` geldt alleen voor uitgaande webhooks, niet voor deze inkomende API.",
+      "actions": "✨ Alle acties (`clean`, `flatten`, `empty`, `tare` en `cancel_clean`) worden volledig ondersteund via lokale LAN-bediening en beschermd door veiligheidsvergrendelingen."
+    },
+    "mqtt": {
+      "title": "📡 MQTT en Home Assistant Auto-Discovery",
+      "intro": "Pawbby Reborn heeft een ingebouwde MQTT-bridge die rechtstreeks met je broker verbindt (bijv. Mosquitto). Stel de gegevens van je broker in onder [Instellingen > MQTT-broker](/settings).",
+      "discovery": "Na het verbinden meldt Pawbby automatisch alle kattenbakken, katten, sensoren, knoppen, apparaatinstellingen (schakelaars, getal voor de reinigingsvertraging, keuzelijst voor het grittype) en de nieuwe **Event-entiteit** aan bij Home Assistant via MQTT Discovery (`homeassistant/#`). **Geen YAML-configuratie nodig!**",
+      "eventEntity": "🏠 Home Assistant Event-entiteit (`{entityName}`)",
+      "eventEntityIntro": "In plaats van te pollen of op statuswijzigingen te vertrouwen, wordt elke gebeurtenis direct gepubliceerd als native Home Assistant Event-entiteit. Perfect voor directe meldingen en om automatiseringen te starten!",
+      "eventTypes": "Ondersteunde event_types:",
+      "toileted": "`toileted` — Kat is klaar met het bezoek (met `pet`, `weight` in kg en `duration` in seconden)",
+      "quickVisit": "`quick-visit` — Kat stapte even in de bak en sprong er weer uit",
+      "clean": "`auto-clean` / `manual-clean` — Reinigingscyclus gestart",
+      "cleanCompleted": "`clean-completed` — Reinigingscyclus voltooid",
+      "flatten": "`flatten` / `auto-flatten` — Grit geëgaliseerd",
+      "empty": "`empty` — Cyclus om de trommel te legen",
+      "binFull": "`bin-full` / `bin-normal` — Opvangbak vol / geleegd",
+      "binRemoved": "`bin-removed` / `bin-replaced` — Opvanglade uitgenomen / teruggeplaatst",
+      "lid": "`lid-removed` / `lid-replaced` — Deksel verwijderd / teruggeplaatst",
+      "drum": "`drum-removed` / `drum-installed` — Trommel verwijderd / geplaatst",
+      "litter": "`litter-low` / `litter-sufficient` — Waarschuwing gritniveau / normaal",
+      "automation": "Voorbeeld van een Home Assistant-automatisering (directe bezoekmelding)",
+      "topics": "Overzicht van MQTT-topics",
+      "eventStream": "Live gebeurtenisstroom:",
+      "eventStreamTopics": "`{eventTopic}` (per apparaat) en `pawbby/events` (globale stroom)",
+      "liveState": "Live status:",
+      "liveStateTopic": "`{stateTopic}` (retained JSON met status, wasteBin, litterLevel, cleaning, enz.)",
+      "catTelemetry": "Telemetrie per kat:",
+      "catTelemetryTopic": "`{petTopic}` (retained JSON met latestWeight, lastDuration, visitsToday, lastUsedAt)",
+      "availability": "Beschikbaarheid (LWT):",
+      "actionControl": "Actiebediening:",
+      "actionControlTopic": "`{commandTopic}` — Acties: `clean`, `flatten`, `empty`, `tare`, `cancel_clean`",
+      "actionPayload": "Payload: `PRESS` of een willekeurige payload voert de actie uit.",
+      "entities": "Automatisch aangemaakte entiteiten in Home Assistant",
+      "entityEvent": "**Event-entiteit:** `{deviceEntity}`",
+      "entitySensors": "**Sensoren:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
+      "entityBinary": "**Binaire sensoren:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
+      "entityButtons": "**Actieknoppen:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
+      "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik."
+    }
   }
 }
