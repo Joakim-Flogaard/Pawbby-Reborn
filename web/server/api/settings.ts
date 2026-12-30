@@ -12,13 +12,13 @@ export default defineEventHandler(async (event) => {
     const body = await readBody(event)
     
     if (body.user) {
-      const sensitiveKeys = ['webhookUrl', 'enableAutomatedBackups', 'mqttEnabled', 'mqttHost', 'mqttPort', 'mqttUsername', 'mqttPassword', 'mqttBaseTopic', 'apiKey']
+      const sensitiveKeys = ['webhookUrl', 'webhookTextOnly', 'enableAutomatedBackups', 'mqttEnabled', 'mqttHost', 'mqttPort', 'mqttUsername', 'mqttPassword', 'mqttBaseTopic', 'apiKey']
       if (event.context.userRole !== 'ADMIN' && sensitiveKeys.some((k) => k in body.user)) {
         throw createError({ statusCode: 403, statusMessage: 'Only administrators can modify system settings.' })
       }
       // Destructure to prevent mass assignment vulnerabilities
       const {
-        name, email, weightUnit, webhookUrl, timezone, enableAutomatedBackups,
+        name, email, weightUnit, webhookUrl, webhookTextOnly, timezone, enableAutomatedBackups,
         notifyPushVisit, notifyPushAutoClean, notifyPushManualClean, notifyPushEmpty, notifyPushFlatten, notifyPushError,
         notifyDashVisit, notifyDashAutoClean, notifyDashManualClean, notifyDashEmpty, notifyDashFlatten, notifyDashError,
         mqttEnabled, mqttHost, mqttPort, mqttUsername, mqttPassword, mqttBaseTopic
@@ -31,7 +31,7 @@ export default defineEventHandler(async (event) => {
       }
 
       const safeData = {
-        name, email, weightUnit, webhookUrl, timezone, enableAutomatedBackups,
+        name, email, weightUnit, webhookUrl, webhookTextOnly, timezone, enableAutomatedBackups,
         notifyPushVisit, notifyPushAutoClean, notifyPushManualClean, notifyPushEmpty, notifyPushFlatten, notifyPushError,
         notifyDashVisit, notifyDashAutoClean, notifyDashManualClean, notifyDashEmpty, notifyDashFlatten, notifyDashError,
         mqttEnabled, mqttHost, mqttPort: mqttPortValue, mqttUsername, mqttPassword, mqttBaseTopic
