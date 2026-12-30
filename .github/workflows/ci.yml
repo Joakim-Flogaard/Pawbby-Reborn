@@ -54,11 +54,23 @@ jobs:
           pm2 status pawbby
 
   test-docker-build:
-    name: Test Docker Build
-    runs-on: ubuntu-latest
+    name: Test Docker Build (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each platform is built on its own hardware, because Node.js 26 crashes under QEMU emulation
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        
-      - name: Test Docker Compose Build
-        run: docker compose build
+
+      - name: Build image
+        run: docker build -t pawbby-test .
+
+      - name: Test Docker Startup
+        run: bash .github/scripts/test-image.sh pawbby-test
