@@ -31,7 +31,7 @@ updates:
     commit-message:
       prefix: "chore(ci)"
 
-  # Base image for the Docker build (node:22-alpine)
+  # Base image for the Docker build (node:26-alpine)
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
