@@ -8,8 +8,13 @@ on:
 
 jobs:
   test-pm2-build:
-    name: Test Bare Metal (PM2) Build
+    name: Test Bare Metal (PM2) Build (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 26 is what the Docker image uses, 22 is the oldest version that is still supported
+        node: [22, 26]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -17,7 +22,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: 'npm'
           cache-dependency-path: 'web/package-lock.json'
           
