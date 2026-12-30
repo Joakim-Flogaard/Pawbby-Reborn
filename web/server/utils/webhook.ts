@@ -14,7 +14,11 @@ BLOCKED_ADDRESSES.addSubnet('169.254.0.0', 16)
 BLOCKED_ADDRESSES.addAddress('::', 'ipv6')
 BLOCKED_ADDRESSES.addAddress('::1', 'ipv6')
 BLOCKED_ADDRESSES.addSubnet('fe80::', 10, 'ipv6')
-BLOCKED_ADDRESSES.addAddress('fd00:ec2::254', 'ipv6')
+BLOCKED_ADDRESSES.addSubnet('fd00:ec2::', 32, 'ipv6') // AWS
+BLOCKED_ADDRESSES.addAddress('fd20:ce::254', 'ipv6') // Google Cloud
+BLOCKED_ADDRESSES.addAddress('100.100.100.200') // Alibaba Cloud
+BLOCKED_ADDRESSES.addAddress('168.63.129.16') // Azure
+BLOCKED_ADDRESSES.addAddress('192.0.0.192') // Oracle Cloud Classic
 
 function parseWebhookUrl(webhookUrl: string): URL {
   let url: URL
@@ -47,32 +51,43 @@ async function findAllowedAddresses(url: URL): Promise<LookupAddress[]> {
   return allowed
 }
 
+/** Send a POST request to an allowed address and return the status code. */
+async function post(url: URL, contentType: string, body: string, signal: AbortSignal): Promise<number> {
+  const addresses = await findAllowedAddresses(url)
+  // Unlike `fetch`, this can be told which addresses to use. Looking the name up again could give a blocked one.
+  // It does not follow redirects, which could also lead to a blocked address.
+  const response = await new Promise<IncomingMessage>((resolve, reject) => {
+    const client = url.protocol === 'https:' ? https : http
+    client.request(url, {
+      method: 'POST',
+      headers: { 'Content-Type': contentType },
+      lookup: (_hostname, { all }, callback) => {
+        if (all) callback(null, addresses)
+        else callback(null, addresses[0]!.address, addresses[0]!.family)
+      },
+      signal
+    }, resolve).on('error', reject).end(body)
+  })
+  response.destroy() // Only the status is needed
+  return response.statusCode!
+}
+
 /**
  * Send a notification. Discord reads `content` and Slack reads `text`.
  * With `textOnly`, the body is the plain message without bold markers, for services such as ntfy.
  */
 export async function sendWebhook(webhookUrl: string, message: { content: string, text: string }, textOnly: boolean) {
   const url = parseWebhookUrl(webhookUrl)
-  const addresses = await findAllowedAddresses(url)
-
-  // Unlike `fetch`, this can be told which addresses to use. Looking the name up again could give a blocked one.
-  // It does not follow redirects, which could also lead to a blocked address.
-  const { statusCode = 0, statusMessage } = await new Promise<IncomingMessage>((resolve, reject) => {
-    const client = url.protocol === 'https:' ? https : http
-    client.request(url, {
-      method: 'POST',
-      headers: { 'Content-Type': textOnly ? 'text/plain; charset=utf-8' : 'application/json' },
-      lookup: (_hostname, { all }, callback) => {
-        if (all) callback(null, addresses)
-        else callback(null, addresses[0]!.address, addresses[0]!.family)
-      },
-      signal: AbortSignal.timeout(5000)
-    }, (response) => {
-      response.destroy() // Only the status is needed
-      resolve(response)
-    }).on('error', reject).end(textOnly ? message.content.replaceAll('**', '') : JSON.stringify(message))
-  })
-  if (statusCode < 200 || statusCode > 299) {
-    throw createError({ statusCode: 500, statusMessage: `Failed to send webhook: ${statusCode} ${statusMessage}` })
+  const signal = AbortSignal.timeout(5000)
+  // The signal alone does not end a DNS lookup, or a request whose connection was switched to another protocol
+  const timeout = new Promise<never>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)))
+  const status = await Promise.race([
+    timeout,
+    textOnly
+      ? post(url, 'text/plain; charset=utf-8', message.content.replaceAll('**', ''), signal)
+      : post(url, 'application/json', JSON.stringify(message), signal)
+  ])
+  if (status < 200 || status > 299) {
+    throw createError({ statusCode: 500, statusMessage: `Failed to send webhook: status ${status}` })
   }
 }

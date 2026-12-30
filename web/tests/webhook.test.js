@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import http from 'node:http'
+import net from 'node:net'
 import { suite, test } from 'node:test'
 import { createBrowser, registerAdmin, startApp } from './helpers.js'
 
 // The app refuses local addresses, so it sends to this one (reserved for documentation), and its requests are redirected here.
 // The name "rebinding.test" has an allowed and a refused address when it is checked, and only the refused one after that.
+// Looking up "silent.test" never ends, and "discord.com" is never contacted.
 const ADDRESS = 'http://192.0.2.1'
 const PRELOAD = `
   import dns from 'node:dns'
@@ -14,9 +16,12 @@ const PRELOAD = `
   const redirect = (url) => String(url).replace('${ADDRESS}', 'http://127.0.0.1')
   globalThis.fetch = (url, options) => fetch(redirect(url), options)
   http.request = (url, ...args) => request(redirect(url), ...args)
-  dns.promises.lookup = async (name, options) => name === 'rebinding.test'
-    ? [{ address: '127.0.0.1', family: 4 }, { address: '192.0.2.1', family: 4 }]
-    : check(name, options)
+  dns.promises.lookup = async (name, options) => {
+    if (name === 'rebinding.test') return [{ address: '127.0.0.1', family: 4 }, { address: '192.0.2.1', family: 4 }]
+    if (name === 'silent.test') return new Promise(() => {})
+    if (name === 'discord.com') throw new Error('Looked up discord.com')
+    return check(name, options)
+  }
   dns.lookup = (name, ...args) => lookup(name === 'rebinding.test' ? '127.0.0.1' : name, ...args)
   syncBuiltinESMExports()`
 const APP_ENV = { NODE_OPTIONS: `--import data:text/javascript,${encodeURIComponent(PRELOAD)}` }
@@ -58,7 +63,10 @@ suite('webhook', { concurrency: true }, () => {
     const admin = await registerAdmin(await startApp(t, APP_ENV))
     const { url } = await startReceiver(t, 403)
     for (const [webhookUrl, status] of [['invalid', 400], ['ftp://example.com', 400], [url, 500]]) {
-      assert.equal((await admin.request('/api/webhook/test', { method: 'POST', body: { webhookUrl } })).status, status, webhookUrl)
+      const response = await admin.request('/api/webhook/test', { method: 'POST', body: { webhookUrl } })
+      assert.equal(response.status, status, webhookUrl)
+      // Nothing that the other server wrote
+      if (webhookUrl === url) assert.equal(response.data.statusMessage, 'Failed to send webhook: status 403')
     }
   })
 
@@ -67,7 +75,8 @@ suite('webhook', { concurrency: true }, () => {
     const { port, received } = await startReceiver(t)
     for (const host of [
       'localhost', 'localhost.', '127.0.0.1', '127.0.0.2', '127.255.255.254', '127.1', '2130706433', '0.0.0.0', '0.0.0.1',
-      '[::1]', '[::]', '[::ffff:127.0.0.1]', '[::ffff:7f00:2]', '169.254.169.254', '[::ffff:169.254.169.254]', '[fe80::a9fe:a9fe]', '[fd00:ec2::254]'
+      '[::1]', '[::]', '[::ffff:127.0.0.1]', '[::ffff:7f00:2]', '169.254.169.254', '[::ffff:169.254.169.254]', '[fe80::a9fe:a9fe]', '[fd00:ec2::254]', '[fd00:ec2::23]', '[fd20:ce::254]',
+      '100.100.100.200', '168.63.129.16', '192.0.0.192'
     ]) {
       const { status, data } = await admin.request('/api/webhook/test', { method: 'POST', body: { webhookUrl: `http://${host}:${port}/` } })
       assert.equal(status, 400, host)
@@ -93,6 +102,36 @@ suite('webhook', { concurrency: true }, () => {
     assert.match(data.statusMessage, /307/)
     assert.equal(received.length, 1)
     assert.equal(target.received.length, 0)
+  })
+
+  test('gives up after 5 seconds', { timeout: 20000 }, async (t) => {
+    const admin = await registerAdmin(await startApp(t, APP_ENV))
+    const upgrading = await startReceiver(t, 101, { connection: 'upgrade', upgrade: 'other' })
+    const silent = net.createServer((socket) => socket.on('error', () => {}))
+    await new Promise((resolve) => silent.listen(0, '127.0.0.1', resolve))
+    t.after(() => silent.close())
+
+    const urls = [upgrading.url, `${ADDRESS}:${silent.address().port}/`, 'http://silent.test/']
+    await Promise.all(urls.map(async (webhookUrl) => {
+      const start = Date.now()
+      const { status } = await admin.request('/api/webhook/test', { method: 'POST', body: { webhookUrl } })
+      assert.equal(status, 500, webhookUrl)
+      assert.ok(Date.now() - start < 10000, webhookUrl)
+    }))
+    assert.equal(upgrading.received.length, 1)
+  })
+
+  test('strict mode only allows known services over HTTPS', async (t) => {
+    const admin = await registerAdmin(await startApp(t, { ...APP_ENV, WEBHOOK_STRICT_MODE: 'true' }))
+    const { url, received } = await startReceiver(t)
+    const send = (webhookUrl) => admin.request('/api/webhook/test', { method: 'POST', body: { webhookUrl } })
+    for (const refused of [url, 'http://discord.com/', 'https://discord.com:8443/', 'https://discord.com.example.com/', 'https://discord.com@example.com/']) {
+      const { status, data } = await send(refused)
+      assert.equal(status, 400, refused)
+      assert.match(data.statusMessage, /^Strict mode/, refused)
+    }
+    assert.equal(received.length, 0)
+    assert.equal((await send('https://discord.com/')).data.statusMessage, 'Looked up discord.com')
   })
 
   test('only admins can change the format, and it is off by default', async (t) => {
