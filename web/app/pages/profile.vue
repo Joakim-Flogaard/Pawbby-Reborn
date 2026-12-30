@@ -14,9 +14,9 @@
           </svg>
         </div>
         <div>
-          <h2 class="text-xl font-bold text-white/90">{{ user?.name || 'User' }}</h2>
+          <h2 class="text-xl font-bold text-white/90">{{ user?.name || $t('users.roleUser') }}</h2>
           <div class="flex items-center mt-1 bg-white/10 rounded-full px-2 py-0.5 text-xs text-pawbby-muted">
-            <span class="truncate max-w-[120px]">{{ user?.email || 'No email' }}</span>
+            <span class="truncate max-w-[120px]">{{ user?.email || $t('profile.noEmail') }}</span>
             <button class="ml-2 hover:text-white transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
@@ -155,7 +155,7 @@
           </div>
           <div>
             <h3 class="text-lg font-semibold text-white/90">{{ $t('profile.viewOnGithub') }}</h3>
-            <p class="text-xs text-pawbby-muted mt-0.5">Pawbby-Reborn Repository</p>
+            <p class="text-xs text-pawbby-muted mt-0.5">{{ $t('profile.githubRepo') }}</p>
           </div>
         </div>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pawbby-muted" viewBox="0 0 20 20"
@@ -342,6 +342,7 @@ const pets = ref<Pet[]>([])
 
 // Single Sign-On
 const { t } = useI18n()
+const errorText = useErrorText()
 const route = useRoute()
 const oidcLink = ref<OidcLink | null>(null)
 const oidcError = ref(['failed', 'already_linked'].includes(String(route.query.sso)) ? t(`oidc.errors.${route.query.sso}`) : '')
@@ -423,7 +424,7 @@ const saveProfile = async () => {
     // 1. Update Password if requested
     if (profileForm.value.currentPassword || profileForm.value.newPassword || profileForm.value.confirmPassword) {
       if (profileForm.value.newPassword !== profileForm.value.confirmPassword) {
-        passwordError.value = 'New passwords do not match'
+        passwordError.value = t('profile.passwordMismatch')
         isSavingProfile.value = false
         return
       }
@@ -441,7 +442,7 @@ const saveProfile = async () => {
         profileForm.value.newPassword = ''
         profileForm.value.confirmPassword = ''
       } catch (err: any) {
-        passwordError.value = err.data?.statusMessage || 'Failed to update password'
+        passwordError.value = errorText(err, t('profile.passwordFailed'))
         isSavingProfile.value = false
         return
       }
@@ -547,12 +548,12 @@ const openExportModal = async () => {
       exportEndDate.value = data.newest
     } else {
       isExportModalOpen.value = false
-      alert('No data available to export.')
+      alert(t('profile.exportEmpty'))
     }
   } catch (e) {
     console.error('Export boundaries error:', e)
     isExportModalOpen.value = false
-    alert('An error occurred while preparing the export data.')
+    alert(t('profile.exportFailed'))
   }
 }
 

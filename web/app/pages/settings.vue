@@ -251,9 +251,7 @@
         <h2 class="text-xl font-bold text-white mb-2 text-center">{{ $t('settings.exportDatabase') }}</h2>
         <p class="text-pawbby-muted text-sm mb-6 text-center leading-relaxed">
           {{ $t('settings.exportDatabaseText') }}<br><br>
-          Once downloaded, join our <a href="https://discord.gg/Tw43AKZkge" target="_blank"
-            class="text-[#5865F2] font-bold hover:underline">Discord Server</a> and drag-and-drop the file into the
-          <strong>#database-dump</strong> channel to help us find new features!
+          <RichText :text="$t('settings.exportDatabaseShare')" link="text-[#5865F2] font-bold hover:underline" />
         </p>
         <div class="flex gap-3">
           <button @click="showExportModal = false"
@@ -286,27 +284,23 @@
               d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
         </div>
-        <h2 class="text-xl font-bold text-white mb-2 text-center">{{ isUpdating ? 'Updating...' : 'Update Available!' }}
+        <h2 class="text-xl font-bold text-white mb-2 text-center">{{ isUpdating ? $t('settings.updating') : $t('settings.updateAvailable') }}
         </h2>
         <p class="text-pawbby-muted text-sm mb-6 text-center">
-          <span v-if="isUpdating">Pawbby Reborn is currently updating. This usually takes 1-2 minutes. The page will
-            automatically refresh when complete.</span>
-          <span v-else-if="updatesDisabled">A new version of the dashboard is available! However, automatic updates are
-            disabled in your environment. Please run the upgrade commands manually. <br><br><a
+          <span v-if="isUpdating">{{ $t('settings.updatingText') }}</span>
+          <span v-else-if="updatesDisabled">{{ $t('settings.updateManual') }} <br><br><a
               href="https://github.com/Joakim-Flogaard/Pawbby-Reborn/#-updating-to-the-latest-version" target="_blank"
-              class="text-white hover:text-white/80 underline font-bold transition-colors">View Upgrade
-              Instructions</a></span>
-          <span v-else>A new version of the dashboard is available! Would you like to automatically download and install
-            it now?</span>
+              class="text-white hover:text-white/80 underline font-bold transition-colors">{{ $t('settings.updateInstructions') }}</a></span>
+          <span v-else>{{ $t('settings.updateQuestion') }}</span>
         </p>
         <div v-if="!isUpdating" class="flex gap-3">
           <button @click="showUpgradeModal = false"
             class="w-full py-4 bg-white/5 text-white font-bold rounded-2xl hover:bg-white/10 transition-colors">
-            {{ updatesDisabled ? 'Close' : 'Cancel' }}
+            {{ updatesDisabled ? $t('common.close') : $t('common.cancel') }}
           </button>
           <button v-if="!updatesDisabled" @click="triggerUpdate"
             class="w-full py-4 bg-[#3D7A41]/80 text-white font-bold rounded-2xl hover:bg-[#3D7A41] transition-colors">
-            Confirm & Update
+            {{ $t('settings.confirmUpdate') }}
           </button>
         </div>
       </div>
@@ -316,34 +310,33 @@
     <div v-if="showNotificationsModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div
         class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up">
-        <h3 class="text-xl font-bold text-white mb-2">Push Notifications</h3>
-        <p class="text-xs text-pawbby-muted mb-6">Receive an instant alert via Discord, Slack or ntfy when your cat uses the
-          litter box.</p>
+        <h3 class="text-xl font-bold text-white mb-2">{{ $t('settings.pushNotifications') }}</h3>
+        <p class="text-xs text-pawbby-muted mb-6">{{ $t('settings.webhook.description') }}</p>
         <div class="space-y-4">
           <div>
-            <label class="block text-sm text-pawbby-muted mb-1">Webhook URL</label>
+            <label class="block text-sm text-pawbby-muted mb-1">{{ $t('settings.webhook.url') }}</label>
             <input v-model="webhookUrl" @change="saveWebhookUrl" type="url"
-              placeholder="Paste Discord, Slack or ntfy URL..."
+              :placeholder="$t('settings.webhook.urlPlaceholder')"
               class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
           </div>
 
           <label v-if="user" class="flex items-center justify-between gap-4 text-sm text-white/90 cursor-pointer">
             <span>
-              Send as text only
-              <span class="block text-xs text-pawbby-muted">For ntfy and other services that show the message as it is sent. Leave this off for Discord and Slack.</span>
+              {{ $t('settings.webhook.textOnly') }}
+              <span class="block text-xs text-pawbby-muted">{{ $t('settings.webhook.textOnlyHint') }}</span>
             </span>
             <input type="checkbox" v-model="user.webhookTextOnly" @change="saveWebhookTextOnly" class="accent-pawbby-primary w-5 h-5 rounded shrink-0" />
           </label>
 
           <button @click="testWebhook" :disabled="testingWebhook || !webhookUrl"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
-            {{ testingWebhook ? 'Testing...' : 'Test Notification' }}
+            {{ testingWebhook ? $t('common.testing') : $t('settings.webhook.test') }}
           </button>
         </div>
         <div class="mt-6">
           <button @click="showNotificationsModal = false"
             class="w-full py-3 bg-white/5 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
-            Close
+            {{ $t('common.close') }}
           </button>
         </div>
       </div>
@@ -352,50 +345,50 @@
     <!-- Home Assistant (MQTT) Modal -->
     <div v-if="showMqttModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up max-h-[90vh] overflow-y-auto no-scrollbar">
-        <h3 class="text-xl font-bold text-white mb-2">Home Assistant (MQTT)</h3>
-        <p class="text-xs text-pawbby-muted mb-6">Publish your litter box to Home Assistant via MQTT auto-discovery. Entities (sensors + action buttons) appear automatically — no YAML required. Point this at your broker (e.g. the Mosquitto add-on).</p>
+        <h3 class="text-xl font-bold text-white mb-2">{{ $t('settings.mqtt') }}</h3>
+        <p class="text-xs text-pawbby-muted mb-6">{{ $t('settings.mqttModal.description') }}</p>
         <div v-if="user" class="space-y-4">
           <label class="flex items-center justify-between text-sm text-white/90 cursor-pointer">
-            <span class="font-medium">Enable MQTT Bridge</span>
+            <span class="font-medium">{{ $t('settings.mqttModal.enable') }}</span>
             <input type="checkbox" v-model="user.mqttEnabled" @change="saveMqttSettings" class="accent-pawbby-primary w-5 h-5 rounded" />
           </label>
           <div>
-            <label class="block text-sm text-pawbby-muted mb-1">Broker Host</label>
-            <input v-model="user.mqttHost" @change="saveMqttSettings" type="text" placeholder="192.168.1.10 or homeassistant.local"
+            <label class="block text-sm text-pawbby-muted mb-1">{{ $t('settings.mqttModal.host') }}</label>
+            <input v-model="user.mqttHost" @change="saveMqttSettings" type="text" :placeholder="$t('settings.mqttModal.hostPlaceholder')"
               class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
           </div>
           <div class="flex gap-3">
             <div class="flex-1">
-              <label class="block text-sm text-pawbby-muted mb-1">Port</label>
+              <label class="block text-sm text-pawbby-muted mb-1">{{ $t('settings.mqttModal.port') }}</label>
               <input v-model.number="user.mqttPort" @change="saveMqttSettings" type="number" placeholder="1883"
                 class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
             </div>
             <div class="flex-1">
-              <label class="block text-sm text-pawbby-muted mb-1">Base Topic</label>
+              <label class="block text-sm text-pawbby-muted mb-1">{{ $t('settings.mqttModal.baseTopic') }}</label>
               <input v-model="user.mqttBaseTopic" @change="saveMqttSettings" type="text" placeholder="pawbby"
                 class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
             </div>
           </div>
           <div>
-            <label class="block text-sm text-pawbby-muted mb-1">Username <span class="text-pawbby-mutedDark">(optional)</span></label>
+            <label class="block text-sm text-pawbby-muted mb-1">{{ $t('settings.mqttModal.username') }} <span class="text-pawbby-mutedDark">{{ $t('common.optional') }}</span></label>
             <input v-model="user.mqttUsername" @change="saveMqttSettings" type="text" autocomplete="off"
               class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
           </div>
           <div>
-            <label class="block text-sm text-pawbby-muted mb-1">Password <span class="text-pawbby-mutedDark">(optional)</span></label>
+            <label class="block text-sm text-pawbby-muted mb-1">{{ $t('users.password') }} <span class="text-pawbby-mutedDark">{{ $t('common.optional') }}</span></label>
             <input v-model="user.mqttPassword" @change="saveMqttSettings" type="password" autocomplete="new-password"
               class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pawbby-primary" />
           </div>
 
           <button @click="testMqtt" :disabled="testingMqtt || !user.mqttHost"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
-            {{ testingMqtt ? 'Testing...' : 'Test Connection' }}
+            {{ testingMqtt ? $t('common.testing') : $t('oidc.testConnection') }}
           </button>
         </div>
         <div class="mt-6">
           <button @click="showMqttModal = false"
             class="w-full py-3 bg-white/5 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
-            Close
+            {{ $t('common.close') }}
           </button>
         </div>
       </div>
@@ -439,8 +432,8 @@
     <div v-if="showTimezoneModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div
         class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up">
-        <h3 class="text-xl font-bold text-white mb-2">Timezone</h3>
-        <p class="text-xs text-pawbby-muted mb-6">Select your local timezone.</p>
+        <h3 class="text-xl font-bold text-white mb-2">{{ $t('settings.timezone') }}</h3>
+        <p class="text-xs text-pawbby-muted mb-6">{{ $t('settings.timezoneSubtitle') }}</p>
         <div class="space-y-4">
           <div>
             <select v-model="selectedTimezone" @change="saveTimezone"
@@ -452,7 +445,7 @@
         <div class="mt-6">
           <button @click="showTimezoneModal = false"
             class="w-full py-3 bg-white/5 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
-            Close
+            {{ $t('common.close') }}
           </button>
         </div>
       </div>
@@ -461,37 +454,37 @@
     <!-- Notification Controls Modal -->
     <div v-if="showNotificationControlsModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up max-h-[90vh] overflow-y-auto no-scrollbar">
-        <h3 class="text-xl font-bold text-white mb-2">Notification Controls</h3>
-        <p class="text-xs text-pawbby-muted mb-6">Configure which events trigger webhooks and what shows on your timeline.</p>
+        <h3 class="text-xl font-bold text-white mb-2">{{ $t('settings.notificationControls') }}</h3>
+        <p class="text-xs text-pawbby-muted mb-6">{{ $t('settings.controls.description') }}</p>
         
         <div class="space-y-6">
           <!-- Webhook Settings -->
           <div v-if="webhookUrl">
-            <h4 class="text-sm font-semibold text-white/90 mb-3 border-b border-white/10 pb-2">Push Notifications (Webhook)</h4>
+            <h4 class="text-sm font-semibold text-white/90 mb-3 border-b border-white/10 pb-2">{{ $t('settings.controls.push') }}</h4>
             <div class="space-y-4">
               <div v-if="user" class="space-y-2">
                 <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                  <span>Cat Usage</span>
+                  <span>{{ $t('settings.controls.visits') }}</span>
                   <input type="checkbox" v-model="user.notifyPushVisit" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
                 </label>
                 <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                  <span>Auto Clean</span>
+                  <span>{{ $t('settings.controls.autoClean') }}</span>
                   <input type="checkbox" v-model="user.notifyPushAutoClean" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
                 </label>
                 <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                  <span>Manual Clean</span>
+                  <span>{{ $t('settings.controls.manualClean') }}</span>
                   <input type="checkbox" v-model="user.notifyPushManualClean" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
                 </label>
                 <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                  <span>Empty Bin</span>
+                  <span>{{ $t('settings.controls.empty') }}</span>
                   <input type="checkbox" v-model="user.notifyPushEmpty" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
                 </label>
                 <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                  <span>Flatten Litter</span>
+                  <span>{{ $t('settings.controls.flatten') }}</span>
                   <input type="checkbox" v-model="user.notifyPushFlatten" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
                 </label>
                 <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                  <span>Hardware Alerts</span>
+                  <span>{{ $t('settings.controls.hardware') }}</span>
                   <input type="checkbox" v-model="user.notifyPushError" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
                 </label>
               </div>
@@ -500,30 +493,30 @@
 
           <!-- Dashboard History Settings -->
           <div>
-            <h4 class="text-sm font-semibold text-white/90 mb-3 border-b border-white/10 pb-2">Dashboard Timeline</h4>
+            <h4 class="text-sm font-semibold text-white/90 mb-3 border-b border-white/10 pb-2">{{ $t('settings.controls.timeline') }}</h4>
             <div v-if="user" class="space-y-2">
               <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                <span>Cat Usage</span>
+                <span>{{ $t('settings.controls.visits') }}</span>
                 <input type="checkbox" v-model="user.notifyDashVisit" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
               </label>
               <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                <span>Auto Clean</span>
+                <span>{{ $t('settings.controls.autoClean') }}</span>
                 <input type="checkbox" v-model="user.notifyDashAutoClean" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
               </label>
               <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                <span>Manual Clean</span>
+                <span>{{ $t('settings.controls.manualClean') }}</span>
                 <input type="checkbox" v-model="user.notifyDashManualClean" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
               </label>
               <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                <span>Empty Bin</span>
+                <span>{{ $t('settings.controls.empty') }}</span>
                 <input type="checkbox" v-model="user.notifyDashEmpty" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
               </label>
               <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                <span>Flatten Litter</span>
+                <span>{{ $t('settings.controls.flatten') }}</span>
                 <input type="checkbox" v-model="user.notifyDashFlatten" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
               </label>
               <label class="flex items-center justify-between text-sm text-white/80 cursor-pointer">
-                <span>Hardware Alerts</span>
+                <span>{{ $t('settings.controls.hardware') }}</span>
                 <input type="checkbox" v-model="user.notifyDashError" @change="saveNotificationSettings" class="accent-pawbby-primary w-4 h-4 rounded" />
               </label>
             </div>
@@ -532,7 +525,7 @@
 
         <div class="mt-6">
           <button @click="showNotificationControlsModal = false" class="w-full py-3 bg-white/5 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
-            Close
+            {{ $t('common.close') }}
           </button>
         </div>
       </div>
@@ -541,33 +534,33 @@
     <!-- External API Modal -->
     <div v-if="showApiModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up max-h-[90vh] overflow-y-auto no-scrollbar">
-        <h3 class="text-xl font-bold text-white mb-2">External API</h3>
-        <p class="text-xs text-pawbby-muted mb-6">Generate an API key to control Pawbby from external apps.</p>
+        <h3 class="text-xl font-bold text-white mb-2">{{ $t('settings.externalApi') }}</h3>
+        <p class="text-xs text-pawbby-muted mb-6">{{ $t('settings.api.description') }}</p>
         <div class="space-y-4">
           <div v-if="user?.apiKey">
-            <label class="block text-sm text-pawbby-muted mb-1">Your API Key</label>
+            <label class="block text-sm text-pawbby-muted mb-1">{{ $t('settings.api.yourKey') }}</label>
             <div class="flex gap-2">
               <input :type="showApiKey ? 'text' : 'password'" readonly :value="user.apiKey" class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none" />
               <button @click="showApiKey = !showApiKey" class="px-3 bg-white/5 rounded-xl hover:bg-white/10 text-white transition-colors">
                 <svg v-if="!showApiKey" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z" /><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" /></svg>
                 <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z" clip-rule="evenodd" /><path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.065 7 9.542 7 .847 0 1.669-.105 2.454-.303z" /></svg>
               </button>
-              <button @click="copyApiKey" class="px-3 bg-white/5 rounded-xl hover:bg-white/10 text-white transition-colors" title="Copy API Key">
+              <button @click="copyApiKey" class="px-3 bg-white/5 rounded-xl hover:bg-white/10 text-white transition-colors" :title="$t('settings.api.copy')">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
               </button>
             </div>
           </div>
           <button @click="doGenerateApiKey" :disabled="generatingKey" class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
-            {{ generatingKey ? 'Generating...' : (user?.apiKey ? 'Regenerate API Key' : 'Generate API Key') }}
+            {{ generatingKey ? $t('settings.api.generating') : (user?.apiKey ? $t('settings.api.regenerate') : $t('settings.api.generate')) }}
           </button>
           
           <NuxtLink to="/api-docs" class="block text-center text-[#5865F2] hover:underline text-sm font-bold pt-2">
-            View API Documentation
+            {{ $t('settings.api.documentation') }}
           </NuxtLink>
         </div>
         <div class="mt-6">
           <button @click="showApiModal = false" class="w-full py-3 bg-white/5 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
-            Close
+            {{ $t('common.close') }}
           </button>
         </div>
       </div>
@@ -586,7 +579,8 @@ definePageMeta({
   layout: 'detail'
 })
 
-const { locale, locales, setLocale } = useI18n()
+const { t, locale, locales, setLocale } = useI18n()
+const errorText = useErrorText()
 const api = useApi()
 const router = useRouter()
 const user = ref<User | null>(null)
@@ -621,7 +615,7 @@ const showApiKey = ref(false)
 const generatingKey = ref(false)
 
 const doGenerateApiKey = async () => {
-  if (user.value?.apiKey && !confirm('Are you sure you want to regenerate your API key? Any existing apps using the old key will stop working.')) {
+  if (user.value?.apiKey && !confirm(t('settings.api.confirmRegenerate'))) {
     return
   }
   generatingKey.value = true
@@ -632,7 +626,7 @@ const doGenerateApiKey = async () => {
       showApiKey.value = true
     }
   } catch (e) {
-    alert('Failed to generate API key.')
+    alert(t('settings.api.generateFailed'))
   } finally {
     generatingKey.value = false
   }
@@ -651,9 +645,9 @@ const copyApiKey = async () => {
         document.execCommand("copy");
         textArea.remove();
       }
-      alert('API Key copied to clipboard!')
+      alert(t('settings.api.copied'))
     } catch (e) {
-      alert('Failed to copy to clipboard.')
+      alert(t('settings.api.copyFailed'))
     }
   }
 }
@@ -788,9 +782,9 @@ const testWebhook = async () => {
       body: JSON.stringify({ webhookUrl: webhookUrl.value, webhookTextOnly: user.value?.webhookTextOnly })
     })
     if (!res.ok) throw new Error('Test failed')
-    alert('Test notification sent successfully!')
+    alert(t('settings.webhook.testSuccess'))
   } catch (e) {
-    alert('Failed to send test notification. Check the URL.')
+    alert(t('settings.webhook.testFailed'))
   } finally {
     testingWebhook.value = false
   }
@@ -824,11 +818,11 @@ const testMqtt = async () => {
     })
     if (!res.ok) {
       const err = await res.json().catch(() => ({}))
-      throw new Error(err.statusMessage || 'Connection failed')
+      throw new Error(errorText({ data: err }, t('settings.mqttModal.testHint')))
     }
-    alert('Successfully connected to the MQTT broker!')
+    alert(t('settings.mqttModal.testSuccess'))
   } catch (e: any) {
-    alert('Failed to connect: ' + (e?.message || 'Check host, port and credentials.'))
+    alert(t('settings.mqttModal.testFailed', { reason: e?.message || t('settings.mqttModal.testHint') }))
   } finally {
     testingMqtt.value = false
   }
@@ -847,9 +841,9 @@ const toggleWeightUnit = async () => {
 }
 
 const doClearCache = async () => {
-  if (confirm('Are you sure you want to clear all stored data? This will reset your profile and pets.')) {
+  if (confirm(t('settings.confirmClear'))) {
     await api.clearCache()
-    alert('Cache cleared. The app will now reload.')
+    alert(t('settings.cleared'))
     window.location.reload()
   }
 }

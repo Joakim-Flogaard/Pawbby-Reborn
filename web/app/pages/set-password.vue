@@ -6,23 +6,23 @@
 
       <div class="text-center mb-8 relative">
         <img src="/logo-nobg.png" alt="PAWBBY" class="h-16 object-contain mx-auto mb-6 drop-shadow-[0_0_15px_rgba(61,122,65,0.3)]" />
-        <h1 class="text-3xl font-bold text-white mb-2">Welcome to {{ version }}!</h1>
-        <p class="text-pawbby-muted">To protect your dashboard from unauthorized local network access and enable subuser management, please create an admin password.</p>
+        <h1 class="text-3xl font-bold text-white mb-2">{{ $t('auth.welcomeToVersion', { version }) }}</h1>
+        <p class="text-pawbby-muted">{{ $t('auth.setPasswordHint') }}</p>
       </div>
 
       <form @submit.prevent="handleSetPassword" class="space-y-5 relative z-10">
         <div>
-          <label class="block text-sm font-medium text-pawbby-muted mb-2">Your Name</label>
-          <input v-model="form.name" type="text" required placeholder="e.g. John Doe"
+          <label class="block text-sm font-medium text-pawbby-muted mb-2">{{ $t('auth.yourName') }}</label>
+          <input v-model="form.name" type="text" required :placeholder="$t('auth.namePlaceholder')"
             class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-white/30 focus:outline-none focus:border-[#3D7A41] focus:ring-1 focus:ring-[#3D7A41] transition-all" />
         </div>
         <div>
-          <label class="block text-sm font-medium text-pawbby-muted mb-2">Email Address</label>
+          <label class="block text-sm font-medium text-pawbby-muted mb-2">{{ $t('users.emailAddress') }}</label>
           <input v-model="form.email" type="email" required placeholder="admin@local.network"
             class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-white/30 focus:outline-none focus:border-[#3D7A41] focus:ring-1 focus:ring-[#3D7A41] transition-all" />
         </div>
         <div>
-          <label class="block text-sm font-medium text-pawbby-muted mb-2">New Password</label>
+          <label class="block text-sm font-medium text-pawbby-muted mb-2">{{ $t('profile.newPassword') }}</label>
           <input v-model="form.password" type="password" required placeholder="••••••••"
             class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-white/30 focus:outline-none focus:border-[#3D7A41] focus:ring-1 focus:ring-[#3D7A41] transition-all" />
         </div>
@@ -35,7 +35,7 @@
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
-          {{ isLoading ? 'Securing Dashboard...' : 'Secure Dashboard' }}
+          {{ isLoading ? $t('auth.securingDashboard') : $t('auth.secureDashboard') }}
         </button>
       </form>
     </div>
@@ -44,6 +44,9 @@
 
 <script setup lang="ts">
 import { version } from '../../package.json'
+
+const { t } = useI18n()
+const errorText = useErrorText()
 
 const form = ref({
   name: '',
@@ -80,7 +83,7 @@ async function handleSetPassword() {
     // Force hard reload to re-run middleware and grant access
     window.location.href = '/'
   } catch (err: any) {
-    errorMsg.value = err.data?.statusMessage || 'An error occurred.'
+    errorMsg.value = errorText(err, t('errors.general'))
   } finally {
     isLoading.value = false
   }

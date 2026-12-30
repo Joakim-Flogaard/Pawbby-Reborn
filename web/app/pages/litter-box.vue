@@ -9,7 +9,7 @@
         </svg>
       </NuxtLink>
       <div class="flex items-center space-x-3">
-        <h1 class="text-lg font-bold text-white/90">{{ device?.name || 'PAWBBY Litter Box' }}</h1>
+        <h1 class="text-lg font-bold text-white/90">{{ device?.name || $t('dashboard.defaultName') }}</h1>
         <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border"
           :class="isOnline ? 'bg-[#3D7A41]/20 text-[#3D7A41] border-[#3D7A41]/50' : 'bg-white/10 text-pawbby-muted border-white/5'">
           {{ isOnline ? $t('dashboard.online') : $t('dashboard.offline') }}
@@ -27,7 +27,7 @@
     <!-- Product Image & Overlay Stats -->
     <div class="relative w-full flex justify-center mt-2 mb-6">
       <div class="w-64 h-64 relative">
-        <img src="/litterbox.png" alt="Smart Litter Box" class="w-full h-full object-contain drop-shadow-2xl" />
+        <img src="/litterbox.png" :alt="$t('dashboard.litterBox')" class="w-full h-full object-contain drop-shadow-2xl" />
         <!-- Overlay, centered on the drum window: its center is at 40% of the image height -->
         <div class="absolute inset-x-0 top-0 h-4/5 flex flex-col items-center justify-center pointer-events-none">
           <div v-if="device?.binRemoved"
@@ -172,6 +172,15 @@
             <div v-if="getPetLogCount(pet.id) > 0"
               class="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-pawbby-secondary text-[10px] font-bold text-pawbby-bg shadow-sm">
               {{ getPetLogCount(pet.id) }}
+            </div>
+          </button>
+
+          <button @click="selectedPetFilter = 'unknown'"
+            :class="[selectedPetFilter === 'unknown' ? 'bg-pawbby-primary/20 border-pawbby-primary text-pawbby-secondary' : 'bg-white/5 border-white/10 text-pawbby-muted hover:text-white', 'relative flex items-center border rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors']">
+            <span>{{ $t('litter.record.unknownCats') }}</span>
+            <div v-if="unknownLogCount > 0"
+              class="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-pawbby-secondary text-[10px] font-bold text-pawbby-bg shadow-sm">
+              {{ unknownLogCount }}
             </div>
           </button>
         </div>
@@ -354,12 +363,12 @@
 
             </div>
             <div class="flex-1">
-              <p class="text-white/90 text-base leading-snug">{{ log.description }}</p>
+              <p class="text-white/90 text-base leading-snug">{{ eventText(log, getPetInfo(log.petId)?.name) }}</p>
               <div class="flex items-center justify-between mt-1">
                 <p class="text-pawbby-mutedDark text-xs">{{ log.timestamp }}</p>
-                <div v-if="(log.type === 'toileted' || log.type === 'quick-visit') && !log.petId" 
+                <div v-if="(log.type === 'toileted' || log.type === 'quick-visit') && !getPetInfo(log.petId)" 
                      class="text-pawbby-primary text-xs font-semibold flex items-center space-x-1">
-                  <span>Assign</span>
+                  <span>{{ $t('litter.record.assign') }}</span>
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                   </svg>
@@ -369,7 +378,7 @@
           </div>
 
           <div v-if="filteredLogs.length === 0" class="text-center text-pawbby-muted py-8">
-            No records found.
+            {{ $t('litter.record.empty') }}
           </div>
 
         </div>
@@ -408,13 +417,13 @@
         </div>
 
         <div v-else class="text-center text-pawbby-muted py-8">
-          No historical data available.
+          {{ $t('litter.history.empty') }}
         </div>
       </div>
 
       <!-- Control Content -->
       <div v-if="activeTab === 'control'" class="space-y-6 animate-fade-in py-4">
-        <h3 class="text-white/90 font-semibold text-lg text-center mb-6">Device Controls</h3>
+        <h3 class="text-white/90 font-semibold text-lg text-center mb-6">{{ $t('litter.actions.title') }}</h3>
 
         <div class="grid grid-cols-1 gap-4">
           <button @click="confirmClean" :disabled="isBusy"
@@ -521,8 +530,8 @@
             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          Waiting for the litter box to report its settings.<br />
-          <span class="text-xs text-pawbby-mutedDark">A first snapshot was requested; the box answers within a few seconds when it is online.</span>
+          {{ $t('litter.settings.waiting') }}<br />
+          <span class="text-xs text-pawbby-mutedDark">{{ $t('litter.settings.waitingHint') }}</span>
         </div>
 
         <div v-else class="bg-pawbby-card border border-white/10 rounded-2xl divide-y divide-white/5 overflow-hidden">
@@ -532,8 +541,8 @@
             <div class="flex items-center space-x-4 min-w-0">
               <div :class="[row.color, 'p-3 rounded-xl text-white shrink-0']" v-html="row.icon"></div>
               <div class="text-left min-w-0">
-                <h4 class="text-white font-semibold">{{ $te(getToggleI18nKey(row.key).title) ? $t(getToggleI18nKey(row.key).title) : row.title }}</h4>
-                <p class="text-pawbby-muted text-xs mt-0.5">{{ $te(getToggleI18nKey(row.key).desc) ? $t(getToggleI18nKey(row.key).desc) : row.hint }}</p>
+                <h4 class="text-white font-semibold">{{ $t(`litter.settings.${row.field}`) }}</h4>
+                <p class="text-pawbby-muted text-xs mt-0.5">{{ $t(`litter.settings.${row.field}Desc`) }}</p>
               </div>
             </div>
             <button type="button" role="switch" :aria-checked="effectiveSettings[row.field] ? 'true' : 'false'"
@@ -559,7 +568,7 @@
             <select :value="effectiveSettings.autoCleanDelayMin" :disabled="settingBusy.auto_clean_delay"
               @change="setDelay(($event.target as HTMLSelectElement).value)"
               class="ml-4 bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-pawbby-primary disabled:opacity-50">
-              <option v-for="m in 60" :key="m" :value="m">{{ m }} min</option>
+              <option v-for="m in 60" :key="m" :value="m">{{ $t('common.minutes', { n: m }) }}</option>
             </select>
           </div>
 
@@ -590,25 +599,25 @@
             <div v-if="effectiveSettings.sleepEnabled" class="mt-4 pl-0 sm:pl-[4.5rem] animate-fade-in">
               <div class="flex items-center gap-3 flex-wrap">
                 <label class="flex items-center gap-2 text-sm text-pawbby-muted">
-                  <span>From</span>
+                  <span>{{ $t('litter.settings.from') }}</span>
                   <input type="time" v-model="sleepForm.start"
                     class="bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-pawbby-primary [color-scheme:dark]" />
                 </label>
                 <label class="flex items-center gap-2 text-sm text-pawbby-muted">
-                  <span>to</span>
+                  <span>{{ $t('litter.settings.to') }}</span>
                   <input type="time" v-model="sleepForm.stop"
                     class="bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-pawbby-primary [color-scheme:dark]" />
                 </label>
                 <button @click="saveSleepWindow" :disabled="settingBusy.sleep_window || !sleepWindowDirty"
                   class="ml-auto px-4 py-2 bg-pawbby-primary text-black font-semibold rounded-xl hover:bg-pawbby-secondary transition-colors disabled:opacity-40 disabled:cursor-not-allowed text-sm">
-                  <span v-if="settingBusy.sleep_window">Saving…</span>
-                  <span v-else>Save</span>
+                  <span v-if="settingBusy.sleep_window">{{ $t('common.saving') }}</span>
+                  <span v-else>{{ $t('common.save') }}</span>
                 </button>
               </div>
               <p v-if="sleepWindowHours !== null && (sleepWindowHours < 1 || sleepWindowHours > 12)" class="text-xs text-amber-400/90 mt-2">
-                The original app recommended a window between 1 and 12 hours ({{ sleepWindowHours.toFixed(1) }} h selected).
+                {{ $t('litter.settings.quietPeriodLength', { hours: sleepWindowHours.toFixed(1) }) }}
               </p>
-              <p class="text-xs text-pawbby-mutedDark mt-2">Times follow the box's clock, which is kept in sync with your account time zone ({{ user?.timezone || 'UTC' }}).</p>
+              <p class="text-xs text-pawbby-mutedDark mt-2">{{ $t('litter.settings.quietPeriodClock', { timezone: user?.timezone || 'UTC' }) }}</p>
             </div>
           </div>
 
@@ -648,14 +657,14 @@
                 </svg>
               </div>
               <div class="text-left min-w-0">
-                <h4 class="text-white font-semibold">Deodorizing pod counter</h4>
-                <p class="text-pawbby-muted text-xs mt-0.5">Firmware reports <span class="text-white/80">{{ effectiveSettings.deodorantDays }} days</span> left — reset after inserting a new pod</p>
+                <h4 class="text-white font-semibold">{{ $t('litter.pod.counter') }}</h4>
+                <p class="text-pawbby-muted text-xs mt-0.5"><RichText :text="$t('litter.pod.counterHint', { days: effectiveSettings.deodorantDays })" strong="font-normal text-white/80" /></p>
               </div>
             </div>
             <button @click="resetDeviceDeodorant" :disabled="settingBusy.reset_deodorant"
               class="ml-4 px-4 py-2 bg-white/10 text-white font-semibold rounded-xl hover:bg-white/20 transition-colors disabled:opacity-50 text-sm shrink-0">
-              <span v-if="settingBusy.reset_deodorant">Resetting…</span>
-              <span v-else>Reset</span>
+              <span v-if="settingBusy.reset_deodorant">{{ $t('common.resetting') }}</span>
+              <span v-else>{{ $t('litter.pod.reset') }}</span>
             </button>
           </div>
 
@@ -664,7 +673,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
-              Waiting for the device…
+              {{ $t('litter.settings.waitingForDevice') }}
             </span>
             <span v-else>{{ $t('litter.settings.reportedBy', { age: settingsAge }) }}</span>
             <span v-if="settingError" class="text-[#D84C4C]">{{ settingError }}</span>
@@ -749,29 +758,29 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 7c0-1 1.5-1.5 1.5-3m3 3c0-1 1.5-1.5 1.5-3" />
           </svg>
         </div>
-        <h2 class="text-xl font-bold text-white mb-2">Deodorizing Pod</h2>
+        <h2 class="text-xl font-bold text-white mb-2">{{ $t('litter.pod.title') }}</h2>
         <p class="text-pawbby-muted text-sm mb-6">
           <span v-if="device?.deodorizerLastReset">
-            Last Reset: {{ new Date(device.deodorizerLastReset).toLocaleDateString() }}
+            {{ $t('litter.pod.lastReset', { date: new Date(device.deodorizerLastReset).toLocaleDateString(locale) }) }}
           </span>
-          <span v-else>Never Reset</span>
+          <span v-else>{{ $t('litter.pod.neverReset') }}</span>
         </p>
 
         <div class="space-y-3">
           <button @click="resetDeodorizer(30)" :disabled="isResettingDeodorizer"
             class="w-full py-3 bg-pawbby-primary text-black font-bold rounded-2xl hover:bg-pawbby-secondary transition-colors disabled:opacity-50">
-            <span v-if="isResettingDeodorizer">Resetting...</span>
-            <span v-else>Reset for 30 Days (Recommended)</span>
+            <span v-if="isResettingDeodorizer">{{ $t('common.resetting') }}</span>
+            <span v-else>{{ $t('litter.pod.reset30') }}</span>
           </button>
 
           <button @click="resetDeodorizer(60)" :disabled="isResettingDeodorizer"
             class="w-full py-3 bg-white/5 text-white/90 font-semibold rounded-2xl hover:bg-white/10 transition-colors border border-white/5 disabled:opacity-50">
-            Reset for 60 Days
+            {{ $t('litter.pod.reset60') }}
           </button>
 
           <button @click="showDeodorizerModal = false"
             class="w-full py-2 text-pawbby-muted text-sm hover:text-white transition-colors mt-2">
-            Cancel
+            {{ $t('common.cancel') }}
           </button>
         </div>
       </div>
@@ -789,20 +798,19 @@
               d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
         </div>
-        <h2 class="text-xl font-bold text-white mb-2">Safety Warning</h2>
+        <h2 class="text-xl font-bold text-white mb-2">{{ $t('litter.confirm.safetyTitle') }}</h2>
         <p class="text-pawbby-muted text-sm mb-6 leading-relaxed">
-          <strong>Never initiate a manual cycle if a cat is inside or near the litter box.</strong><br /><br />
-          By proceeding, you accept full responsibility for ensuring the machine is clear and safe to operate.
+          <RichText :text="$t('litter.confirm.safetyText')" />
         </p>
 
         <div class="space-y-3">
           <button @click="proceedLiabilityAction"
             class="w-full py-3 bg-[#D84C4C] text-white font-bold rounded-2xl hover:bg-[#D84C4C]/80 transition-colors">
-            I Understand, Proceed
+            {{ $t('litter.confirm.safetyConfirm') }}
           </button>
           <button @click="showLiabilityModal = false"
             class="w-full py-2 text-pawbby-muted text-sm hover:text-white transition-colors mt-2">
-            Cancel
+            {{ $t('common.cancel') }}
           </button>
         </div>
       </div>
@@ -820,20 +828,19 @@
               d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
           </svg>
         </div>
-        <h2 class="text-xl font-bold text-white mb-2">Empty Litter Box?</h2>
+        <h2 class="text-xl font-bold text-white mb-2">{{ $t('litter.confirm.emptyTitle') }}</h2>
         <p class="text-pawbby-muted text-sm mb-6 leading-relaxed">
-          This will dump <strong>all clean and dirty litter</strong> directly into the waste bin. This action cannot be
-          undone and will require a full refill.
+          <RichText :text="$t('litter.confirm.emptyText')" />
         </p>
 
         <div class="space-y-3">
           <button @click="proceedEmptyAction"
             class="w-full py-3 bg-pawbby-primary text-black font-bold rounded-2xl hover:bg-pawbby-secondary transition-colors">
-            Yes, Empty Litter
+            {{ $t('litter.confirm.emptyConfirm') }}
           </button>
           <button @click="showEmptyModal = false"
             class="w-full py-2 text-pawbby-muted text-sm hover:text-white transition-colors mt-2">
-            Cancel
+            {{ $t('common.cancel') }}
           </button>
         </div>
       </div>
@@ -851,19 +858,19 @@
               d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
           </svg>
         </div>
-        <h2 class="text-xl font-bold text-white mb-2">Zero / Tare Scale</h2>
+        <h2 class="text-xl font-bold text-white mb-2">{{ $t('litter.actions.tare') }}</h2>
         <p class="text-pawbby-muted text-sm mb-6 leading-relaxed">
-          Ensure the litter box is empty of cats, on a flat surface, and steady before calibrating the scale.
+          {{ $t('litter.confirm.tareText') }}
         </p>
 
         <div class="space-y-3">
           <button @click="proceedTareAction"
             class="w-full py-3 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-500 transition-colors">
-            Zero Scale Now
+            {{ $t('litter.confirm.tareConfirm') }}
           </button>
           <button @click="showTareModal = false"
             class="w-full py-2 text-pawbby-muted text-sm hover:text-white transition-colors mt-2">
-            Cancel
+            {{ $t('common.cancel') }}
           </button>
         </div>
       </div>
@@ -873,9 +880,9 @@
     <div v-if="showAssignPetModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div
         class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden text-center">
-        <h2 class="text-xl font-bold text-white mb-4">Assign to Pet</h2>
+        <h2 class="text-xl font-bold text-white mb-4">{{ $t('litter.record.assignTitle') }}</h2>
         <p class="text-pawbby-muted text-sm mb-6 leading-relaxed">
-          Which cat used the litter box?
+          {{ $t('litter.record.assignQuestion') }}
         </p>
         
         <div class="space-y-3">
@@ -896,7 +903,7 @@
 
           <button @click="showAssignPetModal = false"
             class="w-full py-2 text-pawbby-muted text-sm hover:text-white transition-colors mt-2">
-            Cancel
+            {{ $t('common.cancel') }}
           </button>
         </div>
       </div>
@@ -942,7 +949,7 @@
           >
             <!-- Litter Photo with Badge & Active Check -->
             <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-3 bg-black/40 border border-white/10">
-              <img :src="litter.image" :alt="$te('litter.types.' + litter.key + '.name') ? $t('litter.types.' + litter.key + '.name') : litter.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <img :src="litter.image" :alt="$t('litter.types.' + litter.key + '.name')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               
               <!-- Active Checkmark Overlay -->
               <div v-if="effectiveSettings?.litterType === litter.id" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-pawbby-primary flex items-center justify-center text-black shadow-lg">
@@ -953,19 +960,19 @@
 
               <!-- Badge -->
               <span v-if="litter.badge" :class="[litter.badgeClass, 'absolute bottom-2 left-2 text-[10px] font-semibold px-2 py-0.5 rounded-md backdrop-blur-md shadow']">
-                {{ $te('litter.types.' + litter.key + '.badge') ? $t('litter.types.' + litter.key + '.badge') : litter.badge }}
+                {{ $t('litter.types.' + litter.key + '.badge') }}
               </span>
             </div>
 
             <!-- Name & Simple Label -->
             <div class="flex items-center justify-between">
-              <span class="text-white font-bold text-sm leading-tight">{{ $te('litter.types.' + litter.key + '.name') ? $t('litter.types.' + litter.key + '.name') : litter.name }}</span>
+              <span class="text-white font-bold text-sm leading-tight">{{ $t('litter.types.' + litter.key + '.name') }}</span>
               <span v-if="effectiveSettings?.litterType === litter.id" class="text-pawbby-primary text-[11px] font-semibold">{{ $t('litter.modal.active') }}</span>
             </div>
-            <span class="text-pawbby-muted text-[11px] block mt-0.5">{{ $te('litter.types.' + litter.key + '.label') ? $t('litter.types.' + litter.key + '.label') : litter.simpleLabel }}</span>
+            <span class="text-pawbby-muted text-[11px] block mt-0.5">{{ $t('litter.types.' + litter.key + '.label') }}</span>
             <div class="mt-1.5 pt-1.5 border-t border-white/5 flex flex-col gap-0.5">
-              <span class="text-[10px] text-white/50 font-medium">{{ $te('litter.types.' + litter.key + '.density') ? $t('litter.types.' + litter.key + '.density') : litter.density }}</span>
-              <p class="text-[10px] text-pawbby-muted leading-tight mt-0.5">{{ $te('litter.types.' + litter.key + '.tip') ? $t('litter.types.' + litter.key + '.tip') : litter.tip }}</p>
+              <span class="text-[10px] text-white/50 font-medium">{{ $t('litter.types.' + litter.key + '.density') }}</span>
+              <p class="text-[10px] text-pawbby-muted leading-tight mt-0.5">{{ $t('litter.types.' + litter.key + '.tip') }}</p>
             </div>
           </button>
         </div>
@@ -1031,7 +1038,7 @@
 </template>
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
-import { useApi, LITTER_TYPES, LITTER_CARDS, type Device, type Pet, type DeviceLog, type User, type DeviceSettings } from '~/composables/useApi'
+import { useApi, LITTER_CARDS, type Device, type Pet, type DeviceLog, type User, type DeviceSettings } from '~/composables/useApi'
 import { Bar, Line } from 'vue-chartjs'
 import { Chart as ChartJS, Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale, PointElement, LineElement } from 'chart.js'
 
@@ -1041,7 +1048,9 @@ definePageMeta({
   layout: 'detail'
 })
 
-const { t, te } = useI18n()
+const { t, locale } = useI18n()
+const errorText = useErrorText()
+const eventText = useEventText()
 
 const formatLitterLevel = (level?: string) => {
   if (!level || level === '-') return '-'
@@ -1150,7 +1159,7 @@ const loadData = async (forceStatic = false) => {
       let localDateStr = log.localDate
       
       if (log.rawTimestamp) {
-        timestampStr = formatLogTime(log.rawTimestamp, timeZone)
+        timestampStr = formatLogTime(log.rawTimestamp, timeZone, locale.value)
         localDateStr = formatLocalDate(log.rawTimestamp, timeZone)
       }
       
@@ -1203,14 +1212,14 @@ const handleUpdateDevice = async () => {
     await loadData()
     showSettingsModal.value = false
   } catch (e) {
-    alert("Failed to update device")
+    alert(t('litter.deviceSettings.updateFailed'))
   } finally {
     isSaving.value = false
   }
 }
 
 const handleDeleteDevice = async () => {
-  if (confirm("Are you sure you want to delete this device?")) {
+  if (confirm(t('litter.deviceSettings.confirmDelete'))) {
     await api.deleteDevice(deviceId)
     router.push('/')
   }
@@ -1234,17 +1243,13 @@ const assignPet = async (petId: string) => {
   const logItem = logs.value.find((l: any) => l.id === targetId)
   if (logItem) {
     logItem.petId = petId
-    const pet = pets.value.find(p => p.id === petId)
-    const petName = pet ? pet.name : 'A cat'
-    if (logItem.type === 'toileted' || logItem.type === 'quick-visit') {
-      logItem.description = logItem.description.replace(/^[^ ]+/, petName)
-    }
   }
 
   try {
     await api.assignPetToEvent(targetId, petId)
+    historyData.value = null // Load the charts again
   } catch (e) {
-    alert("Failed to assign pet")
+    alert(t('litter.record.assignFailed'))
     await loadData()
   }
 }
@@ -1285,7 +1290,7 @@ const resetDeodorizer = async (duration: number) => {
     await loadData()
     showDeodorizerModal.value = false
   } catch (e) {
-    alert("Failed to reset deodorizer")
+    alert(t('litter.pod.resetFailed'))
   } finally {
     isResettingDeodorizer.value = false
   }
@@ -1303,6 +1308,13 @@ const getPetLogCount = (petId: string) => {
     return true
   }).length
 }
+
+// Quick visits are left out: the litter box never tries to recognize the cat for those
+const isUnknownCat = (log: DeviceLog) => log.type === 'toileted' && !getPetInfo(log.petId)
+
+const unknownLogCount = computed(() => {
+  return logs.value.filter(l => isUnknownCat(l) && (!selectedDateFilter.value || l.localDate === selectedDateFilter.value)).length
+})
 
 const getAllLogCount = computed(() => {
   return logs.value.filter(l => {
@@ -1336,7 +1348,9 @@ const minDate = computed(() => {
 const filteredLogs = computed(() => {
   return logs.value.filter(log => {
     // Pet filter logic
-    if (selectedPetFilter.value !== 'all') {
+    if (selectedPetFilter.value === 'unknown') {
+      if (!isUnknownCat(log)) return false
+    } else if (selectedPetFilter.value !== 'all') {
       if (log.petId !== selectedPetFilter.value) return false
     }
 
@@ -1410,8 +1424,8 @@ const doTare = async () => {
 const currentChartData = computed(() => {
   if (!historyData.value) return null
   return {
-    labels: historyData.value.labels,
-    datasets: historyData.value.charts[selectedChart.value] || []
+    labels: historyData.value.labels.map((day: string) => new Date(day).toLocaleDateString(locale.value, { month: 'short', day: 'numeric', timeZone: 'UTC' })),
+    datasets: (historyData.value.charts[selectedChart.value] || []).map((cat: any) => ({ ...cat, label: cat.label || t('litter.record.unknownCats') }))
   }
 })
 
@@ -1472,25 +1486,21 @@ type SettingKey = ToggleKey | 'auto_clean_delay' | 'sleep_window' | 'litter_type
 const svgIcon = (path: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="${path}" /></svg>`
 
-const settingToggles: { key: ToggleKey; field: keyof DeviceSettings; title: string; hint: string; color: string; icon: string }[] = [
+const settingToggles: { key: ToggleKey; field: keyof DeviceSettings; color: string; icon: string }[] = [
   {
-    key: 'auto_clean', field: 'autoClean', title: 'Auto-clean', color: 'bg-[#3D7A41]',
-    hint: 'Clean automatically after each visit',
+    key: 'auto_clean', field: 'autoClean', color: 'bg-[#3D7A41]',
     icon: svgIcon('M5 13l4 4L19 7'),
   },
   {
-    key: 'soft_clumps', field: 'softClumps', title: 'Soft Clumps Mode', color: 'bg-[#2A6372]',
-    hint: 'Shake the drum 2–4 times before cleaning to bury soft stool',
+    key: 'soft_clumps', field: 'softClumps', color: 'bg-[#2A6372]',
     icon: svgIcon('M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15'),
   },
   {
-    key: 'auto_off_screen', field: 'autoOffScreen', title: 'Auto screen-off', color: 'bg-pawbby-brown',
-    hint: 'Turn the screen off after 5 minutes idle',
+    key: 'auto_off_screen', field: 'autoOffScreen', color: 'bg-pawbby-brown',
     icon: svgIcon('M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'),
   },
   {
-    key: 'child_lock', field: 'childLock', title: 'Screen lock', color: 'bg-pawbby-brown',
-    hint: 'Lock the buttons on the box to prevent accidental presses',
+    key: 'child_lock', field: 'childLock', color: 'bg-pawbby-brown',
     icon: svgIcon('M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'),
   },
 ]
@@ -1523,9 +1533,9 @@ const currentLitterName = computed(() => {
   const id = effectiveSettings.value?.litterType
   const found = LITTER_CARDS.find(c => c.id === id)
   if (found) {
-    return te(`litter.types.${found.key}.name`) ? t(`litter.types.${found.key}.name`) : found.name
+    return t(`litter.types.${found.key}.name`)
   }
-  if (id !== undefined) return `Type ${id}`
+  if (id !== undefined) return t('litter.settings.litterTypeNumber', { id })
   return t('litter.settings.litterType')
 })
 
@@ -1537,9 +1547,9 @@ const settingsAge = computed(() => {
   const at = device.value?.settingsUpdatedAt
   if (!at) return '-'
   const secs = Math.max(0, Math.round((Date.now() - new Date(at).getTime()) / 1000))
-  if (secs < 60) return `${secs}s`
-  if (secs < 3600) return `${Math.round(secs / 60)} min`
-  return `${Math.round(secs / 3600)} h`
+  if (secs < 60) return t('common.seconds', { n: secs })
+  if (secs < 3600) return t('common.minutes', { n: Math.round(secs / 60) })
+  return t('common.hours', { n: Math.round(secs / 3600) })
 })
 
 const sleepForm = ref({ start: '22:00', stop: '08:30' })
@@ -1582,7 +1592,7 @@ const applySetting = async (key: SettingKey, value: any, optimistic?: Partial<De
     setTimeout(loadData, 1500)
     setTimeout(loadData, 4000)
   } catch (e: any) {
-    settingError.value = e?.data?.statusMessage || e?.statusMessage || e?.message || 'Failed to update setting'
+    settingError.value = errorText(e, t('litter.settings.updateFailed'))
   } finally {
     settingBusy.value = { ...settingBusy.value, [key]: false }
   }
@@ -1640,7 +1650,7 @@ const refreshSettings = async () => {
     setTimeout(loadData, 1500)
     setTimeout(loadData, 4000)
   } catch (e: any) {
-    settingError.value = e?.data?.statusMessage || e?.statusMessage || e?.message || 'Could not reach the device'
+    settingError.value = errorText(e, t('errors.deviceUnreachable'))
   } finally {
     setTimeout(() => {
       settingBusy.value = { ...settingBusy.value, refresh: false }
@@ -1660,7 +1670,7 @@ watch(() => device.value?.id, (id) => {
 const SHOW_DEVICE_DEODORANT_RESET = false
 
 const resetDeviceDeodorant = () => {
-  if (!confirm('Reset the deodorizing pod counter on the litter box? Do this after inserting a new pod.')) return
+  if (!confirm(t('litter.pod.confirmReset'))) return
   applySetting('reset_deodorant', undefined, { deodorantDays: 60 })
 }
 </script>
