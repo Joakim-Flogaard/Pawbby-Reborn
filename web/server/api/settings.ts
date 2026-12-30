@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
   const method = event.method
 
   if (method === 'GET') {
-    const user = await prisma.user.findUnique({ where: { id: event.context.userId } })
+    const user = await prisma.user.findUnique({ where: { id: event.context.userId }, omit: { passwordHash: true } })
     return { user }
   }
 
