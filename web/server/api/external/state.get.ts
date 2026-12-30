@@ -23,6 +23,7 @@ function shape(device: any, state: Awaited<ReturnType<typeof computeDeviceState>
     drumRemoved: state.drumRemoved,
     cleaning: state.cleaning,
     todayToileted: state.todayToileted,
+    todayUnknown: state.todayUnknown,
     latestWeight: state.latestWeight,
     lastVisitPet: state.lastVisitPet,
     lastVisitAt: state.lastVisitAt,

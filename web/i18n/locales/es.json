@@ -129,7 +129,8 @@
     },
     "record": {
       "title": "Registro detallado",
-      "pawIdHint": "PawID identifica a los gatos según su peso. Actualízalo de inmediato si el peso de tu gato cambia."
+      "pawIdHint": "PawID identifica a los gatos según su peso. Actualízalo de inmediato si el peso de tu gato cambia.",
+      "unknownCats": "Gatos desconocidos"
     },
     "history": {
       "title": "Datos históricos",

@@ -129,7 +129,8 @@
     },
     "record": {
       "title": "Gedetailleerd rapport",
-      "pawIdHint": "PawID herkent katten op basis van gewicht, werk dit direct bij als het gewicht van je kat verandert."
+      "pawIdHint": "PawID herkent katten op basis van gewicht, werk dit direct bij als het gewicht van je kat verandert.",
+      "unknownCats": "Onbekende katten"
     },
     "history": {
       "title": "Historische gegevens",

@@ -174,6 +174,15 @@
               {{ getPetLogCount(pet.id) }}
             </div>
           </button>
+
+          <button @click="selectedPetFilter = 'unknown'"
+            :class="[selectedPetFilter === 'unknown' ? 'bg-pawbby-primary/20 border-pawbby-primary text-pawbby-secondary' : 'bg-white/5 border-white/10 text-pawbby-muted hover:text-white', 'relative flex items-center border rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors']">
+            <span>{{ $t('litter.record.unknownCats') }}</span>
+            <div v-if="unknownLogCount > 0"
+              class="absolute -top-1.5 -right-1.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-pawbby-secondary text-[10px] font-bold text-pawbby-bg shadow-sm">
+              {{ unknownLogCount }}
+            </div>
+          </button>
         </div>
 
         <!-- Timeline List -->
@@ -357,7 +366,7 @@
               <p class="text-white/90 text-base leading-snug">{{ log.description }}</p>
               <div class="flex items-center justify-between mt-1">
                 <p class="text-pawbby-mutedDark text-xs">{{ log.timestamp }}</p>
-                <div v-if="(log.type === 'toileted' || log.type === 'quick-visit') && !log.petId" 
+                <div v-if="(log.type === 'toileted' || log.type === 'quick-visit') && !getPetInfo(log.petId)" 
                      class="text-pawbby-primary text-xs font-semibold flex items-center space-x-1">
                   <span>Assign</span>
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1233,16 +1242,18 @@ const assignPet = async (petId: string) => {
   // Optimistic UI update on the local log entry
   const logItem = logs.value.find((l: any) => l.id === targetId)
   if (logItem) {
+    const oldName = getPetInfo(logItem.petId)?.name || (logItem.type === 'toileted' ? 'An unknown cat' : 'A cat')
     logItem.petId = petId
     const pet = pets.value.find(p => p.id === petId)
     const petName = pet ? pet.name : 'A cat'
     if (logItem.type === 'toileted' || logItem.type === 'quick-visit') {
-      logItem.description = logItem.description.replace(/^[^ ]+/, petName)
+      logItem.description = petName + logItem.description.slice(oldName.length)
     }
   }
 
   try {
     await api.assignPetToEvent(targetId, petId)
+    historyData.value = null // Load the charts again
   } catch (e) {
     alert("Failed to assign pet")
     await loadData()
@@ -1304,6 +1315,13 @@ const getPetLogCount = (petId: string) => {
   }).length
 }
 
+// Quick visits are left out: the litter box never tries to recognize the cat for those
+const isUnknownCat = (log: DeviceLog) => log.type === 'toileted' && !getPetInfo(log.petId)
+
+const unknownLogCount = computed(() => {
+  return logs.value.filter(l => isUnknownCat(l) && (!selectedDateFilter.value || l.localDate === selectedDateFilter.value)).length
+})
+
 const getAllLogCount = computed(() => {
   return logs.value.filter(l => {
     if (l.type !== 'toileted' && l.type !== 'quick-visit') return false
@@ -1336,7 +1354,9 @@ const minDate = computed(() => {
 const filteredLogs = computed(() => {
   return logs.value.filter(log => {
     // Pet filter logic
-    if (selectedPetFilter.value !== 'all') {
+    if (selectedPetFilter.value === 'unknown') {
+      if (!isUnknownCat(log)) return false
+    } else if (selectedPetFilter.value !== 'all') {
       if (log.petId !== selectedPetFilter.value) return false
     }
 

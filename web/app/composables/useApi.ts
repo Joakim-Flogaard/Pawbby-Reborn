@@ -156,6 +156,7 @@ export interface Device {
   status: 'Ready' | 'Cleaning' | 'Flattening' | 'Emptying' | 'Error'
   lastToileted: string
   todayToileted: number
+  todayUnknown: number
   litterLevel: string
   wasteBin: string
   daysLeft: number
