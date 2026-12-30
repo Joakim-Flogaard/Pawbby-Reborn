@@ -28,8 +28,8 @@
     <div class="relative w-full flex justify-center mt-2 mb-6">
       <div class="w-64 h-64 relative">
         <img src="/litterbox.png" alt="Smart Litter Box" class="w-full h-full object-contain drop-shadow-2xl" />
-        <!-- Overlay -->
-        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none mt-4">
+        <!-- Overlay, centered on the drum window: its center is at 40% of the image height -->
+        <div class="absolute inset-x-0 top-0 h-4/5 flex flex-col items-center justify-center pointer-events-none">
           <div v-if="device?.binRemoved"
             class="bg-[#D84C4C]/90 text-white px-4 py-2 rounded-full font-bold shadow-lg flex items-center space-x-2 animate-pulse">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
@@ -72,7 +72,7 @@
               <span class="text-5xl font-bold tracking-tighter">{{ device?.todayToileted || 0 }}</span>
               <span class="text-sm font-semibold ml-1">{{ $t('dashboard.times') }}</span>
             </div>
-            <p class="text-pawbby-mutedDark text-xs mt-1">{{ $t('dashboard.todayToileted') }}</p>
+            <p class="text-white/90 text-xs drop-shadow-md">{{ $t('dashboard.todayToileted') }}</p>
           </template>
         </div>
       </div>
