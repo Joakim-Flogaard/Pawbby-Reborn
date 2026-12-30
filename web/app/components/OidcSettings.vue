@@ -105,6 +105,7 @@ import { useI18n } from '#imports'
 import { useApi, type OidcConfig } from '~/composables/useApi'
 
 const { t } = useI18n()
+const errorText = useErrorText()
 const api = useApi()
 
 const config = ref<OidcConfig | null>(null)
@@ -160,7 +161,7 @@ const save = async () => {
     form.value.clientSecret = ''
     successMsg.value = t('oidc.saved')
   } catch (err: any) {
-    errorMsg.value = err.data?.statusMessage || t('common.error')
+    errorMsg.value = errorText(err, t('common.error'))
   } finally {
     isSaving.value = false
   }
@@ -174,7 +175,7 @@ const testConnection = async () => {
     await api.testOidcProvider(form.value.issuer)
     successMsg.value = t('oidc.testSuccess')
   } catch (err: any) {
-    errorMsg.value = err.data?.statusMessage || t('common.error')
+    errorMsg.value = errorText(err, t('common.error'))
   } finally {
     isTesting.value = false
   }

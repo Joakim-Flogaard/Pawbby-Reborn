@@ -15,7 +15,20 @@
     "close": "Cerrar",
     "download": "Descargar",
     "all": "Todo",
-    "saveChanges": "Guardar cambios"
+    "saveChanges": "Guardar cambios",
+    "on": "sí",
+    "off": "no",
+    "minutes": "{n} min",
+    "hours": "{n} h",
+    "seconds": "{n} s",
+    "optional": "(opcional)",
+    "recommended": "Recomendado",
+    "selected": "Seleccionado",
+    "testing": "Probando...",
+    "resetting": "Reiniciando...",
+    "saving": "Guardando...",
+    "hide": "Ocultar",
+    "show": "Mostrar"
   },
   "nav": {
     "dashboard": "Panel de control",
@@ -33,7 +46,9 @@
     "times": "veces",
     "updateAvailable": "Actualización disponible",
     "updateDesc": "Una nueva versión está lista para instalar.",
-    "view": "Ver"
+    "view": "Ver",
+    "litterBox": "Arenero inteligente",
+    "defaultName": "Arenero inteligente PAWBBY"
   },
   "profile": {
     "myPets": "Mis mascotas",
@@ -59,7 +74,12 @@
     "startDate": "Fecha de inicio",
     "endDate": "Fecha de fin",
     "viewOnGithub": "Ver en GitHub",
-    "githubRepo": "Repositorio Pawbby-Reborn"
+    "githubRepo": "Repositorio Pawbby-Reborn",
+    "passwordMismatch": "Las nuevas contraseñas no coinciden",
+    "exportEmpty": "No hay datos para exportar.",
+    "exportFailed": "Se produjo un error al preparar los datos de exportación.",
+    "noEmail": "Sin correo",
+    "passwordFailed": "No se pudo actualizar la contraseña"
   },
   "settings": {
     "title": "Ajustes",
@@ -92,7 +112,62 @@
     "updateAvailable": "¡Actualización disponible!",
     "upToDate": "Actualizado",
     "exportDatabase": "Exportar base de datos",
-    "exportDatabaseText": "Descarga una copia de seguridad segura y anonimizada de tu base de datos."
+    "exportDatabaseText": "Descarga una copia de seguridad segura y anonimizada de tu base de datos.",
+    "updatingText": "Pawbby Reborn se está actualizando. Suele tardar 1-2 minutos. La página se recargará automáticamente al terminar.",
+    "updateInstructions": "Ver instrucciones de actualización",
+    "updateQuestion": "¡Hay una nueva versión del panel! ¿Quieres descargarla e instalarla automáticamente ahora?",
+    "confirmUpdate": "Confirmar y actualizar",
+    "webhook": {
+      "description": "Recibe un aviso al instante por Discord, Slack o ntfy cuando tu gato use el arenero.",
+      "url": "URL del webhook",
+      "urlPlaceholder": "Pega la URL de Discord, Slack o ntfy...",
+      "textOnlyHint": "Para ntfy y otros servicios que muestran el mensaje tal como se envía. Déjalo desactivado para Discord y Slack.",
+      "testSuccess": "¡Notificación de prueba enviada con éxito!",
+      "testFailed": "No se pudo enviar la notificación de prueba. Comprueba la URL.",
+      "textOnly": "Enviar solo como texto",
+      "test": "Probar notificación"
+    },
+    "mqttModal": {
+      "description": "Publica tu arenero en Home Assistant mediante el autodescubrimiento de MQTT. Las entidades (sensores + botones de acción) aparecen automáticamente, sin necesidad de YAML. Apunta a tu broker (p. ej. el complemento Mosquitto).",
+      "enable": "Activar puente MQTT",
+      "host": "Host del broker",
+      "hostPlaceholder": "192.168.1.10 o homeassistant.local",
+      "port": "Puerto",
+      "baseTopic": "Topic base",
+      "testSuccess": "¡Conexión con el broker MQTT establecida!",
+      "username": "Usuario",
+      "testHint": "Comprueba el host, el puerto y las credenciales.",
+      "testFailed": "No se pudo conectar: {reason}"
+    },
+    "controls": {
+      "description": "Configura qué eventos activan webhooks y cuáles aparecen en tu cronología.",
+      "push": "Notificaciones push (webhook)",
+      "timeline": "Cronología del panel",
+      "visits": "Uso por el gato",
+      "autoClean": "Limpieza automática",
+      "manualClean": "Limpieza manual",
+      "empty": "Vaciar depósito",
+      "flatten": "Nivelar arena",
+      "hardware": "Alertas de hardware"
+    },
+    "api": {
+      "description": "Genera una clave API para controlar Pawbby desde aplicaciones externas.",
+      "yourKey": "Tu clave API",
+      "copy": "Copiar clave API",
+      "documentation": "Ver documentación de la API",
+      "confirmRegenerate": "¿Seguro que quieres regenerar tu clave API? Las aplicaciones que usen la clave anterior dejarán de funcionar.",
+      "generateFailed": "No se pudo generar la clave API.",
+      "copied": "¡Clave API copiada al portapapeles!",
+      "copyFailed": "No se pudo copiar al portapapeles.",
+      "generating": "Generando...",
+      "regenerate": "Regenerar clave API",
+      "generate": "Generar clave API"
+    },
+    "confirmClear": "¿Seguro que quieres eliminar toda la información almacenada? Se restablecerán tu perfil y tus mascotas.",
+    "cleared": "Información eliminada. La aplicación se recargará ahora.",
+    "exportDatabaseShare": "Cuando se descargue, únete a nuestro [servidor de Discord](https://discord.gg/Tw43AKZkge) y arrastra el archivo al canal **#database-dump** para ayudarnos a encontrar nuevas funciones.",
+    "updating": "Actualizando...",
+    "updateManual": "¡Hay una nueva versión del panel! Sin embargo, las actualizaciones automáticas están desactivadas en tu entorno. Ejecuta los comandos de actualización manualmente."
   },
   "users": {
     "title": "Gestión de usuarios",
@@ -104,7 +179,12 @@
     "displayNamePlaceholder": "ej. Juan Pérez",
     "emailAddress": "Correo electrónico",
     "password": "Contraseña",
-    "adding": "Añadiendo..."
+    "adding": "Añadiendo...",
+    "roleAdmin": "Admin",
+    "roleUser": "Usuario",
+    "confirmDelete": "¿Seguro que quieres eliminar la cuenta de {name}?",
+    "deleteFailed": "No se pudo eliminar el usuario",
+    "addFailed": "Se produjo un error al crear el usuario."
   },
   "setup": {
     "steps": {
@@ -118,7 +198,115 @@
       "step8": "¡Todo listo! 🎉"
     },
     "step1Desc": "¡Conectemos tu arenero inteligente! Primero, ¿cómo quieres llamarlo?",
-    "namePlaceholder": "ej. Arenero Salón"
+    "namePlaceholder": "ej. Arenero Salón",
+    "app": {
+      "intro": "Si acabas de sacar tu Pawbby de la caja, primero tendrás que configurarlo. Como la app original del fabricante ya no funciona y el arenero usa Tuya por dentro, descarga la app oficial **Smart Life**.",
+      "done": "Ya tengo la app"
+    },
+    "pairing": {
+      "intro": "Ahora vamos a poner el arenero en modo de emparejamiento WiFi para que la app Smart Life pueda encontrarlo.",
+      "step1": "En el propio arenero, pulsa varias veces el **icono del círculo** [icon] hasta que la pantalla diga \"Connect to WiFi\".",
+      "step2": "Pulsa el **icono de la marca de verificación** [icon] para confirmar.",
+      "step3": "El icono de WiFi de la pantalla debería parpadear rápidamente.",
+      "done": "¡Está parpadeando!"
+    },
+    "network": {
+      "intro": "Ahora que el arenero parpadea, abre la app Smart Life en tu teléfono y añade el dispositivo a la red WiFi de tu casa.",
+      "howTo": "Cómo añadirlo en Smart Life",
+      "step1": "Abre la app **Smart Life**.",
+      "step2": "Toca el **icono +** de la esquina superior derecha y elige **Añadir dispositivo**.",
+      "step3": "La app debería detectar automáticamente por Bluetooth el arenero que parpadea. Sigue las indicaciones para introducir la contraseña de tu WiFi.",
+      "emptyApp": "**¡Que no cunda el pánico si la app Smart Life parece vacía!** El fabricante nunca creó una interfaz para él allí, así que no te permitirá controlar el arenero. Cuando esté en tu WiFi, Pawbby Reborn hará de capa de traducción para devolverle la vida.",
+      "check": "Requisito previo",
+      "confirm": "He conectado el arenero a mi red WiFi con la app Smart Life."
+    },
+    "link": {
+      "intro": "¡Conecta tu arenero en local! Extrae tus credenciales al instante con tu app Smart Life o introdúcelas manualmente.",
+      "qrTab": "⚡ Vinculación QR al instante",
+      "manualTab": "🛠️ Guía manual de desarrollador",
+      "qrStep1": "1. Introduce el código de usuario de Smart Life",
+      "userCodeHint": "Abre **Smart Life** → toca **Yo** (Perfil) → toca **⚙️ Ajustes** → **Cuenta y seguridad** → copia tu **Código de usuario**.",
+      "userCodePlaceholder": "ej. ay159... (código de usuario de Tuya)",
+      "qrStep2": "2. Escanea con la app Smart Life",
+      "verified": "✓ ¡Verificado!",
+      "scanHint": "Abre **Smart Life**, toca el **+** de la esquina superior derecha, elige **Escanear**, escanea este código QR y toca **Confirmar inicio de sesión**.",
+      "scanNote": "**Nota:** La app pedirá autorizar a *\"Home Assistant\"*. Es normal: usa la pasarela pública oficial de Tuya para compartir dispositivos y así extraer tu clave local sin necesidad de una cuenta de desarrollador de pago.",
+      "qrStep3": "3. Dispositivos detectados",
+      "pawbbyBox": "Arenero Pawbby",
+      "selected": "✓ Seleccionado",
+      "select": "Elegir",
+      "extractedKey": "Clave local extraída",
+      "readyToConnect": "Listo para conectar",
+      "networkScan": "Búsqueda en la red local",
+      "scanAgain": "Buscar de nuevo",
+      "scanning": "Buscando dispositivos Tuya en el WiFi...",
+      "smartDevice": "Dispositivo inteligente",
+      "noDevices": "No se detecta ningún dispositivo por difusión ahora mismo. Puedes introducir el ID de dispositivo manualmente abajo.",
+      "deviceId": "ID de dispositivo",
+      "localIp": "Dirección IP local (opcional)",
+      "localIpPlaceholder": "ej. 192.168.1.100 (vacío para buscarla sola)",
+      "localKeyPlaceholder": "Clave secreta de 16 caracteres",
+      "connectNow": "Conectar ahora",
+      "refreshQr": "Actualizar QR",
+      "generateQr": "Generar código QR",
+      "waitingForScan": "Esperando el escaneo...",
+      "found": "Encontrados: {count}",
+      "unnamedDevice": "Dispositivo sin nombre",
+      "key": "Clave"
+    },
+    "guide": {
+      "title": "Cómo vincular tu app",
+      "screenshot": "Captura del paso {n}",
+      "step1": "**Paso 1.** Entra en [iot.tuya.com](https://iot.tuya.com/) y crea una cuenta de desarrollador gratuita.",
+      "step2": "**Paso 2.** Cuando tengas la cuenta, haz clic en **Cloud** en el menú izquierdo y luego en **Project Management**.",
+      "step3": "**Paso 3.** Haz clic en el botón azul **Create Cloud Project**.",
+      "step4": "**Paso 4.** Rellena el formulario: Industry → *Smart Home*, Development Method → *Custom*.\n**Importante:** ¡Elige el Data Center que corresponda geográficamente al lugar donde está registrada tu app Smart Life!",
+      "step5": "**Paso 5.** En la sección API Services, asegúrate de añadir **Smart Home Basic Service** y haz clic en Authorize.",
+      "step6": "**Paso 6.** Haz clic en la pestaña **Devices** de arriba, luego en **Link Tuya App Account** y en **Add App Account** para mostrar un código QR.",
+      "step7": "**Paso 7.** Abre la app Smart Life en tu teléfono, toca el `+` o el icono de escáner y escanea el código QR de la pantalla del ordenador. Toca **Confirmar inicio de sesión** en el teléfono.",
+      "step8": "**Paso 8.** De vuelta en el ordenador, aparecerá un cuadro de autorización. Déjalo en *Automatic Link* y haz clic en **OK**.",
+      "step9": "**Paso 9.** Puede que Tuya te muestre un resumen de tus dispositivos vinculados. Basta con cerrar ese panel para volver a la página del proyecto.",
+      "step10": "**Paso 10.** Haz clic en **Cloud** en el menú izquierdo y luego en **API Explorer**.",
+      "step11": "**Paso 11.** Busca *Query Device Details*. Introduce en el campo el **Device ID** que aparece justo debajo de este texto, haz clic en Submit y copia la **local_key** del panel derecho.",
+      "expanded": "Captura de configuración ampliada"
+    },
+    "litter": {
+      "intro": "Elige la arena que echas en tu arenero. Así se calibran el sensor de peso del tambor y el algoritmo para la densidad correcta.",
+      "zeroTitle": "¿Tambor vacío? Tara la báscula ahora",
+      "zeroHint": "Calibrar (tarar) sobre un suelo plano y con el tambor vacío permite pesar bien al gato y evita falsos avisos de arena baja.",
+      "zeroing": "Tarando...",
+      "zeroed": "Báscula tarada",
+      "zero": "Tarar báscula"
+    },
+    "delay": {
+      "intro": "¿Cuánto debe esperar el arenero después de que salga tu gato antes de limpiar? Dejar que los grumos se asienten unos minutos evita restos pegajosos y mantiene limpio el tambor.",
+      "custom": "Tiempo de espera personalizado",
+      "customHint": "Elige un retardo de entre 1 y 60 minutos",
+      "summary": "El arenero se limpiará **{n} min** después de que salga tu gato.",
+      "quick": "Grumo rápido",
+      "quickDesc": "Aglomeración rápida y menos olor",
+      "standard": "Grumo estándar",
+      "standardDesc": "El mejor equilibrio entre limpieza y cohesión",
+      "firm": "Grumos firmes",
+      "firmDesc": "Ideal para pellets vegetales y arena de tofu",
+      "deep": "Aglomeración profunda",
+      "deepDesc": "Permite absorber toda la humedad",
+      "multiCat": "Varios gatos",
+      "multiCatDesc": "Pausa más larga para hogares con varios gatos",
+      "default": "{n} min (predeterminado)"
+    },
+    "success": {
+      "title": "¡Conexión establecida!",
+      "intro": "Pawbby Reborn ya se comunica de forma segura con tu arenero, 100% en local. ¡Has prescindido por completo de la nube de Tuya!",
+      "apps": "**¿Y las apps?**\nPuedes borrar por completo tu cuenta de desarrollador Tuya IoT y desinstalar la app Smart Life de tu teléfono. ¡A partir de ahora lo gestionarás todo con Pawbby Reborn!",
+      "important": "**Importante:** No uses \"Eliminar dispositivo\" en tu cuenta de Smart Life antes de desinstalar la app, ni borres tu cuenta de usuario de Smart Life. Si el dispositivo se elimina de la nube de usuario, se desconectará por completo de tu WiFi.",
+      "finish": "Finalizar e ir al panel"
+    },
+    "errors": {
+      "userCode": "Introduce primero tu código de usuario de Smart Life.",
+      "deviceId": "El ID de dispositivo es obligatorio.",
+      "addDevice": "No se pudo añadir el dispositivo"
+    }
   },
   "litter": {
     "tabs": {
@@ -130,14 +318,20 @@
     "record": {
       "title": "Registro detallado",
       "pawIdHint": "PawID identifica a los gatos según su peso. Actualízalo de inmediato si el peso de tu gato cambia.",
-      "unknownCats": "Gatos desconocidos"
+      "unknownCats": "Gatos desconocidos",
+      "assign": "Asignar",
+      "empty": "No se encontraron registros.",
+      "assignTitle": "Asignar a mascota",
+      "assignQuestion": "¿Qué gato usó el arenero?",
+      "assignFailed": "No se pudo asignar la mascota"
     },
     "history": {
       "title": "Datos históricos",
       "dailyVisits": "Visitas diarias",
       "avgWeight": "Peso medio ({unit})",
       "avgDuration": "Duración media (segundos)",
-      "estWaste": "Residuos estimados (g)"
+      "estWaste": "Residuos estimados (g)",
+      "empty": "No hay datos históricos."
     },
     "settings": {
       "title": "Ajustes del arenero",
@@ -156,7 +350,16 @@
       "quietPeriodActive": "Limpieza en pausa de {start} a {stop}",
       "litterType": "Tipo de arena",
       "litterTypeDesc": "Calibra la báscula del tambor para la densidad de tu arena",
-      "reportedBy": "Notificado por el dispositivo hace {age}"
+      "reportedBy": "Notificado por el dispositivo hace {age}",
+      "waitingHint": "Se ha pedido una primera lectura; el arenero responde en unos segundos si está en línea.",
+      "from": "De",
+      "to": "a",
+      "waiting": "Esperando a que el arenero envíe sus ajustes.",
+      "quietPeriodLength": "La app original recomendaba una franja de entre 1 y 12 horas ({hours} h seleccionadas).",
+      "quietPeriodClock": "Las horas siguen el reloj del arenero, que se sincroniza con la zona horaria de tu cuenta ({timezone}).",
+      "waitingForDevice": "Esperando al dispositivo...",
+      "updateFailed": "No se pudo actualizar el ajuste",
+      "litterTypeNumber": "Tipo {id}"
     },
     "deviceSettings": {
       "title": "Ajustes del dispositivo",
@@ -166,7 +369,9 @@
       "ipAddress": "Dirección IP",
       "localKey": "Clave local (Local Key)",
       "saveChanges": "Guardar cambios",
-      "deleteDevice": "Eliminar dispositivo"
+      "deleteDevice": "Eliminar dispositivo",
+      "updateFailed": "No se pudo actualizar el dispositivo",
+      "confirmDelete": "¿Seguro que quieres eliminar este dispositivo?"
     },
     "modal": {
       "selectType": "Seleccionar tipo de arena",
@@ -224,7 +429,8 @@
       "emptyDesc": "Vaciar toda la arena al depósito",
       "tare": "Tarar báscula",
       "tareDesc": "Calibrar la báscula vacía a 0g",
-      "cancelClean": "Detener ciclo"
+      "cancelClean": "Detener ciclo",
+      "title": "Controles del dispositivo"
     },
     "status": {
       "idle": "En espera",
@@ -242,6 +448,59 @@
       "catNear": "Gato cerca",
       "sufficient": "Suficiente",
       "low": "Arena baja"
+    },
+    "pod": {
+      "counter": "Contador de la cápsula desodorante",
+      "counterHint": "El firmware indica que quedan **{days} días**; reinícialo al poner una cápsula nueva",
+      "reset": "Reiniciar",
+      "title": "Cápsula desodorante",
+      "neverReset": "Nunca reiniciado",
+      "reset30": "Reiniciar a 30 días (recomendado)",
+      "reset60": "Reiniciar a 60 días",
+      "resetFailed": "No se pudo reiniciar el desodorante",
+      "confirmReset": "¿Reiniciar el contador de la cápsula desodorante del arenero? Hazlo después de poner una cápsula nueva.",
+      "lastReset": "Último reinicio: {date}"
+    },
+    "confirm": {
+      "safetyTitle": "Aviso de seguridad",
+      "safetyText": "**Nunca inicies un ciclo manual si hay un gato dentro o cerca del arenero.**\n\nAl continuar, asumes toda la responsabilidad de asegurarte de que la máquina está despejada y es seguro ponerla en marcha.",
+      "safetyConfirm": "Entendido, continuar",
+      "emptyTitle": "¿Vaciar el arenero?",
+      "emptyText": "Esto volcará **toda la arena limpia y sucia** directamente al depósito de residuos. No se puede deshacer y tendrás que rellenarlo por completo.",
+      "emptyConfirm": "Sí, vaciar la arena",
+      "tareText": "Antes de calibrar la báscula, asegúrate de que no haya gatos en el arenero y de que esté quieto sobre una superficie plana.",
+      "tareConfirm": "Tarar ahora"
+    },
+    "events": {
+      "unknownCat": "Un gato desconocido",
+      "aCat": "Un gato",
+      "toileted": "{name} usó el arenero (peso: {weight}, duración: {seconds}s)",
+      "quick-visit": "{name} entró pero no lo usó (peso: {weight}, duración: {seconds}s)",
+      "reset-deodorizer": "Cápsula desodorante reiniciada a {days} días.",
+      "settings-changed": "Ajuste del dispositivo cambiado desde Pawbby Reborn.",
+      "settingChanged": "{setting}: {value} (cambiado desde Pawbby Reborn)",
+      "podCounterReset": "Contador de la cápsula desodorante reiniciado en el dispositivo (desde Pawbby Reborn).",
+      "manual-clean": "Se activó físicamente en el dispositivo un ciclo de limpieza manual.",
+      "manual-clean-app": "Ciclo de limpieza manual iniciado desde Pawbby App.",
+      "auto-clean": "Ciclo de limpieza automática iniciado.",
+      "clean-completed": "Ciclo de limpieza completado.",
+      "flatten": "Se activó físicamente en el dispositivo un ciclo de nivelado de la arena.",
+      "flatten-app": "Ciclo de nivelado de la arena iniciado desde Pawbby App.",
+      "auto-flatten": "El arenero niveló automáticamente la arena tras el uso.",
+      "empty": "Se activó físicamente en el dispositivo un ciclo de vaciado al depósito de residuos.",
+      "empty-app": "Ciclo de vaciado al depósito de residuos iniciado desde Pawbby App.",
+      "lid-removed": "Activación de seguridad: se retiró la tapa del arenero.",
+      "lid-replaced": "Se volvió a colocar la tapa del arenero.",
+      "bin-removed": "Activación de seguridad: se retiró el depósito de residuos.",
+      "bin-replaced": "Se instaló el depósito de residuos.",
+      "litter-added": "Se añadieron {weight} de arena nueva al arenero.",
+      "litter-removed": "Se retiraron {weight} de arena del arenero.",
+      "bin-normal": "El nivel del depósito de residuos vuelve a ser normal.",
+      "bin-full": "El depósito de residuos está lleno.",
+      "litter-low": "Alerta del sensor: nivel de arena bajo. Hay que rellenar.",
+      "litter-sufficient": "El nivel de arena vuelve a ser suficiente.",
+      "drum-removed": "Activación de seguridad: se retiró el tambor del arenero.",
+      "drum-installed": "Se volvió a instalar el tambor."
     }
   },
   "oidc": {
@@ -284,5 +543,159 @@
     "allowedGroup": "Grupo permitido (opcional)",
     "allowedGroupHint": "Solo los miembros de este grupo y del grupo de administradores pueden iniciar sesión con el proveedor.",
     "groupsClaim": "Claim de grupos"
+  },
+  "auth": {
+    "welcomeBack": "¡Hola de nuevo!",
+    "loginHint": "Introduce tu contraseña para acceder al panel.",
+    "namePlaceholder": "ej. Juan Pérez",
+    "welcome": "¡Te damos la bienvenida!",
+    "registerHint": "Crea tu cuenta de administrador local para proteger tu panel de Pawbby Reborn.",
+    "yourName": "Tu nombre",
+    "setPasswordHint": "Para proteger tu panel de accesos no autorizados desde la red local y poder gestionar subusuarios, crea una contraseña de administrador.",
+    "signingIn": "Iniciando sesión...",
+    "signIn": "Iniciar sesión",
+    "needAccount": "¿Necesitas crear tu cuenta de administrador?",
+    "createAccount": "Crear cuenta",
+    "creatingAccount": "Creando cuenta...",
+    "welcomeToVersion": "¡Te damos la bienvenida a {version}!",
+    "securingDashboard": "Protegiendo el panel...",
+    "secureDashboard": "Proteger panel"
+  },
+  "about": {
+    "support": "Soporte de la comunidad",
+    "license": "Licencia de código abierto",
+    "dco": "Licencia DCO",
+    "credits": "Creado con ❤️ por [author] y la comunidad"
+  },
+  "errorPage": {
+    "title": "Algo no va bien...",
+    "description": "Se produjo un error crítico al intentar arrancar o atender tu solicitud. Suele deberse a que falta la conexión con la base de datos o a un problema de configuración.",
+    "quickFixes": "Soluciones rápidas:",
+    "fixUrl": "Comprueba que `DATABASE_URL` esté bien definida en tu entorno o en el archivo `.env`.",
+    "fixFile": "Asegúrate de que el archivo de la base de datos (p. ej. `pawbby.db`, `dev.db`) exista y se pueda leer.",
+    "fixDocker": "Si usas Docker, prueba a ejecutar `docker compose down` y después `docker compose up --build -d`.",
+    "retry": "Recargar y reintentar"
+  },
+  "errors": {
+    "general": "Se produjo un error.",
+    "registration": "Se produjo un error durante el registro.",
+    "loginRequired": "Vuelve a iniciar sesión.",
+    "adminsOnly": "Solo los administradores pueden hacer esto.",
+    "emailPasswordRequired": "Introduce tu correo electrónico y tu contraseña.",
+    "nameEmailPasswordRequired": "Introduce un nombre, un correo electrónico y una contraseña.",
+    "invalidLogin": "Correo o contraseña no válidos.",
+    "passwordsRequired": "Introduce tu contraseña actual y la nueva.",
+    "passwordTooShort": "La nueva contraseña debe tener al menos 6 caracteres.",
+    "noPassword": "Tu cuenta no tiene contraseña.",
+    "wrongPassword": "La contraseña actual es incorrecta.",
+    "emailInUse": "Este correo electrónico ya está en uso.",
+    "userNotFound": "No se encontró este usuario.",
+    "ownAccount": "No puedes eliminar tu propia cuenta.",
+    "firstAccount": "La primera cuenta no se puede eliminar.",
+    "oidcDisabled": "El inicio de sesión único no está activado.",
+    "oidcClientRequired": "Introduce el ID de cliente y el secreto de cliente.",
+    "unlinkWithoutPassword": "No puedes desvincular una cuenta sin contraseña.",
+    "invalidUrl": "{field} debe ser una URL http o https válida.",
+    "providerFailed": "No se pudo cargar el proveedor: {details}",
+    "deviceNotFound": "No se encontró este dispositivo.",
+    "deviceUnreachable": "No se puede contactar con el arenero.",
+    "invalidSetting": "Este ajuste o valor no es válido.",
+    "sameTimes": "Las horas de inicio y fin deben ser distintas.",
+    "mqttHostRequired": "Introduce el host del broker.",
+    "connectionFailed": "La conexión ha fallado.",
+    "connectionTimedOut": "Se agotó el tiempo de conexión.",
+    "userCodeInvalid": "Introduce un código de usuario de Smart Life válido.",
+    "qrFailed": "No se pudo generar el código QR. Comprueba tu código de usuario en la app Smart Life.",
+    "tuyaUnreachable": "No se puede contactar con el servidor de Tuya.",
+    "tuyaExpired": "La sesión de Tuya ha caducado. Genera un nuevo código QR.",
+    "tuyaNoDevices": "Has iniciado sesión, pero no se pudieron cargar tus dispositivos."
+  },
+  "apiDocs": {
+    "title": "Documentación de la API",
+    "auth": {
+      "title": "Autenticación",
+      "intro": "Todos los endpoints de la API externa requieren una API Key. Puedes generar una en la página de Ajustes.",
+      "header": "Incluye la API Key en el encabezado `Authorization` de tus solicitudes:"
+    },
+    "action": {
+      "title": "Ejecutar una acción del dispositivo",
+      "intro": "Ejecuta una acción en tu arenero Pawbby."
+    },
+    "requestBody": "Cuerpo de la solicitud (JSON)",
+    "exampleCurl": "Ejemplo con cURL",
+    "setting": {
+      "title": "Cambiar un ajuste del dispositivo",
+      "intro": "Cambia un ajuste de hardware guardado en el propio arenero (las opciones que ofrecía la app original). El arenero lo confirma enviando una nueva lectura de estado, que aparece en `settings` en `/api/external/state` unos segundos después.",
+      "settings": "Ajustes",
+      "toggles": "`auto_clean`, `sleep_mode`, `soft_clumps`, `auto_off_screen`, `child_lock` — `true` / `false`",
+      "delay": "`auto_clean_delay` — minutos de espera después de que sale el gato, `1`–`60`",
+      "window": "`sleep_window` — `{windowExample}` (hora local del dispositivo; la limpieza automática se pausa en esta franja mientras `sleep_mode`, el periodo de silencio, está activado)",
+      "litterType": "`litter_type` — `0` Pawbby Natural, `1` Tofu, `2` Bentonite, `3` Mixed (el arenero usa la densidad de la arena para estimar su nivel)",
+      "deodorant": "`reset_deodorant` — sin valor; reinicia el contador de vida de la cápsula en el arenero",
+      "refresh": "`refresh` — sin valor; garantiza que haya una lectura de ajustes en caché. El arenero envía sus ajustes con cada cambio y cada ~10 min, así que solo se envía algo (un inofensivo envío de zona horaria) si aún no hay ninguna lectura; el `method` de la respuesta es `cached` o `timezone`",
+      "notSettable": "La unidad de peso y la zona horaria del arenero no se pueden ajustar aquí: siempre reflejan la cuenta del panel (Ajustes → unidad de peso / zona horaria) y se envían automáticamente al dispositivo.",
+      "mqtt": "Por MQTT, los mismos ajustes se exponen automáticamente como entidades `switch`, `number` y `select` de Home Assistant, y se pueden cambiar publicando en `{deviceTopic}` (p. ej. `ON`, `5` o `22:00-07:00`)."
+    },
+    "events": {
+      "title": "Obtener el historial de eventos",
+      "intro": "Obtiene el historial reciente de eventos de un dispositivo (p. ej., visitas de gatos, limpiezas, nivelados).",
+      "deviceId": "`deviceId` (obligatorio) - El ID de tu dispositivo.",
+      "limit": "`limit` (opcional) - Número de eventos que se devuelven. Por defecto, 50.",
+      "from": "`from` (opcional) - Fecha inicial para filtrar eventos (cadena ISO 8601, p. ej., `2023-10-01T00:00:00Z`).",
+      "to": "`to` (opcional) - Fecha final para filtrar eventos (cadena ISO 8601)."
+    },
+    "queryParameters": "Parámetros de consulta",
+    "state": {
+      "title": "Obtener el estado actual",
+      "intro": "Devuelve el estado actual de un dispositivo (estado, depósito de residuos, nivel de arena, última visita, desodorante). Ideal para consultarlo periódicamente desde Home Assistant. Omite `deviceId` para recibir una lista de todos los dispositivos.",
+      "deviceId": "`deviceId` (opcional) - El ID de tu dispositivo. Si se omite, se devuelven todos los dispositivos en una lista `devices`.",
+      "exampleResponse": "Ejemplo de respuesta",
+      "pets": "La lista `pets` incluye cada gato con datos sin procesar: hora de la última visita, peso de la última visita (kg), duración de la última visita (segundos) y visitas de hoy. No se procesan a propósito: Home Assistant conserva estadísticas a largo plazo, así que puedes crear tus propias tendencias de peso y duración con un ayudante de estadísticas o de derivada. Por MQTT, cada gato se publica automáticamente como su propio dispositivo de Home Assistant (los sensores de peso y duración usan `state_class: measurement` para que HA registre su historial)."
+    },
+    "ha": {
+      "title": "🏠 Home Assistant",
+      "intro": "Pawbby Reborn funciona con Home Assistant de serie mediante la integración `rest` incorporada, sin componentes personalizados. Añade lo siguiente a tu `configuration.yaml`, sustituyendo `YOUR_PAWBBY_IP`, `YOUR_DEVICE_ID` y `YOUR_API_KEY`, y reinicia Home Assistant.",
+      "sensors": "Sensores (consultan el estado actual)",
+      "buttons": "Botones (ejecutan acciones)",
+      "commands": "Llama a los comandos desde una automatización o un `script` con `service: rest_command.pawbby_clean`. Home Assistant debe poder acceder a Pawbby por tu red local. `WEBHOOK_STRICT_MODE` solo afecta a los webhooks salientes, no a esta API entrante.",
+      "actions": "✨ Todas las acciones (`clean`, `flatten`, `empty`, `tare` y `cancel_clean`) son totalmente compatibles con el control por LAN local y están protegidas por bloqueos de seguridad."
+    },
+    "mqtt": {
+      "title": "📡 MQTT y autodescubrimiento en Home Assistant",
+      "intro": "Pawbby Reborn incluye un puente MQTT que se conecta directamente a tu broker (p. ej. Mosquitto). Configura las credenciales del broker en [Ajustes > Broker MQTT](/settings).",
+      "discovery": "Una vez conectado, Pawbby anuncia automáticamente a Home Assistant mediante MQTT Discovery (`homeassistant/#`) todos los areneros, gatos, sensores, botones, los ajustes del dispositivo (interruptores, número de retardo de limpieza automática, selector de tipo de arena) y la nueva **entidad Event**. **¡No hace falta configurar YAML!**",
+      "eventEntity": "🏠 Entidad Event de Home Assistant (`{entityName}`)",
+      "eventEntityIntro": "Sin consultas periódicas ni depender de cambios de estado: cada evento del ciclo se publica al instante como una entidad Event nativa de Home Assistant. ¡Perfecto para notificaciones inmediatas y para activar automatizaciones!",
+      "eventTypes": "event_types admitidos:",
+      "toileted": "`toileted` — El gato ha terminado su visita (incluye `pet`, `weight` en kg y `duration` en segundos)",
+      "quickVisit": "`quick-visit` — El gato entró un momento y volvió a salir",
+      "clean": "`auto-clean` / `manual-clean` — Ciclo de limpieza iniciado",
+      "cleanCompleted": "`clean-completed` — Ciclo de limpieza completado",
+      "flatten": "`flatten` / `auto-flatten` — Lecho de arena nivelado",
+      "empty": "`empty` — Ciclo de vaciado del tambor",
+      "binFull": "`bin-full` / `bin-normal` — Depósito de residuos lleno / vaciado",
+      "binRemoved": "`bin-removed` / `bin-replaced` — Cajón de residuos retirado / reinsertado",
+      "lid": "`lid-removed` / `lid-replaced` — Cubierta superior retirada / recolocada",
+      "drum": "`drum-removed` / `drum-installed` — Tambor principal retirado / instalado",
+      "litter": "`litter-low` / `litter-sufficient` — Aviso de nivel de arena / nivel normal",
+      "automation": "Ejemplo de automatización en Home Assistant (notificación inmediata de visita)",
+      "topics": "Referencia de topics MQTT",
+      "eventStream": "Flujo de eventos en directo:",
+      "eventStreamTopics": "`{eventTopic}` (específico del dispositivo) y `pawbby/events` (flujo global)",
+      "liveState": "Estado actual:",
+      "liveStateTopic": "`{stateTopic}` (JSON retenido con status, wasteBin, litterLevel, cleaning, etc.)",
+      "catTelemetry": "Telemetría de los gatos:",
+      "catTelemetryTopic": "`{petTopic}` (JSON retenido con latestWeight, lastDuration, visitsToday, lastUsedAt)",
+      "availability": "Disponibilidad (LWT):",
+      "actionControl": "Control de acciones:",
+      "actionControlTopic": "`{commandTopic}` — Acciones: `clean`, `flatten`, `empty`, `tare`, `cancel_clean`",
+      "actionPayload": "Payload: `PRESS` o cualquier payload ejecuta la acción.",
+      "entities": "Entidades creadas automáticamente en Home Assistant",
+      "entityEvent": "**Entidad de eventos:** `{deviceEntity}`",
+      "entitySensors": "**Sensores:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
+      "entityBinary": "**Sensores binarios:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
+      "entityButtons": "**Botones de acción:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
+      "entityCats": "**Dispositivos por gato:** Cada mascota se añade como un dispositivo propio de Home Assistant con medición de peso (`state_class: measurement`), duración de la visita, visitas de hoy y hora del último uso."
+    }
   }
 }
