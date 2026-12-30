@@ -129,7 +129,8 @@
     },
     "record": {
       "title": "Rapport détaillé",
-      "pawIdHint": "PawID identifie les chats selon leur poids. Mettez-le à jour dès que le poids de votre chat change."
+      "pawIdHint": "PawID identifie les chats selon leur poids. Mettez-le à jour dès que le poids de votre chat change.",
+      "unknownCats": "Chats inconnus"
     },
     "history": {
       "title": "Données historiques",

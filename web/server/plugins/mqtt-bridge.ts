@@ -29,6 +29,8 @@ export default defineNitroPlugin((nitroApp) => {
     { key: 'waste_bin', name: 'Waste Bin', tpl: '{{ value_json.wasteBin }}', icon: 'mdi:delete' },
     { key: 'litter_level', name: 'Litter Level', tpl: '{{ value_json.litterLevel }}', icon: 'mdi:dots-grid' },
     { key: 'visits_today', name: 'Visits Today', tpl: '{{ value_json.todayToileted }}', unit: 'visits', state_class: 'total_increasing', icon: 'mdi:cat' },
+    // Not "total_increasing": it goes down when a visit is assigned to a cat
+    { key: 'unknown_visits_today', name: 'Unknown Cat Visits Today', tpl: '{{ value_json.todayUnknown }}', unit: 'visits', state_class: 'measurement', icon: 'mdi:help-circle-outline' },
     { key: 'last_weight', name: 'Last Visit Weight', tpl: '{{ value_json.latestWeight }}', unit: 'kg', device_class: 'weight', state_class: 'measurement' },
     { key: 'last_pet', name: 'Last Visit Pet', tpl: '{{ value_json.lastVisitPet }}', icon: 'mdi:paw' },
     { key: 'last_cleaned', name: 'Last Cleaned', tpl: '{{ value_json.lastCleanedAt }}', device_class: 'timestamp', icon: 'mdi:clock-check-outline' },
@@ -107,6 +109,7 @@ export default defineNitroPlugin((nitroApp) => {
       cleaning: state.cleaning,
       lastCleanedAt: state.lastCleanedAt ? state.lastCleanedAt.toISOString() : '',
       todayToileted: state.todayToileted,
+      todayUnknown: state.todayUnknown,
       latestWeight: state.latestWeight,
       lastVisitPet: state.lastVisitPet,
       lastVisitAt: state.lastVisitAt,

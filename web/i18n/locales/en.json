@@ -129,7 +129,8 @@
     },
     "record": {
       "title": "Detailed Record",
-      "pawIdHint": "PawID matches cats based on their weight, so please update it promptly if there are any changes in your cat's weight."
+      "pawIdHint": "PawID matches cats based on their weight, so please update it promptly if there are any changes in your cat's weight.",
+      "unknownCats": "Unknown cats"
     },
     "history": {
       "title": "Historical Data",

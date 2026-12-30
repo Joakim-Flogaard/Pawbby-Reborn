@@ -132,6 +132,7 @@ curl "http://YOUR_PAWBBY_IP:3333/api/external/events?deviceId=device_id_here&lim
   "lidOpen": false,
   "binRemoved": false,
   "todayToileted": 3,
+  "todayUnknown": 1,
   "latestWeight": 4.15,
   "lastVisitPet": "Milo",
   "lastVisitAt": "2026-07-22T20:21:45.000Z",
@@ -338,7 +339,7 @@ action:
         <h3 class="font-bold text-sm mb-2 text-white/80">Entities Created in Home Assistant Automatically</h3>
         <ul class="list-disc pl-5 text-sm text-pawbby-muted space-y-1 mb-2">
           <li><strong>Event Entity:</strong> <code class="text-white/80">event.pawbby_&lt;device&gt;_event</code></li>
-          <li><strong>Sensors:</strong> Status, Waste Bin, Litter Level, Last Cleaned (<code class="text-white/80">timestamp</code>), Today's Visits, Last Visit Pet, Last Visit Weight, Deodorizer Days Left</li>
+          <li><strong>Sensors:</strong> Status, Waste Bin, Litter Level, Last Cleaned (<code class="text-white/80">timestamp</code>), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left</li>
           <li><strong>Binary Sensors:</strong> Online (<code class="text-white/80">connectivity</code>), Cleaning (<code class="text-white/80">running</code>), Bin Full (<code class="text-white/80">problem</code>), Bin Removed (<code class="text-white/80">problem</code>), Drum Removed (<code class="text-white/80">problem</code>), Litter Low (<code class="text-white/80">problem</code>), Lid Open (<code class="text-white/80">opening</code>)</li>
           <li><strong>Action Buttons:</strong> Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean</li>
           <li><strong>Per-Cat Devices:</strong> Each pet is added as a dedicated Home Assistant device with weight measurement (<code class="text-white/80">state_class: measurement</code>), visit duration, visits today, and last used timestamp.</li>
