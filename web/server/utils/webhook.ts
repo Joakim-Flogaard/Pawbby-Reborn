@@ -1,4 +1,7 @@
+import type { LookupAddress } from 'node:dns'
 import { lookup } from 'node:dns/promises'
+import http, { type IncomingMessage } from 'node:http'
+import https from 'node:https'
 import { BlockList } from 'node:net'
 
 const STRICT_HOSTS = ['hooks.slack.com', 'discord.com', 'discordapp.com', 'canary.discord.com', 'ptb.discord.com', 'api.telegram.org', 'api.pushover.net']
@@ -10,9 +13,10 @@ BLOCKED_ADDRESSES.addSubnet('127.0.0.0', 8)
 BLOCKED_ADDRESSES.addSubnet('169.254.0.0', 16)
 BLOCKED_ADDRESSES.addAddress('::', 'ipv6')
 BLOCKED_ADDRESSES.addAddress('::1', 'ipv6')
+BLOCKED_ADDRESSES.addSubnet('fe80::', 10, 'ipv6')
 BLOCKED_ADDRESSES.addAddress('fd00:ec2::254', 'ipv6')
 
-async function parseWebhookUrl(webhookUrl: string): Promise<URL> {
+function parseWebhookUrl(webhookUrl: string): URL {
   let url: URL
   try {
     url = new URL(webhookUrl)
@@ -24,17 +28,23 @@ async function parseWebhookUrl(webhookUrl: string): Promise<URL> {
     if (url.protocol !== 'https:' || !STRICT_HOSTS.includes(url.host)) {
       throw createError({ statusCode: 400, statusMessage: 'Strict mode enabled: Webhook URL must be a valid, known secure webhook (Discord, Slack, Telegram, Pushover) over HTTPS.' })
     }
-  } else {
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-      throw createError({ statusCode: 400, statusMessage: 'Webhook URL protocol must be http or https' })
-    }
-    // Look the name up, because any name can point to a blocked address. An address can end in a zone, such as "%eth0"
-    const addresses = await lookup(url.hostname.replace(/^\[|\]$/g, ''), { all: true })
-    if (addresses.some(({ address, family }) => BLOCKED_ADDRESSES.check(address.split('%')[0]!, family === 6 ? 'ipv6' : 'ipv4'))) {
-      throw createError({ statusCode: 400, statusMessage: 'Loopback and metadata webhook addresses are not allowed for security reasons' })
-    }
+  } else if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    throw createError({ statusCode: 400, statusMessage: 'Webhook URL protocol must be http or https' })
   }
   return url
+}
+
+/** Look up the addresses of a host, without the blocked ones. */
+async function findAllowedAddresses(url: URL): Promise<LookupAddress[]> {
+  const addresses = await lookup(url.hostname.replace(/^\[|\]$/g, ''), { all: true })
+  const allowed = addresses.filter(({ address, family }) => {
+    const [withoutZone] = address.split('%') // Such as "fe80::1%eth0"
+    return !BLOCKED_ADDRESSES.check(withoutZone!, family === 6 ? 'ipv6' : 'ipv4')
+  })
+  if (!allowed.length) {
+    throw createError({ statusCode: 400, statusMessage: 'Loopback and metadata webhook addresses are not allowed for security reasons' })
+  }
+  return allowed
 }
 
 /**
@@ -42,15 +52,27 @@ async function parseWebhookUrl(webhookUrl: string): Promise<URL> {
  * With `textOnly`, the body is the plain message without bold markers, for services such as ntfy.
  */
 export async function sendWebhook(webhookUrl: string, message: { content: string, text: string }, textOnly: boolean) {
-  const url = await parseWebhookUrl(webhookUrl)
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': textOnly ? 'text/plain; charset=utf-8' : 'application/json' },
-    body: textOnly ? message.content.replaceAll('**', '') : JSON.stringify(message),
-    redirect: 'manual', // A redirect could lead to a blocked address
-    signal: AbortSignal.timeout(5000)
+  const url = parseWebhookUrl(webhookUrl)
+  const addresses = await findAllowedAddresses(url)
+
+  // Unlike `fetch`, this can be told which addresses to use. Looking the name up again could give a blocked one.
+  // It does not follow redirects, which could also lead to a blocked address.
+  const { statusCode = 0, statusMessage } = await new Promise<IncomingMessage>((resolve, reject) => {
+    const client = url.protocol === 'https:' ? https : http
+    client.request(url, {
+      method: 'POST',
+      headers: { 'Content-Type': textOnly ? 'text/plain; charset=utf-8' : 'application/json' },
+      lookup: (_hostname, { all }, callback) => {
+        if (all) callback(null, addresses)
+        else callback(null, addresses[0]!.address, addresses[0]!.family)
+      },
+      signal: AbortSignal.timeout(5000)
+    }, (response) => {
+      response.destroy() // Only the status is needed
+      resolve(response)
+    }).on('error', reject).end(textOnly ? message.content.replaceAll('**', '') : JSON.stringify(message))
   })
-  if (!response.ok) {
-    throw createError({ statusCode: 500, statusMessage: `Failed to send webhook: ${response.status} ${response.statusText}` })
+  if (statusCode < 200 || statusCode > 299) {
+    throw createError({ statusCode: 500, statusMessage: `Failed to send webhook: ${statusCode} ${statusMessage}` })
   }
 }
