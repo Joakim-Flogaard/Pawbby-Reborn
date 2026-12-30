@@ -2,6 +2,7 @@ import TuyaDevice from "tuyapi";
 import prisma from "../utils/prisma";
 import { decodeDeviceStatus, buildSettingCommand, utcOffsetHoursFor } from "../utils/deviceSettings";
 import type { SettingCommand } from "../utils/deviceSettings";
+import { sendWebhook } from "../utils/webhook";
 
 export default defineNitroPlugin((nitroApp) => {
   interface DeviceState {
@@ -135,37 +136,9 @@ export default defineNitroPlugin((nitroApp) => {
     if (eventType === 'flatten' && !user.notifyPushFlatten) return;
     if (eventType === 'error' && !user.notifyPushError) return;
 
-    try {
-      const url = new URL(user.webhookUrl);
-      if (process.env.WEBHOOK_STRICT_MODE === 'true') {
-        const allowedHosts = ['hooks.slack.com', 'discord.com', 'discordapp.com', 'canary.discord.com', 'ptb.discord.com', 'api.telegram.org', 'api.pushover.net'];
-        if (url.protocol !== 'https:' || !allowedHosts.includes(url.host)) {
-          throw new Error('Strict mode enabled: Webhook URL must be a valid, known secure webhook (Discord, Slack, Telegram, Pushover) over HTTPS.');
-        }
-      } else {
-        if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-          throw new Error('Invalid webhook protocol. Must be http or https.');
-        }
-        const blockedHosts = new Set(['localhost', '127.0.0.1', '0.0.0.0', '::1', '169.254.169.254']);
-        if (blockedHosts.has(url.hostname)) {
-          throw new Error('Loopback and metadata webhook addresses are not allowed for security reasons.');
-        }
-      }
-
-      const payload = { content: message, text: message };
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-      
-      fetch(user.webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      }).catch(e => console.error('[Webhook Error]', e.message))
-        .finally(() => clearTimeout(timeout));
-    } catch (err: any) {
-      console.error('[Webhook Configuration Error]', err.message);
-    }
+    // Not awaited, so a slow server does not hold up the litter box
+    sendWebhook(user.webhookUrl, { content: message, text: message }, user.webhookTextOnly)
+      .catch(e => console.error('[Webhook Error]', e.message));
   };
 
   const recordEvent = async (payload: {

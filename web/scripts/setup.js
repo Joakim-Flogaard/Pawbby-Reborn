@@ -3,6 +3,26 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 
+/** Apply the migrations, and skip those whose changes `prisma db push` already made during an upgrade. */
+function applyMigrations() {
+  const options = { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] };
+  try {
+    execSync('npx prisma migrate deploy', options);
+  } catch (error) {
+    const output = (error.stdout || '') + (error.stderr || '');
+    let applied;
+    if (output.includes('P3005') || output.includes('not empty')) {
+      console.log('⚠️  Existing database detected without migration history. Baselining...');
+      applied = '0_init';
+    } else if (output.includes('duplicate column name')) {
+      applied = output.match(/Migration name: (\w+)/)?.[1];
+    }
+    if (!applied) throw error;
+    execSync(`npx prisma migrate resolve --applied ${applied}`, options);
+    applyMigrations();
+  }
+}
+
 async function run() {
   console.log('\n🐾 Welcome to the PAWBBY REBORN setup wizard!\n');
 
@@ -72,28 +92,12 @@ DATABASE_URL="${customDbUrl}"
 
   console.log('🗄️  Applying database migrations...');
   try {
-    execSync('npx prisma migrate deploy', { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] });
+    applyMigrations();
     console.log('✅ Database migrations successful!');
   } catch (error) {
-    const output = (error.stdout || '') + (error.stderr || '');
-
-    // Check if the database already has tables but no migration history (P3005)
-    if (output.includes('P3005') || output.includes('not empty')) {
-      console.log('⚠️  Existing database detected without migration history. Baselining...');
-      try {
-        execSync('npx prisma migrate resolve --applied 0_init', { stdio: 'inherit' });
-        console.log('✅ Baselined successfully! Re-running migrations...');
-        execSync('npx prisma migrate deploy', { stdio: 'inherit' });
-        console.log('✅ Database migrations successful!');
-      } catch (innerError) {
-        console.error('❌ Failed to baseline and migrate the database.');
-        process.exit(1);
-      }
-    } else {
-      console.error(output);
-      console.error('❌ Failed to migrate the database. Please run "npx prisma migrate deploy" manually.');
-      process.exit(1);
-    }
+    console.error((error.stdout || '') + (error.stderr || ''));
+    console.error('❌ Failed to migrate the database. Please run "npx prisma migrate deploy" manually.');
+    process.exit(1);
   }
 
   console.log('ℹ️  Performing prisma client generation...');

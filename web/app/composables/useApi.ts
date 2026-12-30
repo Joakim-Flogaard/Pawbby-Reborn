@@ -8,6 +8,7 @@ export interface User {
   avatarUrl?: string
   weightUnit?: 'kg' | 'lb'
   webhookUrl?: string
+  webhookTextOnly?: boolean
   timezone?: string
   role?: string
   apiKey?: string
