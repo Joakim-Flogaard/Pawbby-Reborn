@@ -27,7 +27,7 @@
             <div class="flex items-center space-x-2">
               <h3 class="text-white font-semibold">{{ u.name }}</h3>
               <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider" :class="u.role === 'ADMIN' ? 'bg-[#3D7A41]/20 text-[#3D7A41]' : 'bg-white/10 text-pawbby-muted'">
-                {{ u.role || 'USER' }}
+                {{ u.role === 'ADMIN' ? $t('users.roleAdmin') : $t('users.roleUser') }}
               </span>
             </div>
             <p class="text-xs text-pawbby-muted mt-1">{{ u.email }}</p>
@@ -87,6 +87,8 @@ definePageMeta({
   layout: 'detail'
 })
 
+const { t } = useI18n()
+const errorText = useErrorText()
 const api = useApi()
 const users = ref<User[]>([])
 const currentUser = ref<User | null>(null)
@@ -114,14 +116,14 @@ onMounted(() => {
 })
 
 const confirmDelete = async (userToDelete: User) => {
-  if (confirm(`Are you sure you want to delete ${userToDelete.name}'s account?`)) {
+  if (confirm(t('users.confirmDelete', { name: userToDelete.name }))) {
     try {
       if (userToDelete.id) {
         await api.deleteUser(userToDelete.id)
         await loadUsers()
       }
     } catch (e: any) {
-      alert(e.data?.statusMessage || 'Failed to delete user')
+      alert(errorText(e, t('users.deleteFailed')))
     }
   }
 }
@@ -140,7 +142,7 @@ const handleAddUser = async () => {
     await loadUsers()
     closeAddModal()
   } catch (err: any) {
-    errorMsg.value = err.data?.statusMessage || 'An error occurred while creating the user.'
+    errorMsg.value = errorText(err, t('users.addFailed'))
   } finally {
     isSaving.value = false
   }

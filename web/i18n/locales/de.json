@@ -15,7 +15,20 @@
     "close": "Schließen",
     "download": "Herunterladen",
     "all": "Alle",
-    "saveChanges": "Änderungen speichern"
+    "saveChanges": "Änderungen speichern",
+    "on": "an",
+    "off": "aus",
+    "minutes": "{n} Min.",
+    "hours": "{n} Std.",
+    "seconds": "{n} s",
+    "optional": "(optional)",
+    "recommended": "Empfohlen",
+    "selected": "Ausgewählt",
+    "testing": "Wird getestet...",
+    "resetting": "Wird zurückgesetzt...",
+    "saving": "Wird gespeichert...",
+    "hide": "Ausblenden",
+    "show": "Anzeigen"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -33,7 +46,9 @@
     "times": "Mal",
     "updateAvailable": "Update verfügbar",
     "updateDesc": "Eine neue Version ist zur Installation bereit.",
-    "view": "Anzeigen"
+    "view": "Anzeigen",
+    "litterBox": "Smarte Katzentoilette",
+    "defaultName": "PAWBBY Smarte Katzentoilette"
   },
   "profile": {
     "myPets": "Meine Haustiere",
@@ -59,7 +74,12 @@
     "startDate": "Startdatum",
     "endDate": "Enddatum",
     "viewOnGithub": "Auf GitHub ansehen",
-    "githubRepo": "Pawbby-Reborn Repository"
+    "githubRepo": "Pawbby-Reborn Repository",
+    "passwordMismatch": "Die neuen Passwörter stimmen nicht überein",
+    "exportEmpty": "Keine Daten zum Exportieren vorhanden.",
+    "exportFailed": "Beim Vorbereiten der Exportdaten ist ein Fehler aufgetreten.",
+    "noEmail": "Keine E-Mail",
+    "passwordFailed": "Passwort konnte nicht aktualisiert werden"
   },
   "settings": {
     "title": "Einstellungen",
@@ -92,19 +112,79 @@
     "updateAvailable": "Update verfügbar!",
     "upToDate": "Auf dem neuesten Stand",
     "exportDatabase": "Datenbank exportieren",
-    "exportDatabaseText": "Dadurch wird eine anonymisierte Kopie Ihrer Datenbank sicher heruntergeladen."
+    "exportDatabaseText": "Dadurch wird eine anonymisierte Kopie Ihrer Datenbank sicher heruntergeladen.",
+    "updatingText": "Pawbby Reborn wird gerade aktualisiert. Das dauert normalerweise 1–2 Minuten. Die Seite wird danach automatisch neu geladen.",
+    "updateInstructions": "Upgrade-Anleitung ansehen",
+    "updateQuestion": "Eine neue Version des Dashboards ist verfügbar! Möchten Sie sie jetzt automatisch herunterladen und installieren?",
+    "confirmUpdate": "Bestätigen & aktualisieren",
+    "webhook": {
+      "description": "Erhalten Sie sofort eine Benachrichtigung über Discord, Slack oder ntfy, wenn Ihre Katze die Katzentoilette benutzt.",
+      "url": "Webhook-URL",
+      "urlPlaceholder": "Discord-, Slack- oder ntfy-URL einfügen...",
+      "textOnlyHint": "Für ntfy und andere Dienste, die die Nachricht so anzeigen, wie sie gesendet wird. Für Discord und Slack ausgeschaltet lassen.",
+      "testSuccess": "Testbenachrichtigung erfolgreich gesendet!",
+      "testFailed": "Testbenachrichtigung konnte nicht gesendet werden. Prüfen Sie die URL.",
+      "textOnly": "Nur als Text senden",
+      "test": "Test senden"
+    },
+    "mqttModal": {
+      "description": "Veröffentlichen Sie Ihre Katzentoilette per MQTT Auto-Discovery in Home Assistant. Entitäten (Sensoren + Aktionstasten) erscheinen automatisch — kein YAML nötig. Geben Sie hier Ihren Broker an (z. B. das Mosquitto-Add-on).",
+      "enable": "MQTT-Bridge aktivieren",
+      "host": "Broker-Host",
+      "hostPlaceholder": "192.168.1.10 oder homeassistant.local",
+      "port": "Port",
+      "baseTopic": "Basis-Topic",
+      "testSuccess": "Verbindung zum MQTT-Broker erfolgreich hergestellt!",
+      "username": "Benutzername",
+      "testHint": "Prüfen Sie Host, Port und Zugangsdaten.",
+      "testFailed": "Verbindung fehlgeschlagen: {reason}"
+    },
+    "controls": {
+      "description": "Legen Sie fest, welche Ereignisse Webhooks auslösen und was in Ihrer Zeitleiste erscheint.",
+      "push": "Push-Benachrichtigungen (Webhook)",
+      "timeline": "Zeitleiste im Dashboard",
+      "visits": "Katzenbesuche",
+      "autoClean": "Auto-Reinigung",
+      "manualClean": "Manuelle Reinigung",
+      "empty": "Behälter leeren",
+      "flatten": "Streu glätten",
+      "hardware": "Hardware-Warnungen"
+    },
+    "api": {
+      "description": "Erstellen Sie einen API-Schlüssel, um Pawbby über externe Apps zu steuern.",
+      "yourKey": "Ihr API-Schlüssel",
+      "copy": "API-Schlüssel kopieren",
+      "documentation": "API-Dokumentation ansehen",
+      "confirmRegenerate": "Möchten Sie Ihren API-Schlüssel wirklich neu erstellen? Apps, die den alten Schlüssel verwenden, funktionieren dann nicht mehr.",
+      "generateFailed": "API-Schlüssel konnte nicht erstellt werden.",
+      "copied": "API-Schlüssel in die Zwischenablage kopiert!",
+      "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen.",
+      "generating": "Wird erstellt...",
+      "regenerate": "API-Schlüssel neu erstellen",
+      "generate": "API-Schlüssel erstellen"
+    },
+    "confirmClear": "Möchten Sie wirklich alle gespeicherten Daten löschen? Dadurch werden Ihr Profil und Ihre Haustiere zurückgesetzt.",
+    "cleared": "Cache geleert. Die App wird jetzt neu geladen.",
+    "exportDatabaseShare": "Treten Sie nach dem Herunterladen unserem [Discord-Server](https://discord.gg/Tw43AKZkge) bei und ziehen Sie die Datei in den Kanal **#database-dump**, um uns beim Entdecken neuer Funktionen zu helfen!",
+    "updating": "Wird aktualisiert...",
+    "updateManual": "Eine neue Version des Dashboards ist verfügbar! Automatische Updates sind in Ihrer Umgebung jedoch deaktiviert. Bitte führen Sie die Upgrade-Befehle manuell aus."
   },
   "users": {
     "title": "Benutzerverwaltung",
     "localAccounts": "Lokale Konten",
     "addUser": "+ Benutzer hinzufügen",
     "addSubUser": "Unterbenutzer hinzufügen",
-    "addSubUserDesc": "Erstelle ein zusätzliches Lese-Konto für deinen Haushalt.",
+    "addSubUserDesc": "Erstellen Sie ein zusätzliches Lese-Konto für Ihren Haushalt.",
     "displayName": "Anzeigename",
     "displayNamePlaceholder": "z.B. Max Mustermann",
     "emailAddress": "E-Mail-Adresse",
     "password": "Passwort",
-    "adding": "Wird hinzugefügt..."
+    "adding": "Wird hinzugefügt...",
+    "roleAdmin": "Admin",
+    "roleUser": "Benutzer",
+    "confirmDelete": "Möchten Sie das Konto von {name} wirklich löschen?",
+    "deleteFailed": "Benutzer konnte nicht gelöscht werden",
+    "addFailed": "Beim Erstellen des Benutzers ist ein Fehler aufgetreten."
   },
   "setup": {
     "steps": {
@@ -117,8 +197,116 @@
       "step7": "Reinigungsverzögerung ⏱️",
       "step8": "Alles fertig! 🎉"
     },
-    "step1Desc": "Lass uns deine smarte Katzentoilette verbinden! Wie soll sie heißen?",
-    "namePlaceholder": "z.B. Wohnzimmer Toilette"
+    "step1Desc": "Verbinden wir Ihre smarte Katzentoilette! Wie soll sie heißen?",
+    "namePlaceholder": "z.B. Wohnzimmer Toilette",
+    "app": {
+      "intro": "Wenn Sie Ihre Pawbby gerade erst ausgepackt haben, müssen Sie sie zuerst einrichten. Da die Original-App des Herstellers nicht mehr funktioniert und in der Katzentoilette Tuya steckt, sollten Sie die offizielle App **Smart Life** herunterladen.",
+      "done": "Ich habe die App"
+    },
+    "pairing": {
+      "intro": "Als Nächstes versetzen wir die Katzentoilette in den WLAN-Kopplungsmodus, damit die Smart Life App sie finden kann.",
+      "step1": "Drücken Sie an der Katzentoilette mehrmals auf das **Kreissymbol** [icon], bis auf dem Bildschirm „Connect to WiFi“ steht.",
+      "step2": "Drücken Sie zum Bestätigen auf das **Häkchensymbol** [icon].",
+      "step3": "Das WLAN-Symbol auf dem Bildschirm sollte jetzt schnell blinken.",
+      "done": "Es blinkt!"
+    },
+    "network": {
+      "intro": "Jetzt, wo die Box blinkt, öffnen Sie die Smart Life App auf Ihrem Handy und fügen Sie das Gerät zu Ihrem WLAN hinzu.",
+      "howTo": "So geht es in Smart Life",
+      "step1": "Öffnen Sie die App **Smart Life**.",
+      "step2": "Tippen Sie oben rechts auf das **+ Symbol** und wählen Sie **Gerät hinzufügen**.",
+      "step3": "Die App sollte die blinkende Katzentoilette automatisch per Bluetooth finden. Folgen Sie den Anweisungen und geben Sie Ihr WLAN-Passwort ein.",
+      "emptyApp": "**Keine Sorge, wenn die Smart Life App leer aussieht!** Der Hersteller hat dort nie eine Oberfläche dafür gebaut, daher lässt sich die Box damit nicht steuern. Sobald sie in Ihrem WLAN ist, übernimmt Pawbby Reborn als Übersetzungsschicht und erweckt alles wieder zum Leben.",
+      "check": "Voraussetzung prüfen",
+      "confirm": "Ich habe die Katzentoilette erfolgreich über die Smart Life App mit meinem WLAN verbunden."
+    },
+    "link": {
+      "intro": "Verbinden Sie Ihre Katzentoilette lokal! Lesen Sie Ihre Zugangsdaten sofort mit der Smart Life App aus oder geben Sie sie manuell ein.",
+      "qrTab": "⚡ Schnell per QR-Code",
+      "manualTab": "🛠️ Manuelle Entwickleranleitung",
+      "qrStep1": "1. Smart Life Benutzercode eingeben",
+      "userCodeHint": "Öffnen Sie **Smart Life** → tippen Sie auf **Ich** (Profil) → auf **⚙️ Einstellungen** → **Konto und Sicherheit** → kopieren Sie Ihren **Benutzercode**.",
+      "userCodePlaceholder": "z. B. ay159... (Tuya Benutzercode)",
+      "qrStep2": "2. Mit der Smart Life App scannen",
+      "verified": "✓ Bestätigt!",
+      "scanHint": "Öffnen Sie **Smart Life**, tippen Sie oben rechts auf **+**, wählen Sie **Scannen**, scannen Sie diesen QR-Code und tippen Sie auf **Confirm Login**.",
+      "scanNote": "**Hinweis:** Die App bittet Sie, *„Home Assistant“* zu autorisieren. Das ist normal—so wird Tuyas offizielle öffentliche Gerätefreigabe genutzt, um Ihren lokalen Schlüssel ohne kostenpflichtiges Entwicklerkonto auszulesen.",
+      "qrStep3": "3. Gefundene Geräte",
+      "pawbbyBox": "Pawbby Box",
+      "selected": "✓ Ausgewählt",
+      "select": "Auswählen",
+      "extractedKey": "Ausgelesener lokaler Schlüssel",
+      "readyToConnect": "Bereit zum Verbinden",
+      "networkScan": "Suche im lokalen Netzwerk",
+      "scanAgain": "Erneut suchen",
+      "scanning": "WLAN wird nach Tuya-Geräten durchsucht...",
+      "smartDevice": "Smartes Gerät",
+      "noDevices": "Derzeit keine Geräte per Broadcast gefunden. Sie können die Geräte-ID unten manuell eingeben.",
+      "deviceId": "Geräte-ID",
+      "localIp": "Lokale IP-Adresse (optional)",
+      "localIpPlaceholder": "z. B. 192.168.1.100 (leer = automatisch suchen)",
+      "localKeyPlaceholder": "Geheimer Schlüssel (16 Zeichen)",
+      "connectNow": "Jetzt verbinden",
+      "refreshQr": "QR neu laden",
+      "generateQr": "QR-Code erstellen",
+      "waitingForScan": "Warten auf Scan...",
+      "found": "{count} gefunden",
+      "unnamedDevice": "Unbenanntes Gerät",
+      "key": "Schlüssel"
+    },
+    "guide": {
+      "title": "So verknüpfen Sie Ihre App",
+      "screenshot": "Screenshot von Schritt {n}",
+      "step1": "**Schritt 1.** Öffnen Sie [iot.tuya.com](https://iot.tuya.com/) und registrieren Sie ein kostenloses Entwicklerkonto.",
+      "step2": "**Schritt 2.** Nachdem Sie ein Konto erstellt haben, klicken Sie im linken Menü auf **Cloud** und dann auf **Project Management**.",
+      "step3": "**Schritt 3.** Klicken Sie auf die blaue Schaltfläche **Create Cloud Project**.",
+      "step4": "**Schritt 4.** Füllen Sie das Formular aus: Industry → *Smart Home*, Development Method → *Custom*.\n**Wichtig:** Wählen Sie das Data Center, das geografisch zu der Region passt, in der Ihre Smart Life App registriert ist!",
+      "step5": "**Schritt 5.** Fügen Sie im Abschnitt API Services unbedingt **Smart Home Basic Service** hinzu und klicken Sie dann auf Authorize.",
+      "step6": "**Schritt 6.** Klicken Sie oben auf den Tab **Devices**, dann auf **Link Tuya App Account** und auf **Add App Account**, um einen QR-Code anzuzeigen.",
+      "step7": "**Schritt 7.** Öffnen Sie die Smart Life App auf Ihrem Handy, tippen Sie auf `+` oder das Scan-Symbol und scannen Sie den QR-Code auf dem Computerbildschirm. Tippen Sie auf dem Handy auf **Confirm Login**.",
+      "step8": "**Schritt 8.** Auf dem Computerbildschirm erscheint nun ein Autorisierungsfenster. Lassen Sie *Automatic Link* ausgewählt und klicken Sie auf **OK**.",
+      "step9": "**Schritt 9.** Tuya zeigt Ihnen eventuell eine Übersicht Ihrer verknüpften Geräte. Schließen Sie diese einfach, um zur Projektseite zurückzukehren.",
+      "step10": "**Schritt 10.** Klicken Sie im linken Menü auf **Cloud** und dann auf **API Explorer**.",
+      "step11": "**Schritt 11.** Suchen Sie nach *Query Device Details*. Geben Sie die **Device ID**, die direkt unter diesem Text steht, in das Eingabefeld ein, klicken Sie auf Submit und kopieren Sie den **local_key** aus dem rechten Bereich!",
+      "expanded": "Vergrößerter Screenshot zur Einrichtung"
+    },
+    "litter": {
+      "intro": "Wählen Sie die Katzenstreu, die Sie in Ihre Box füllen. Damit werden Gewichtssensor und Algorithmus der Trommel auf die richtige Dichte kalibriert.",
+      "zeroTitle": "Trommel leer? Jetzt Waage tarieren",
+      "zeroHint": "Das Tarieren auf ebenem Boden mit leerer Trommel sorgt für genaues Wiegen der Katze und verhindert falsche Warnungen wegen wenig Streu.",
+      "zeroing": "Wird tariert...",
+      "zeroed": "Waage tariert",
+      "zero": "Waage tarieren"
+    },
+    "delay": {
+      "intro": "Wie lange soll die Box nach dem Verlassen der Katze warten, bevor sie reinigt? Wenn sich die Klumpen einige Minuten setzen können, klebt weniger fest und die Trommel bleibt sauber.",
+      "custom": "Eigene Wartezeit",
+      "customHint": "Wählen Sie eine Verzögerung zwischen 1 und 60 Minuten",
+      "summary": "Die Box reinigt sich **{n} Min.**, nachdem Ihre Katze sie verlassen hat.",
+      "quick": "Schnell",
+      "quickDesc": "Schnelle Klumpenbildung & weniger Geruch",
+      "standard": "Standard",
+      "standardDesc": "Beste Balance aus Sauberkeit & festen Klumpen",
+      "firm": "Feste Klumpen",
+      "firmDesc": "Ideal für Pflanzenpellets & Tofu-Streu",
+      "deep": "Gründlich",
+      "deepDesc": "Feuchtigkeit wird vollständig aufgesaugt",
+      "multiCat": "Mehrere Katzen",
+      "multiCatDesc": "Längere Pause für Haushalte mit mehreren Katzen",
+      "default": "{n} Min. (Standard)"
+    },
+    "success": {
+      "title": "Verbindung hergestellt!",
+      "intro": "Pawbby Reborn kommuniziert jetzt sicher und zu 100 % lokal mit Ihrer Katzentoilette. Sie haben die Tuya-Cloud komplett umgangen!",
+      "apps": "**Und die Apps?**\nSie können Ihr Tuya IoT Entwicklerkonto vollständig löschen und die Smart Life App von Ihrem Handy deinstallieren. Ab jetzt verwalten Sie alles über Pawbby Reborn!",
+      "important": "**Wichtig:** Wählen Sie vor dem Deinstallieren der App in Ihrem Smart Life Konto nicht „Gerät entfernen“ und löschen Sie Ihr Smart Life Benutzerkonto nicht. Wird das Gerät aus der Cloud entfernt, verliert es die Verbindung zu Ihrem WLAN vollständig.",
+      "finish": "Fertig & zum Dashboard"
+    },
+    "errors": {
+      "userCode": "Bitte geben Sie zuerst Ihren Smart Life Benutzercode ein.",
+      "deviceId": "Die Geräte-ID ist erforderlich.",
+      "addDevice": "Gerät konnte nicht hinzugefügt werden"
+    }
   },
   "litter": {
     "tabs": {
@@ -129,14 +317,21 @@
     },
     "record": {
       "title": "Detailliertes Protokoll",
-      "pawIdHint": "PawID erkennt Katzen anhand ihres Gewichts. Bitte aktualisiere es umgehend, wenn sich das Gewicht deiner Katze ändert."
+      "pawIdHint": "PawID erkennt Katzen anhand ihres Gewichts. Bitte aktualisieren Sie es umgehend, wenn sich das Gewicht Ihrer Katze ändert.",
+      "unknownCats": "Unbekannte Katzen",
+      "assign": "Zuordnen",
+      "empty": "Keine Einträge gefunden.",
+      "assignTitle": "Haustier zuordnen",
+      "assignQuestion": "Welche Katze hat die Katzentoilette benutzt?",
+      "assignFailed": "Haustier konnte nicht zugeordnet werden"
     },
     "history": {
       "title": "Verlaufsdaten",
       "dailyVisits": "Tägliche Besuche",
       "avgWeight": "Durchschnittsgewicht ({unit})",
       "avgDuration": "Durchschnittsdauer (Sekunden)",
-      "estWaste": "Geschätzte Abfallmenge (g)"
+      "estWaste": "Geschätzte Abfallmenge (g)",
+      "empty": "Keine Verlaufsdaten vorhanden."
     },
     "settings": {
       "title": "Katzentoiletten-Einstellungen",
@@ -154,8 +349,17 @@
       "quietPeriodDesc": "Automatische Reinigung nachts oder zu festen Zeiten pausieren",
       "quietPeriodActive": "Reinigung pausiert von {start} bis {stop}",
       "litterType": "Streutyp",
-      "litterTypeDesc": "Kalibriert die Trommelwaage für die Dichte deiner Streu",
-      "reportedBy": "Vom Gerät gemeldet vor {age}"
+      "litterTypeDesc": "Kalibriert die Trommelwaage für die Dichte Ihrer Streu",
+      "reportedBy": "Vom Gerät gemeldet vor {age}",
+      "waitingHint": "Ein erster Statusbericht wurde angefordert; die Box antwortet innerhalb weniger Sekunden, wenn sie online ist.",
+      "from": "Von",
+      "to": "bis",
+      "waiting": "Warten, bis die Katzentoilette ihre Einstellungen meldet.",
+      "quietPeriodLength": "Die Original-App empfahl ein Zeitfenster zwischen 1 und 12 Stunden ({hours} Std. ausgewählt).",
+      "quietPeriodClock": "Die Zeiten richten sich nach der Uhr der Box, die mit der Zeitzone Ihres Kontos ({timezone}) synchronisiert wird.",
+      "waitingForDevice": "Warten auf das Gerät...",
+      "updateFailed": "Einstellung konnte nicht geändert werden",
+      "litterTypeNumber": "Typ {id}"
     },
     "deviceSettings": {
       "title": "Geräteeinstellungen",
@@ -165,22 +369,24 @@
       "ipAddress": "IP-Adresse",
       "localKey": "Lokaler Schlüssel (Local Key)",
       "saveChanges": "Änderungen speichern",
-      "deleteDevice": "Gerät löschen"
+      "deleteDevice": "Gerät löschen",
+      "updateFailed": "Gerät konnte nicht aktualisiert werden",
+      "confirmDelete": "Möchten Sie dieses Gerät wirklich löschen?"
     },
     "modal": {
       "selectType": "Streutyp auswählen",
       "currentValue": "Aktueller Wert",
-      "tapPicture": "Tippe auf das Bild deiner Streu:",
+      "tapPicture": "Tippen Sie auf das Bild Ihrer Streu:",
       "active": "Aktiv",
       "calibrationNoteTitle": "Hinweis zur Sensorkalibrierung",
-      "calibrationNote": "Die Box schätzt den Füllstand anhand des Gewichts. Wenn du nach dem Einfüllen eine unerwartete Warnung wegen niedrigem Füllstand siehst, stelle sicher, dass die Box auf einem ebenen Boden steht und tippe bei leerer Trommel auf Waage tarieren, oder wähle das leichtere Pawbby Natural-Profil.",
+      "calibrationNote": "Die Box schätzt den Füllstand anhand des Gewichts. Wenn Sie nach dem Einfüllen eine unerwartete Warnung wegen niedrigem Füllstand sehen, stellen Sie sicher, dass die Box auf einem ebenen Boden steht, und tippen Sie bei leerer Trommel auf Waage tarieren, oder wählen Sie das leichtere Pawbby Natural-Profil.",
       "updatesSensor": "Aktualisiert die Füllstandssensorkalibrierung"
     },
     "lockModal": {
       "title": "Warnung vor Tastensperre",
       "danger": "Potenziell riskante Aktion:",
       "desc1": "Das Sperren des Bildschirms deaktiviert alle Tasten an der Box, um unbeabsichtigte Betätigungen durch Kinder oder Haustiere zu verhindern.",
-      "desc2": "Falls die Verbindung abbricht, dein WLAN wechselt oder das System offline geht, kannst du ausgesperrt werden und das Gerät nicht mehr manuell bedienen.",
+      "desc2": "Falls die Verbindung abbricht, Ihr WLAN wechselt oder das System offline geht, können Sie ausgesperrt werden und das Gerät nicht mehr manuell bedienen.",
       "desc3": "Pawbby Reborn und die Entwickler übernehmen KEINE Haftung. Fortfahren auf eigene Gefahr.",
       "confirm": "Ich verstehe das Risiko, Tasten sperren"
     },
@@ -223,7 +429,8 @@
       "emptyDesc": "Gesamte Streu in Behälter entleeren",
       "tare": "Waage tarieren",
       "tareDesc": "Leere Waage auf 0g kalibrieren",
-      "cancelClean": "Zyklus stoppen"
+      "cancelClean": "Zyklus stoppen",
+      "title": "Gerätesteuerung"
     },
     "status": {
       "idle": "Bereit",
@@ -241,6 +448,59 @@
       "catNear": "Katze in der Nähe",
       "sufficient": "Ausreichend",
       "low": "Wenig Streu"
+    },
+    "pod": {
+      "counter": "Zähler der Geruchskapsel",
+      "counterHint": "Die Firmware meldet noch **{days} Tage** — nach dem Einsetzen einer neuen Kapsel zurücksetzen",
+      "reset": "Zurücksetzen",
+      "title": "Geruchskapsel",
+      "neverReset": "Nie zurückgesetzt",
+      "reset30": "Auf 30 Tage zurücksetzen (empfohlen)",
+      "reset60": "Auf 60 Tage zurücksetzen",
+      "resetFailed": "Geruchskapsel konnte nicht zurückgesetzt werden",
+      "confirmReset": "Zähler der Geruchskapsel an der Katzentoilette zurücksetzen? Tun Sie das nach dem Einsetzen einer neuen Kapsel.",
+      "lastReset": "Zuletzt zurückgesetzt: {date}"
+    },
+    "confirm": {
+      "safetyTitle": "Sicherheitswarnung",
+      "safetyText": "**Starten Sie niemals einen manuellen Zyklus, wenn eine Katze in oder nahe der Katzentoilette ist.**\n\nWenn Sie fortfahren, übernehmen Sie die volle Verantwortung dafür, dass das Gerät frei ist und sicher betrieben werden kann.",
+      "safetyConfirm": "Verstanden, fortfahren",
+      "emptyTitle": "Katzentoilette leeren?",
+      "emptyText": "Dadurch wird **die gesamte saubere und schmutzige Streu** direkt in den Auffangbehälter geschüttet. Dies kann nicht rückgängig gemacht werden und Sie müssen komplett neu befüllen.",
+      "emptyConfirm": "Ja, Streu leeren",
+      "tareText": "Stellen Sie vor dem Tarieren sicher, dass keine Katze in der Katzentoilette ist und diese eben und stabil steht.",
+      "tareConfirm": "Jetzt tarieren"
+    },
+    "events": {
+      "unknownCat": "Eine unbekannte Katze",
+      "aCat": "Eine Katze",
+      "toileted": "{name} hat die Katzentoilette benutzt (Gewicht: {weight}, Dauer: {seconds} s)",
+      "quick-visit": "{name} war da, hat die Toilette aber nicht benutzt (Gewicht: {weight}, Dauer: {seconds} s)",
+      "reset-deodorizer": "Geruchskapsel auf {days} Tage zurückgesetzt.",
+      "settings-changed": "Geräteeinstellung über Pawbby Reborn geändert.",
+      "settingChanged": "{setting}: {value} (über Pawbby Reborn geändert)",
+      "podCounterReset": "Zähler der Geruchskapsel am Gerät zurückgesetzt (über Pawbby Reborn).",
+      "manual-clean": "Manueller Reinigungszyklus wurde direkt am Gerät ausgelöst.",
+      "manual-clean-app": "Manueller Reinigungszyklus über die Pawbby App gestartet.",
+      "auto-clean": "Automatischer Reinigungszyklus gestartet.",
+      "clean-completed": "Reinigungszyklus erfolgreich abgeschlossen.",
+      "flatten": "Glättungszyklus wurde direkt am Gerät ausgelöst.",
+      "flatten-app": "Glättungszyklus über die Pawbby App gestartet.",
+      "auto-flatten": "Die Katzentoilette hat die Streu nach der Benutzung automatisch geglättet.",
+      "empty": "Entleerung in den Auffangbehälter wurde direkt am Gerät ausgelöst.",
+      "empty-app": "Entleerung in den Auffangbehälter über die Pawbby App gestartet.",
+      "lid-removed": "Sicherheitsmeldung: Der Deckel wurde von der Katzentoilette abgenommen.",
+      "lid-replaced": "Der Deckel wurde wieder auf die Katzentoilette gesetzt.",
+      "bin-removed": "Sicherheitsmeldung: Der Auffangbehälter wurde entfernt.",
+      "bin-replaced": "Der Auffangbehälter wurde eingesetzt.",
+      "litter-added": "{weight} frische Streu wurde in die Box gefüllt.",
+      "litter-removed": "{weight} Streu wurde aus der Box entnommen.",
+      "bin-normal": "Der Füllstand des Auffangbehälters ist wieder normal.",
+      "bin-full": "Der Auffangbehälter ist voll.",
+      "litter-low": "Sensorwarnung: Wenig Streu. Bitte nachfüllen.",
+      "litter-sufficient": "Es ist wieder ausreichend Streu vorhanden.",
+      "drum-removed": "Sicherheitsmeldung: Die Trommel/Walze wurde aus der Katzentoilette entfernt.",
+      "drum-installed": "Die Trommel/Walze wurde wieder eingesetzt."
     }
   },
   "oidc": {
@@ -283,5 +543,159 @@
     "allowedGroup": "Zugelassene Gruppe (optional)",
     "allowedGroupHint": "Nur Mitglieder dieser Gruppe und der Admin-Gruppe können sich mit dem Anbieter anmelden.",
     "groupsClaim": "Groups-Claim"
+  },
+  "auth": {
+    "welcomeBack": "Willkommen zurück!",
+    "loginHint": "Geben Sie Ihr Passwort ein, um das Dashboard zu öffnen.",
+    "namePlaceholder": "z. B. Max Mustermann",
+    "welcome": "Willkommen!",
+    "registerHint": "Erstellen Sie Ihr lokales Admin-Konto, um Ihr Pawbby Reborn Dashboard zu schützen.",
+    "yourName": "Ihr Name",
+    "setPasswordHint": "Bitte erstellen Sie ein Admin-Passwort, um Ihr Dashboard vor unbefugtem Zugriff aus dem lokalen Netzwerk zu schützen und Unterbenutzer verwalten zu können.",
+    "signingIn": "Anmeldung läuft...",
+    "signIn": "Anmelden",
+    "needAccount": "Müssen Sie Ihr Admin-Konto noch einrichten?",
+    "createAccount": "Konto erstellen",
+    "creatingAccount": "Konto wird erstellt...",
+    "welcomeToVersion": "Willkommen bei {version}!",
+    "securingDashboard": "Dashboard wird geschützt...",
+    "secureDashboard": "Dashboard schützen"
+  },
+  "about": {
+    "support": "Community-Support",
+    "license": "Open-Source-Lizenz",
+    "dco": "DCO-Lizenz",
+    "credits": "Mit ❤️ erstellt von [author] & Community"
+  },
+  "errorPage": {
+    "title": "Da stimmt etwas nicht...",
+    "description": "Beim Starten oder beim Bearbeiten Ihrer Anfrage ist ein kritischer Fehler aufgetreten. Ursache ist meist eine fehlende Datenbankverbindung oder ein Konfigurationsproblem.",
+    "quickFixes": "Schnelle Lösungen:",
+    "fixUrl": "Prüfen Sie, ob `DATABASE_URL` in Ihrer Umgebung oder `.env`-Datei richtig gesetzt ist.",
+    "fixFile": "Stellen Sie sicher, dass die Datenbankdatei (z. B. `pawbby.db`, `dev.db`) vorhanden und lesbar ist.",
+    "fixDocker": "Wenn Sie Docker verwenden, führen Sie `docker compose down` und danach `docker compose up --build -d` aus.",
+    "retry": "Neu laden & erneut versuchen"
+  },
+  "errors": {
+    "general": "Ein Fehler ist aufgetreten.",
+    "registration": "Bei der Registrierung ist ein Fehler aufgetreten.",
+    "loginRequired": "Bitte melden Sie sich erneut an.",
+    "adminsOnly": "Das können nur Administratoren tun.",
+    "emailPasswordRequired": "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.",
+    "nameEmailPasswordRequired": "Geben Sie einen Namen, eine E-Mail-Adresse und ein Passwort ein.",
+    "invalidLogin": "E-Mail oder Passwort ist falsch.",
+    "passwordsRequired": "Geben Sie Ihr aktuelles und Ihr neues Passwort ein.",
+    "passwordTooShort": "Das neue Passwort muss mindestens 6 Zeichen lang sein.",
+    "noPassword": "Ihr Konto hat kein Passwort.",
+    "wrongPassword": "Das aktuelle Passwort ist falsch.",
+    "emailInUse": "Diese E-Mail-Adresse wird bereits verwendet.",
+    "userNotFound": "Dieser Benutzer wurde nicht gefunden.",
+    "ownAccount": "Sie können Ihr eigenes Konto nicht löschen.",
+    "firstAccount": "Das erste Konto kann nicht gelöscht werden.",
+    "oidcDisabled": "Single Sign-On ist nicht aktiviert.",
+    "oidcClientRequired": "Geben Sie Client-ID und Client-Secret ein.",
+    "unlinkWithoutPassword": "Ohne Passwort können Sie die Kontoverknüpfung nicht trennen.",
+    "invalidUrl": "{field} muss eine gültige http- oder https-URL sein.",
+    "providerFailed": "Der Anbieter konnte nicht geladen werden: {details}",
+    "deviceNotFound": "Dieses Gerät wurde nicht gefunden.",
+    "deviceUnreachable": "Die Katzentoilette ist nicht erreichbar.",
+    "invalidSetting": "Diese Einstellung oder dieser Wert ist ungültig.",
+    "sameTimes": "Start- und Endzeit müssen unterschiedlich sein.",
+    "mqttHostRequired": "Geben Sie den Broker-Host ein.",
+    "connectionFailed": "Die Verbindung ist fehlgeschlagen.",
+    "connectionTimedOut": "Zeitüberschreitung bei der Verbindung.",
+    "userCodeInvalid": "Geben Sie einen gültigen Smart Life Benutzercode ein.",
+    "qrFailed": "QR-Code konnte nicht erstellt werden. Prüfen Sie Ihren Benutzercode in der Smart Life App.",
+    "tuyaUnreachable": "Der Tuya-Server ist nicht erreichbar.",
+    "tuyaExpired": "Die Tuya-Sitzung ist abgelaufen. Bitte erstellen Sie einen neuen QR-Code.",
+    "tuyaNoDevices": "Sie sind angemeldet, aber Ihre Geräte konnten nicht geladen werden."
+  },
+  "apiDocs": {
+    "title": "API-Dokumentation",
+    "auth": {
+      "title": "Authentifizierung",
+      "intro": "Alle externen API-Endpunkte erfordern einen API Key. Sie können ihn auf der Seite Einstellungen erstellen.",
+      "header": "Senden Sie den API Key im `Authorization`-Header Ihrer Anfragen mit:"
+    },
+    "action": {
+      "title": "Geräteaktion auslösen",
+      "intro": "Löst eine Aktion an Ihrer Pawbby Katzentoilette aus."
+    },
+    "requestBody": "Request Body (JSON)",
+    "exampleCurl": "cURL-Beispiel",
+    "setting": {
+      "title": "Geräteeinstellung ändern",
+      "intro": "Ändert eine Hardware-Einstellung, die in der Katzentoilette selbst gespeichert ist (die Optionen, die die Original-App angeboten hat). Die Box bestätigt mit einem neuen Status-Snapshot, der wenige Sekunden später unter `settings` in `/api/external/state` erscheint.",
+      "settings": "Einstellungen",
+      "toggles": "`auto_clean`, `sleep_mode`, `soft_clumps`, `auto_off_screen`, `child_lock` — `true` / `false`",
+      "delay": "`auto_clean_delay` — Wartezeit in Minuten nach dem Verlassen der Katze, `1`–`60`",
+      "window": "`sleep_window` — `{windowExample}` (Ortszeit des Geräts; die automatische Reinigung pausiert in diesem Zeitfenster, solange `sleep_mode` — die Ruhezeit — aktiv ist)",
+      "litterType": "`litter_type` — `0` Pawbby Natural, `1` Tofu, `2` Bentonit, `3` Mischung (die Box nutzt die Dichte der Streu, um den Füllstand zu schätzen)",
+      "deodorant": "`reset_deodorant` — kein Wert; setzt den Zähler der Geruchskapsel an der Box zurück",
+      "refresh": "`refresh` — kein Wert; stellt sicher, dass ein Snapshot der Einstellungen zwischengespeichert ist. Die Box sendet ihre Einstellungen bei jeder Änderung und etwa alle 10 Min., daher wird nur dann etwas gesendet (eine harmlose Zeitzonen-Übertragung), wenn noch kein Snapshot existiert; `method` in der Antwort ist `cached` oder `timezone`",
+      "notSettable": "Gewichtseinheit und Zeitzone der Box lassen sich hier nicht einstellen: Sie entsprechen immer dem Dashboard-Konto (Einstellungen → Gewichtseinheit / Zeitzone) und werden automatisch an das Gerät übertragen.",
+      "mqtt": "Über MQTT werden dieselben Einstellungen automatisch als Home Assistant Entitäten vom Typ `switch`, `number` und `select` bereitgestellt und können durch Veröffentlichen an `{deviceTopic}` gesetzt werden (z. B. `ON`, `5` oder `22:00-07:00`)."
+    },
+    "events": {
+      "title": "Ereignisverlauf abrufen",
+      "intro": "Ruft den letzten Ereignisverlauf eines Geräts ab (z. B. Katzenbesuche, Reinigungen, Glätten).",
+      "deviceId": "`deviceId` (erforderlich) - Die ID Ihres Geräts.",
+      "limit": "`limit` (optional) - Anzahl der zurückgegebenen Ereignisse. Standard ist 50.",
+      "from": "`from` (optional) - Startdatum zum Filtern der Ereignisse (ISO-8601-Zeichenfolge, z. B. `2023-10-01T00:00:00Z`).",
+      "to": "`to` (optional) - Enddatum zum Filtern der Ereignisse (ISO-8601-Zeichenfolge)."
+    },
+    "queryParameters": "Query-Parameter",
+    "state": {
+      "title": "Live-Status abrufen",
+      "intro": "Gibt den aktuellen Zustand eines Geräts zurück (Status, Auffangbehälter, Streustand, letzter Besuch, Geruchskapsel). Ideal zum regelmäßigen Abfragen aus Home Assistant. Lassen Sie `deviceId` weg, um eine Liste aller Geräte zu erhalten.",
+      "deviceId": "`deviceId` (optional) - Die ID Ihres Geräts. Ohne Angabe werden alle Geräte in einem `devices`-Array zurückgegeben.",
+      "exampleResponse": "Beispielantwort",
+      "pets": "Das `pets`-Array listet jede Katze mit Rohdaten auf: Zeit des letzten Besuchs, Gewicht beim letzten Besuch (kg), Dauer des letzten Besuchs (Sekunden) und Besuche heute. Die Daten sind absichtlich unverarbeitet — Home Assistant führt Langzeitstatistiken, sodass Sie Trends für Gewicht und Dauer selbst mit einem Statistik- oder Ableitungs-Helfer erstellen können. Über MQTT wird jede Katze automatisch als eigenes Home Assistant Gerät veröffentlicht (die Sensoren für Gewicht und Dauer verwenden `state_class: measurement`, damit HA ihren Verlauf aufzeichnet)."
+    },
+    "ha": {
+      "title": "🏠 Home Assistant",
+      "intro": "Pawbby Reborn funktioniert über die integrierte `rest`-Integration direkt mit Home Assistant — keine Custom Component nötig. Fügen Sie Folgendes in Ihre `configuration.yaml` ein, ersetzen Sie `YOUR_PAWBBY_IP`, `YOUR_DEVICE_ID` und `YOUR_API_KEY` und starten Sie Home Assistant neu.",
+      "sensors": "Sensoren (fragt den Live-Status ab)",
+      "buttons": "Tasten (lösen Aktionen aus)",
+      "commands": "Rufen Sie die Befehle aus einer Automation oder einem `script` über `service: rest_command.pawbby_clean` auf. Home Assistant muss Pawbby über Ihr lokales Netzwerk erreichen können. `WEBHOOK_STRICT_MODE` betrifft nur ausgehende Webhooks, nicht diese eingehende API.",
+      "actions": "✨ Alle Aktionen (`clean`, `flatten`, `empty`, `tare` und `cancel_clean`) werden vollständig über die lokale LAN-Steuerung unterstützt und sind durch Sicherheitssperren geschützt."
+    },
+    "mqtt": {
+      "title": "📡 MQTT & Home Assistant Auto-Discovery",
+      "intro": "Pawbby Reborn hat eine eingebaute MQTT-Bridge, die sich direkt mit Ihrem Broker (z. B. Mosquitto) verbindet. Hinterlegen Sie die Zugangsdaten Ihres Brokers unter [Einstellungen > MQTT-Broker](/settings).",
+      "discovery": "Nach dem Verbinden meldet Pawbby alle Katzentoiletten, Katzen, Sensoren, Tasten, die Geräteeinstellungen (Schalter, Zahlenwert für die Reinigungsverzögerung, Auswahl des Streutyps) und die neue **Event-Entität** automatisch per MQTT Discovery (`homeassistant/#`) an Home Assistant. **Keine YAML-Konfiguration nötig!**",
+      "eventEntity": "🏠 Home Assistant Event-Entität (`{entityName}`)",
+      "eventEntityIntro": "Statt Abfragen oder Zustandsänderungen wird jedes Ereignis sofort als native Home Assistant Event-Entität veröffentlicht. Ideal für sofortige Benachrichtigungen und zum Auslösen von Automationen!",
+      "eventTypes": "Unterstützte event_types:",
+      "toileted": "`toileted` — Katze hat ihren Besuch beendet (enthält `pet`, `weight` in kg und `duration` in Sekunden)",
+      "quickVisit": "`quick-visit` — Katze ist kurz hineingegangen und wieder herausgehüpft",
+      "clean": "`auto-clean` / `manual-clean` — Reinigungszyklus gestartet",
+      "cleanCompleted": "`clean-completed` — Reinigungszyklus erfolgreich beendet",
+      "flatten": "`flatten` / `auto-flatten` — Streubett geglättet",
+      "empty": "`empty` — Zyklus zum Leeren der Trommel",
+      "binFull": "`bin-full` / `bin-normal` — Auffangbehälter voll / geleert",
+      "binRemoved": "`bin-removed` / `bin-replaced` — Abfallschublade entnommen / wieder eingesetzt",
+      "lid": "`lid-removed` / `lid-replaced` — Obere Abdeckung abgenommen / wieder aufgesetzt",
+      "drum": "`drum-removed` / `drum-installed` — Haupttrommel entfernt / eingesetzt",
+      "litter": "`litter-low` / `litter-sufficient` — Warnung wegen wenig Streu / Füllstand normal",
+      "automation": "Beispiel für eine Home Assistant Automation (sofortige Besuchsmeldung)",
+      "topics": "Übersicht der MQTT-Topics",
+      "eventStream": "Live-Ereignisstrom:",
+      "eventStreamTopics": "`{eventTopic}` (gerätespezifisch) und `pawbby/events` (globaler Strom)",
+      "liveState": "Live-Status:",
+      "liveStateTopic": "`{stateTopic}` (retained JSON mit status, wasteBin, litterLevel, cleaning usw.)",
+      "catTelemetry": "Katzen-Telemetrie:",
+      "catTelemetryTopic": "`{petTopic}` (retained JSON mit latestWeight, lastDuration, visitsToday, lastUsedAt)",
+      "availability": "Verfügbarkeit (LWT):",
+      "actionControl": "Aktionssteuerung:",
+      "actionControlTopic": "`{commandTopic}` — Aktionen: `clean`, `flatten`, `empty`, `tare`, `cancel_clean`",
+      "actionPayload": "Payload: `PRESS` oder eine beliebige Payload löst die Aktion aus.",
+      "entities": "Automatisch in Home Assistant angelegte Entitäten",
+      "entityEvent": "**Event-Entität:** `{deviceEntity}`",
+      "entitySensors": "**Sensoren:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
+      "entityBinary": "**Binärsensoren:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
+      "entityButtons": "**Aktionstasten:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
+      "entityCats": "**Geräte pro Katze:** Jedes Haustier wird als eigenes Home Assistant Gerät angelegt, mit Gewichtsmessung (`state_class: measurement`), Besuchsdauer, heutigen Besuchen und Zeitpunkt der letzten Nutzung."
+    }
   }
 }

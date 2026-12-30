@@ -6,28 +6,28 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
       </NuxtLink>
-      <h1 class="text-xl font-bold text-white/90 flex-1 text-center pr-8">API Documentation</h1>
+      <h1 class="text-xl font-bold text-white/90 flex-1 text-center pr-8">{{ $t('apiDocs.title') }}</h1>
     </header>
 
     <div class="space-y-8 text-white/90">
       <section class="bg-black/20 rounded-2xl p-6 border border-white/5">
-        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">Authentication</h2>
-        <p class="text-sm text-pawbby-muted mb-4">All external API endpoints require an API Key. You can generate one in the Settings page.</p>
-        <p class="text-sm text-pawbby-muted mb-2">Include the API Key in the <code class="bg-white/10 px-1 rounded text-white/90">Authorization</code> header of your requests:</p>
+        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">{{ $t('apiDocs.auth.title') }}</h2>
+        <p class="text-sm text-pawbby-muted mb-4">{{ $t('apiDocs.auth.intro') }}</p>
+        <p class="text-sm text-pawbby-muted mb-2"><RichText :text="$t('apiDocs.auth.header')" code="bg-white/10 px-1 rounded text-white/90" /></p>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto">
           Authorization: Bearer YOUR_API_KEY
         </div>
       </section>
 
       <section class="bg-black/20 rounded-2xl p-6 border border-white/5">
-        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">Trigger Device Action</h2>
+        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">{{ $t('apiDocs.action.title') }}</h2>
         <div class="flex items-center gap-3 mb-4">
           <span class="bg-[#5865F2]/20 text-[#5865F2] px-2 py-1 rounded font-bold text-xs">POST</span>
           <code class="text-sm font-mono">/api/external/action</code>
         </div>
-        <p class="text-sm text-pawbby-muted mb-4">Triggers an action on your Pawbby litter box.</p>
+        <p class="text-sm text-pawbby-muted mb-4">{{ $t('apiDocs.action.intro') }}</p>
         
-        <h3 class="font-bold text-sm mb-2 text-white/80">Request Body (JSON)</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.requestBody') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto mb-4 whitespace-pre">
 {
   "deviceId": "YOUR_DEVICE_ID",
@@ -35,7 +35,7 @@
 }
         </div>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Example cURL</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.exampleCurl') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto whitespace-pre">
 curl -X POST http://YOUR_PAWBBY_IP:3333/api/external/action \
   -H "Authorization: Bearer YOUR_API_KEY" \
@@ -45,14 +45,14 @@ curl -X POST http://YOUR_PAWBBY_IP:3333/api/external/action \
       </section>
 
       <section class="bg-black/20 rounded-2xl p-6 border border-white/5">
-        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">Change Device Setting</h2>
+        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">{{ $t('apiDocs.setting.title') }}</h2>
         <div class="flex items-center gap-3 mb-4">
           <span class="bg-[#5865F2]/20 text-[#5865F2] px-2 py-1 rounded font-bold text-xs">POST</span>
           <code class="text-sm font-mono">/api/external/settings</code>
         </div>
-        <p class="text-sm text-pawbby-muted mb-4">Changes a hardware setting stored on the litter box itself (the options the original app exposed). The box confirms by pushing a fresh status snapshot, which shows up under <code class="text-white/80">settings</code> in <code class="text-white/80">/api/external/state</code> a few seconds later.</p>
+        <p class="text-sm text-pawbby-muted mb-4"><RichText :text="$t('apiDocs.setting.intro')" code="text-white/80" /></p>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Request Body (JSON)</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.requestBody') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto mb-4 whitespace-pre" v-pre>
 {
   "deviceId": "YOUR_DEVICE_ID",
@@ -61,44 +61,44 @@ curl -X POST http://YOUR_PAWBBY_IP:3333/api/external/action \
 }
         </div>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Settings</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.setting.settings') }}</h3>
         <ul class="list-disc pl-5 text-sm text-pawbby-muted mb-4 space-y-2">
-          <li><code class="text-white/80">auto_clean</code>, <code class="text-white/80">sleep_mode</code>, <code class="text-white/80">soft_clumps</code>, <code class="text-white/80">auto_off_screen</code>, <code class="text-white/80">child_lock</code> — <code class="text-white/80">true</code> / <code class="text-white/80">false</code></li>
-          <li><code class="text-white/80">auto_clean_delay</code> — minutes to wait after the cat leaves, <code class="text-white/80">1</code>–<code class="text-white/80">60</code></li>
-          <li><code class="text-white/80">sleep_window</code> — <code class="text-white/80">{"start": "22:00", "stop": "08:30"}</code> (device local time; auto-clean pauses in this window while <code class="text-white/80">sleep_mode</code> — the quiet period — is on)</li>
-          <li><code class="text-white/80">litter_type</code> — <code class="text-white/80">0</code> Pawbby Natural, <code class="text-white/80">1</code> Tofu, <code class="text-white/80">2</code> Bentonite, <code class="text-white/80">3</code> Mixed (the box uses the litter density for its litter-level estimate)</li>
-          <li><code class="text-white/80">reset_deodorant</code> — no value; resets the pod-life counter on the box</li>
-          <li><code class="text-white/80">refresh</code> — no value; makes sure a settings snapshot is cached. The box pushes its settings on every change and every ~10 min, so this only sends something (a harmless time-zone push) when no snapshot exists yet; the response's <code class="text-white/80">method</code> is <code class="text-white/80">cached</code> or <code class="text-white/80">timezone</code></li>
+          <li><RichText :text="$t('apiDocs.setting.toggles')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.setting.delay')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.setting.window', { windowExample })" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.setting.litterType')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.setting.deodorant')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.setting.refresh')" code="text-white/80" /></li>
         </ul>
-        <p class="text-xs text-pawbby-muted mb-4">The box's weight unit and time zone are not settable here: they always mirror the dashboard account (Settings → weight unit / time zone) and are pushed to the device automatically.</p>
+        <p class="text-xs text-pawbby-muted mb-4">{{ $t('apiDocs.setting.notSettable') }}</p>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Example cURL</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.exampleCurl') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto whitespace-pre" v-pre>
 curl -X POST http://YOUR_PAWBBY_IP:3333/api/external/settings \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"deviceId": "device_id_here", "setting": "sleep_window", "value": {"start": "22:00", "stop": "07:00"}}'
         </div>
-        <p class="text-xs text-pawbby-muted mt-3">Over MQTT the same settings are exposed as Home Assistant <code class="text-white/80">switch</code>, <code class="text-white/80">number</code> and <code class="text-white/80">select</code> entities automatically, and can be set by publishing to <code class="text-white/80">&lt;base&gt;/&lt;deviceId&gt;/set/&lt;setting&gt;</code> (e.g. <code class="text-white/80">ON</code>, <code class="text-white/80">5</code>, or <code class="text-white/80">22:00-07:00</code>).</p>
+        <p class="text-xs text-pawbby-muted mt-3"><RichText :text="$t('apiDocs.setting.mqtt', { deviceTopic })" code="text-white/80" /></p>
       </section>
 
       <section class="bg-black/20 rounded-2xl p-6 border border-white/5">
-        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">Get Event History</h2>
+        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">{{ $t('apiDocs.events.title') }}</h2>
         <div class="flex items-center gap-3 mb-4">
           <span class="bg-[#3D7A41]/20 text-[#3D7A41] px-2 py-1 rounded font-bold text-xs">GET</span>
           <code class="text-sm font-mono">/api/external/events</code>
         </div>
-        <p class="text-sm text-pawbby-muted mb-4">Retrieves the recent event history for a device (e.g., cat visits, cleans, flattening).</p>
+        <p class="text-sm text-pawbby-muted mb-4">{{ $t('apiDocs.events.intro') }}</p>
         
-        <h3 class="font-bold text-sm mb-2 text-white/80">Query Parameters</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.queryParameters') }}</h3>
         <ul class="list-disc pl-5 text-sm text-pawbby-muted mb-4 space-y-2">
-          <li><code class="text-white/80">deviceId</code> (required) - The ID of your device.</li>
-          <li><code class="text-white/80">limit</code> (optional) - Number of events to return. Default is 50.</li>
-          <li><code class="text-white/80">from</code> (optional) - Start date for filtering events (ISO 8601 string, e.g., <code class="text-white/80">2023-10-01T00:00:00Z</code>).</li>
-          <li><code class="text-white/80">to</code> (optional) - End date for filtering events (ISO 8601 string).</li>
+          <li><RichText :text="$t('apiDocs.events.deviceId')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.events.limit')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.events.from')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.events.to')" code="text-white/80" /></li>
         </ul>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Example cURL</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.exampleCurl') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto whitespace-pre">
 curl "http://YOUR_PAWBBY_IP:3333/api/external/events?deviceId=device_id_here&limit=10&from=2023-10-01T00:00:00Z" \
   -H "Authorization: Bearer YOUR_API_KEY"
@@ -106,19 +106,19 @@ curl "http://YOUR_PAWBBY_IP:3333/api/external/events?deviceId=device_id_here&lim
       </section>
 
       <section class="bg-black/20 rounded-2xl p-6 border border-white/5">
-        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">Get Live State</h2>
+        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">{{ $t('apiDocs.state.title') }}</h2>
         <div class="flex items-center gap-3 mb-4">
           <span class="bg-[#3D7A41]/20 text-[#3D7A41] px-2 py-1 rounded font-bold text-xs">GET</span>
           <code class="text-sm font-mono">/api/external/state</code>
         </div>
-        <p class="text-sm text-pawbby-muted mb-4">Returns the current state of a device (status, waste bin, litter level, last visit, deodorizer). Ideal for polling from Home Assistant. Omit <code class="text-white/80">deviceId</code> to receive an array of all devices.</p>
+        <p class="text-sm text-pawbby-muted mb-4"><RichText :text="$t('apiDocs.state.intro')" code="text-white/80" /></p>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Query Parameters</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.queryParameters') }}</h3>
         <ul class="list-disc pl-5 text-sm text-pawbby-muted mb-4 space-y-2">
-          <li><code class="text-white/80">deviceId</code> (optional) - The ID of your device. If omitted, all devices are returned under a <code class="text-white/80">devices</code> array.</li>
+          <li><RichText :text="$t('apiDocs.state.deviceId')" code="text-white/80" /></li>
         </ul>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Example Response</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.state.exampleResponse') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto mb-4 whitespace-pre" v-pre>
 {
   "id": "device_id_here",
@@ -132,6 +132,7 @@ curl "http://YOUR_PAWBBY_IP:3333/api/external/events?deviceId=device_id_here&lim
   "lidOpen": false,
   "binRemoved": false,
   "todayToileted": 3,
+  "todayUnknown": 1,
   "latestWeight": 4.15,
   "lastVisitPet": "Milo",
   "lastVisitAt": "2026-07-22T20:21:45.000Z",
@@ -165,9 +166,9 @@ curl "http://YOUR_PAWBBY_IP:3333/api/external/events?deviceId=device_id_here&lim
   ]
 }
         </div>
-        <p class="text-xs text-pawbby-muted mb-4">The <code class="text-white/80">pets</code> array lists every cat with raw datapoints: last visit time, latest visit weight (kg), last visit duration (seconds) and visits today. These are intentionally raw — Home Assistant keeps long-term statistics, so you can build weight/duration trends yourself with a statistics or derivative helper. Over MQTT, each cat is published as its own Home Assistant device automatically (the weight and duration sensors use <code class="text-white/80">state_class: measurement</code> so HA records their history).</p>
+        <p class="text-xs text-pawbby-muted mb-4"><RichText :text="$t('apiDocs.state.pets')" code="text-white/80" /></p>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Example cURL</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.exampleCurl') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto whitespace-pre">
 curl "http://YOUR_PAWBBY_IP:3333/api/external/state?deviceId=device_id_here" \
   -H "Authorization: Bearer YOUR_API_KEY"
@@ -175,10 +176,10 @@ curl "http://YOUR_PAWBBY_IP:3333/api/external/state?deviceId=device_id_here" \
       </section>
 
       <section class="bg-black/20 rounded-2xl p-6 border border-white/5">
-        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">🏠 Home Assistant</h2>
-        <p class="text-sm text-pawbby-muted mb-4">Pawbby Reborn works with Home Assistant out of the box using the built-in <code class="bg-white/10 px-1 rounded text-white/90">rest</code> integration — no custom component required. Add the following to your <code class="bg-white/10 px-1 rounded text-white/90">configuration.yaml</code>, replacing <code class="text-white/80">YOUR_PAWBBY_IP</code>, <code class="text-white/80">YOUR_DEVICE_ID</code> and <code class="text-white/80">YOUR_API_KEY</code>, then restart Home Assistant.</p>
+        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">{{ $t('apiDocs.ha.title') }}</h2>
+        <p class="text-sm text-pawbby-muted mb-4"><RichText :text="$t('apiDocs.ha.intro')" code="bg-white/10 px-1 rounded text-white/90" /></p>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Sensors (polls live state)</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.ha.sensors') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto mb-4 whitespace-pre" v-pre>
 rest:
   - resource: "http://YOUR_PAWBBY_IP:3333/api/external/state?deviceId=YOUR_DEVICE_ID"
@@ -218,7 +219,7 @@ rest:
         device_class: problem
         </div>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Buttons (trigger actions)</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.ha.buttons') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto mb-4 whitespace-pre" v-pre>
 rest_command:
   pawbby_clean:
@@ -257,41 +258,35 @@ rest_command:
       Content-Type: "application/json"
     payload: '{"deviceId": "YOUR_DEVICE_ID", "action": "cancel_clean"}'
         </div>
-        <p class="text-xs text-pawbby-muted">Call the commands from an automation or a <code class="text-white/80">script</code> via <code class="text-white/80">service: rest_command.pawbby_clean</code>. Home Assistant must be able to reach Pawbby over your local network. <code class="text-white/80">WEBHOOK_STRICT_MODE</code> only affects outbound webhooks, not this inbound API.</p>
-        <p class="text-xs text-pawbby-primary/90 mt-2">✨ All actions (<code class="text-white/80">clean</code>, <code class="text-white/80">flatten</code>, <code class="text-white/80">empty</code>, <code class="text-white/80">tare</code>, and <code class="text-white/80">cancel_clean</code>) are fully supported via local LAN control and protected by safety interlocks.</p>
+        <p class="text-xs text-pawbby-muted"><RichText :text="$t('apiDocs.ha.commands')" code="text-white/80" /></p>
+        <p class="text-xs text-pawbby-primary/90 mt-2"><RichText :text="$t('apiDocs.ha.actions')" code="text-white/80" /></p>
       </section>
 
       <section class="bg-black/20 rounded-2xl p-6 border border-white/5">
-        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">📡 MQTT & Home Assistant Auto-Discovery</h2>
-        <p class="text-sm text-pawbby-muted mb-4">
-          Pawbby Reborn features a built-in MQTT bridge that connects directly to your broker (e.g. Mosquitto). Configure your broker credentials under <NuxtLink to="/settings" class="text-pawbby-primary underline">Settings &gt; MQTT Broker</NuxtLink>.
-        </p>
-        <p class="text-sm text-pawbby-muted mb-4">
-          Once connected, Pawbby automatically announces all litter boxes, cats, sensors, buttons, the device settings (switches, auto-clean delay number, litter type select) and the new <strong>Event entity</strong> to Home Assistant via MQTT Discovery (<code class="bg-white/10 px-1 rounded text-white/90">homeassistant/#</code>). <strong>No YAML configuration required!</strong>
-        </p>
+        <h2 class="text-lg font-bold mb-4 text-pawbby-primary">{{ $t('apiDocs.mqtt.title') }}</h2>
+        <p class="text-sm text-pawbby-muted mb-4"><RichText :text="$t('apiDocs.mqtt.intro')" link="text-pawbby-primary underline" /></p>
+        <p class="text-sm text-pawbby-muted mb-4"><RichText :text="$t('apiDocs.mqtt.discovery')" code="bg-white/10 px-1 rounded text-white/90" /></p>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">🏠 Home Assistant Event Entity (<code class="font-mono text-xs">event.pawbby_&lt;name&gt;_event</code>)</h3>
-        <p class="text-sm text-pawbby-muted mb-3">
-          Instead of polling or relying on state changes, every lifecycle event is published instantaneously as a native Home Assistant Event entity. Perfect for instant notifications and triggering automations!
-        </p>
+        <h3 class="font-bold text-sm mb-2 text-white/80"><RichText :text="$t('apiDocs.mqtt.eventEntity', { entityName })" code="font-mono text-xs" /></h3>
+        <p class="text-sm text-pawbby-muted mb-3">{{ $t('apiDocs.mqtt.eventEntityIntro') }}</p>
         <div class="bg-black/40 rounded-xl p-4 text-xs font-mono text-white/80 mb-4 overflow-x-auto">
-          <p class="font-bold text-pawbby-primary mb-2">Supported event_types:</p>
+          <p class="font-bold text-pawbby-primary mb-2">{{ $t('apiDocs.mqtt.eventTypes') }}</p>
           <ul class="list-disc pl-5 space-y-1 text-white/70">
-            <li><code class="text-white">toileted</code> &mdash; Cat finished visiting (includes <code class="text-white">pet</code>, <code class="text-white">weight</code> in kg, and <code class="text-white">duration</code> in seconds)</li>
-            <li><code class="text-white">quick-visit</code> &mdash; Cat stepped inside briefly and hopped out</li>
-            <li><code class="text-white">auto-clean</code> / <code class="text-white">manual-clean</code> &mdash; Cleaning cycle started</li>
-            <li><code class="text-white">clean-completed</code> &mdash; Cleaning cycle finished successfully</li>
-            <li><code class="text-white">flatten</code> / <code class="text-white">auto-flatten</code> &mdash; Litter bed flattened</li>
-            <li><code class="text-white">empty</code> &mdash; Drum emptying cycle</li>
-            <li><code class="text-white">bin-full</code> / <code class="text-white">bin-normal</code> &mdash; Waste bin full / emptied</li>
-            <li><code class="text-white">bin-removed</code> / <code class="text-white">bin-replaced</code> &mdash; Waste drawer detached / re-inserted</li>
-            <li><code class="text-white">lid-removed</code> / <code class="text-white">lid-replaced</code> &mdash; Top cover removed / re-attached</li>
-            <li><code class="text-white">drum-removed</code> / <code class="text-white">drum-installed</code> &mdash; Main drum removed / installed</li>
-            <li><code class="text-white">litter-low</code> / <code class="text-white">litter-sufficient</code> &mdash; Litter level warning / normal</li>
+            <li><RichText :text="$t('apiDocs.mqtt.toileted')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.quickVisit')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.clean')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.cleanCompleted')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.flatten')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.empty')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.binFull')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.binRemoved')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.lid')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.drum')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.litter')" code="text-white" /></li>
           </ul>
         </div>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Example Home Assistant Automation (Instant Visit Notification)</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.mqtt.automation') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-sm font-mono text-white/80 overflow-x-auto mb-4 whitespace-pre" v-pre>
 alias: "Pawbby: Cat Visit Alert"
 trigger:
@@ -309,39 +304,39 @@ action:
         {{ state_attr('event.pawbby_litter_box_event', 'duration') }}s).
         </div>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">MQTT Topics Reference</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.mqtt.topics') }}</h3>
         <div class="bg-black/50 rounded-xl p-4 text-xs font-mono text-white/80 overflow-x-auto mb-4 space-y-3">
           <div>
-            <span class="text-pawbby-primary font-bold">Live Event Stream:</span>
-            <p class="text-white/70"><code>pawbby/&lt;deviceId&gt;/event</code> (device-specific) and <code>pawbby/events</code> (global stream)</p>
+            <span class="text-pawbby-primary font-bold">{{ $t('apiDocs.mqtt.eventStream') }}</span>
+            <p class="text-white/70"><RichText :text="$t('apiDocs.mqtt.eventStreamTopics', { eventTopic })" /></p>
             <p class="text-white/50 text-[11px] mt-1">Payload: <code>{"event_type": "toileted", "deviceId": "...", "deviceName": "...", "pet": "Milo", "weight": 4.15, "duration": 95, "timestamp": "..."}</code></p>
           </div>
           <div>
-            <span class="text-pawbby-primary font-bold">Live State:</span>
-            <p class="text-white/70"><code>pawbby/&lt;deviceId&gt;/state</code> (retained JSON with status, wasteBin, litterLevel, cleaning, etc.)</p>
+            <span class="text-pawbby-primary font-bold">{{ $t('apiDocs.mqtt.liveState') }}</span>
+            <p class="text-white/70"><RichText :text="$t('apiDocs.mqtt.liveStateTopic', { stateTopic })" /></p>
           </div>
           <div>
-            <span class="text-pawbby-primary font-bold">Cat Telemetry:</span>
-            <p class="text-white/70"><code>pawbby/pet/&lt;petId&gt;/state</code> (retained JSON with latestWeight, lastDuration, visitsToday, lastUsedAt)</p>
+            <span class="text-pawbby-primary font-bold">{{ $t('apiDocs.mqtt.catTelemetry') }}</span>
+            <p class="text-white/70"><RichText :text="$t('apiDocs.mqtt.catTelemetryTopic', { petTopic })" /></p>
           </div>
           <div>
-            <span class="text-pawbby-primary font-bold">Availability (LWT):</span>
+            <span class="text-pawbby-primary font-bold">{{ $t('apiDocs.mqtt.availability') }}</span>
             <p class="text-white/70"><code>pawbby/status</code> &rarr; <code>online</code> / <code>offline</code></p>
           </div>
           <div>
-            <span class="text-pawbby-primary font-bold">Action Control:</span>
-            <p class="text-white/70"><code>pawbby/&lt;deviceId&gt;/command/&lt;action&gt;</code> &mdash; Actions: <code>clean</code>, <code>flatten</code>, <code>empty</code>, <code>tare</code>, <code>cancel_clean</code></p>
-            <p class="text-white/50 text-[11px] mt-1">Payload: <code>PRESS</code> or any payload triggers the action.</p>
+            <span class="text-pawbby-primary font-bold">{{ $t('apiDocs.mqtt.actionControl') }}</span>
+            <p class="text-white/70"><RichText :text="$t('apiDocs.mqtt.actionControlTopic', { commandTopic })" /></p>
+            <p class="text-white/50 text-[11px] mt-1"><RichText :text="$t('apiDocs.mqtt.actionPayload')" /></p>
           </div>
         </div>
 
-        <h3 class="font-bold text-sm mb-2 text-white/80">Entities Created in Home Assistant Automatically</h3>
+        <h3 class="font-bold text-sm mb-2 text-white/80">{{ $t('apiDocs.mqtt.entities') }}</h3>
         <ul class="list-disc pl-5 text-sm text-pawbby-muted space-y-1 mb-2">
-          <li><strong>Event Entity:</strong> <code class="text-white/80">event.pawbby_&lt;device&gt;_event</code></li>
-          <li><strong>Sensors:</strong> Status, Waste Bin, Litter Level, Last Cleaned (<code class="text-white/80">timestamp</code>), Today's Visits, Last Visit Pet, Last Visit Weight, Deodorizer Days Left</li>
-          <li><strong>Binary Sensors:</strong> Online (<code class="text-white/80">connectivity</code>), Cleaning (<code class="text-white/80">running</code>), Bin Full (<code class="text-white/80">problem</code>), Bin Removed (<code class="text-white/80">problem</code>), Drum Removed (<code class="text-white/80">problem</code>), Litter Low (<code class="text-white/80">problem</code>), Lid Open (<code class="text-white/80">opening</code>)</li>
-          <li><strong>Action Buttons:</strong> Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean</li>
-          <li><strong>Per-Cat Devices:</strong> Each pet is added as a dedicated Home Assistant device with weight measurement (<code class="text-white/80">state_class: measurement</code>), visit duration, visits today, and last used timestamp.</li>
+          <li><RichText :text="$t('apiDocs.mqtt.entityEvent', { deviceEntity })" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.mqtt.entitySensors')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.mqtt.entityBinary')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.mqtt.entityButtons')" /></li>
+          <li><RichText :text="$t('apiDocs.mqtt.entityCats')" code="text-white/80" /></li>
         </ul>
       </section>
     </div>

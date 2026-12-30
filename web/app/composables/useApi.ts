@@ -71,70 +71,37 @@ export interface DeviceSettings {
 
 export interface LitterCard {
   id: number
-  key: 'natural' | 'tofu' | 'bentonite' | 'mixed'
-  name: string
-  simpleLabel: string
-  badge: string
+  key: 'natural' | 'tofu' | 'bentonite' | 'mixed' // Its texts are in litter.types of the language files
   badgeClass: string
   image: string
-  density: string
-  tip: string
 }
 
 export const LITTER_CARDS: LitterCard[] = [
   {
     id: 0,
     key: 'natural',
-    name: 'Pawbby Natural',
-    simpleLabel: 'Plant-based starch pellets',
-    badge: 'Recommended',
     badgeClass: 'bg-emerald-500/80 text-white',
     image: '/litter_natural.jpg',
-    density: 'Lightweight (~2.5–3.0 kg)',
-    tip: 'Lowest weight threshold. Recommended default if using lightweight or flushable litter to avoid false low-litter warnings.',
   },
   {
     id: 1,
     key: 'tofu',
-    name: 'Tofu Litter',
-    simpleLabel: 'Flushable cylindrical rods',
-    badge: 'Tofu Pellets',
     badgeClass: 'bg-amber-500/80 text-white',
     image: '/litter_tofu.jpg',
-    density: 'Low-to-medium density (~2.8–3.2 kg)',
-    tip: 'Standard cylindrical pea/tofu rods. Ensures proper sifting speed and weight tracking.',
   },
   {
     id: 2,
     key: 'bentonite',
-    name: 'Bentonite Clay',
-    simpleLabel: 'Classic clumping sand',
-    badge: 'Clay Sand',
     badgeClass: 'bg-sky-500/80 text-white',
     image: '/litter_bentonite.jpg',
-    density: 'Heavy density (~3.8–4.5 kg)',
-    tip: 'Requires a denser fill (~3.8–4.5 kg). If your box triggers a low litter alert with light clay, switch to Pawbby Natural or tare the scale.',
   },
   {
     id: 3,
     key: 'mixed',
-    name: 'Mixed Blend',
-    simpleLabel: 'Tofu rods + clay granules',
-    badge: 'Composite Mix',
     badgeClass: 'bg-purple-500/80 text-white',
     image: '/litter_mixed.jpg',
-    density: 'Medium density (~3.2–3.8 kg)',
-    tip: 'Composite blend of tofu pellets and bentonite granules. Balanced weight profile.',
   },
 ]
-
-/** Litter types known by the firmware (index = value stored on the box). Keep in sync with server/utils/deviceSettings.ts */
-export const LITTER_TYPES = [
-  { id: 0, name: 'Pawbby Natural Cat Litter', hint: 'Plant-based (recommended by the vendor)' },
-  { id: 1, name: 'Tofu cat litter', hint: '' },
-  { id: 2, name: 'Bentonite cat litter', hint: 'Clay' },
-  { id: 3, name: 'Mixed cat litter', hint: 'Tofu + bentonite blend' },
-] as const
 
 export type DeviceSettingKey =
   | 'auto_clean' | 'soft_clumps' | 'sleep_mode' | 'auto_off_screen' | 'child_lock'
@@ -156,6 +123,7 @@ export interface Device {
   status: 'Ready' | 'Cleaning' | 'Flattening' | 'Emptying' | 'Error'
   lastToileted: string
   todayToileted: number
+  todayUnknown: number
   litterLevel: string
   wasteBin: string
   daysLeft: number
@@ -173,7 +141,9 @@ export interface DeviceLog {
   rawTimestamp?: string
   localDate?: string
   timestamp: string
-  description: string
+  weight?: string // With its unit
+  duration?: number // Seconds
+  details?: any
 }
 
 function getGravatar(email: string) {

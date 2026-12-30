@@ -10,6 +10,7 @@ export interface DeviceLiveState {
   drumRemoved: boolean
   cleaning: boolean
   todayToileted: number
+  todayUnknown: number // the part of todayToileted by cats that were not recognized, or were deleted
   lastHeartbeat: Date | null
   latestWeight: number | null // kg, from the most recent completed visit
   lastVisitPet: string | null // pet name, or null if unidentified/none
@@ -44,6 +45,15 @@ export async function computeDeviceState(device: {
 
   const todayToileted = await prisma.litterEvent.count({
     where: { deviceId, type: 'toileted', timestamp: { gte: today } },
+  })
+  const pets = await prisma.pet.findMany({ select: { id: true } })
+  const todayUnknown = await prisma.litterEvent.count({
+    where: {
+      deviceId,
+      type: 'toileted',
+      timestamp: { gte: today },
+      OR: [{ petId: null }, { petId: { notIn: pets.map((pet) => pet.id) } }],
+    },
   })
 
   let wasteBin = 'Normal'
@@ -305,6 +315,7 @@ export async function computeDeviceState(device: {
     drumRemoved,
     cleaning,
     todayToileted,
+    todayUnknown,
     lastHeartbeat: latestRaw ? latestRaw.timestamp : null,
     latestWeight: lastVisit?.weight ?? null,
     lastVisitPet,

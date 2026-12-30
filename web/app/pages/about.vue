@@ -53,7 +53,7 @@
     <div class="space-y-8 mb-8">
       <a href="https://discord.gg/Tw43AKZkge" target="_blank"
         class="w-full flex items-center justify-between text-white/90 hover:text-white group">
-        <span class="font-medium text-lg">Community Support</span>
+        <span class="font-medium text-lg">{{ $t('about.support') }}</span>
         <svg xmlns="http://www.w3.org/2000/svg"
           class="h-5 w-5 text-pawbby-mutedDark group-hover:text-pawbby-muted transition-colors" viewBox="0 0 20 20"
           fill="currentColor">
@@ -65,7 +65,7 @@
 
       <a href="https://github.com/Joakim-Flogaard/Pawbby-Reborn/blob/main/LICENSE" target="_blank"
         class="w-full flex items-center justify-between text-white/90 hover:text-white group">
-        <span class="font-medium text-lg">Open Source License</span>
+        <span class="font-medium text-lg">{{ $t('about.license') }}</span>
         <svg xmlns="http://www.w3.org/2000/svg"
           class="h-5 w-5 text-pawbby-mutedDark group-hover:text-pawbby-muted transition-colors" viewBox="0 0 20 20"
           fill="currentColor">
@@ -77,7 +77,7 @@
 
       <a href="https://github.com/Joakim-Flogaard/Pawbby-Reborn/blob/main/CONTRIBUTING.md#developer-certificate-of-origin-dco" target="_blank"
         class="w-full flex items-center justify-between text-white/90 hover:text-white group">
-        <span class="font-medium text-lg">DCO License</span>
+        <span class="font-medium text-lg">{{ $t('about.dco') }}</span>
         <svg xmlns="http://www.w3.org/2000/svg"
           class="h-5 w-5 text-pawbby-mutedDark group-hover:text-pawbby-muted transition-colors" viewBox="0 0 20 20"
           fill="currentColor">
@@ -90,10 +90,12 @@
 
     <!-- Footer Branding -->
     <div class="mt-auto text-center pt-8 text-pawbby-muted text-sm">
-      Created with ❤️ by
-      <a href="https://speetjens.net" target="_blank" rel="noopener noreferrer"
-        class="hover:text-white transition-colors" style="font-family: serif; font-weight: bold;">Speetjens.net</a>
-      & community
+      <RichText :text="$t('about.credits')">
+        <template #author>
+          <a href="https://speetjens.net" target="_blank" rel="noopener noreferrer"
+            class="hover:text-white transition-colors" style="font-family: serif; font-weight: bold;">Speetjens.net</a>
+        </template>
+      </RichText>
     </div>
 
   </div>

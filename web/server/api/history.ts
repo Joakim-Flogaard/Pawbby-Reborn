@@ -25,40 +25,40 @@ export default defineEventHandler(async (event) => {
   const pets = await prisma.pet.findMany()
   const petMap = new Map(pets.map(p => [p.id, p]))
 
-  // 3. Generate date labels
+  // 3. Generate date labels (YYYY-MM-DD)
   const labels: string[] = []
   for (let i = days - 1; i >= 0; i--) {
     const d = new Date()
     d.setDate(d.getDate() - i)
-    labels.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }))
+    labels.push(d.toLocaleDateString('en-CA'))
   }
 
   // 4. Group data by day and pet
   // We'll organize it as:
-  // aggregated[petId][dateString] = { count, totalWeight, totalDuration }
+  // aggregated[petId][dateString] = { count, visits with a weight, totalWeight, totalDuration }
   
-  const aggregated: Record<string, Record<string, { count: number, weight: number, duration: number }>> = {}
+  const aggregated: Record<string, Record<string, { count: number, weighed: number, weight: number, duration: number }>> = {}
   
   // Initialize for all pets
   pets.forEach(p => {
     aggregated[p.id] = {}
     labels.forEach(l => {
-      aggregated[p.id][l] = { count: 0, weight: 0, duration: 0 }
+      aggregated[p.id][l] = { count: 0, weighed: 0, weight: 0, duration: 0 }
     })
   })
   
-  // Also track unknown pets
+  // Also track cats that were not recognized, or were deleted
   aggregated['unknown'] = {}
   labels.forEach(l => {
-    aggregated['unknown'][l] = { count: 0, weight: 0, duration: 0 }
+    aggregated['unknown'][l] = { count: 0, weighed: 0, weight: 0, duration: 0 }
   })
 
   const user = await prisma.user.findFirst()
   const isLbs = user?.weightUnit === 'lb'
 
   events.forEach(e => {
-    const dateStr = e.timestamp.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-    const pid = e.petId || 'unknown'
+    const dateStr = e.timestamp.toLocaleDateString('en-CA')
+    const pid = e.petId && petMap.has(e.petId) ? e.petId : 'unknown'
     
     // Ignore if dateStr is outside our labels (e.g. timezone edge cases)
     if (aggregated[pid] && aggregated[pid][dateStr]) {
@@ -70,17 +70,18 @@ export default defineEventHandler(async (event) => {
         w = w * 2.20462
       }
       
+      if (w > 0) aggregated[pid][dateStr].weighed += 1
       aggregated[pid][dateStr].weight += w
       aggregated[pid][dateStr].duration += (e.duration || 0)
     }
   })
 
-  // 5. Format datasets for Chart.js
+  // 5. Format datasets for Chart.js. Unknown cats have no label: the page translates it
   const colors = ['#F9A826', '#3D7A41', '#2A6372', '#D84C4C', '#9CA3AF']
 
   // Visit Count Dataset
   const visitDatasets = Object.keys(aggregated).map((pid, idx) => {
-    const petName = pid === 'unknown' ? 'Unknown' : petMap.get(pid)?.name || 'Unknown'
+    const petName = petMap.get(pid)?.name || null
     const data = labels.map(l => aggregated[pid][l].count)
     return {
       label: petName,
@@ -94,10 +95,10 @@ export default defineEventHandler(async (event) => {
 
   // Average Weight Dataset
   const weightDatasets = Object.keys(aggregated).map((pid, idx) => {
-    const petName = pid === 'unknown' ? 'Unknown' : petMap.get(pid)?.name || 'Unknown'
+    const petName = petMap.get(pid)?.name || null
     const data = labels.map(l => {
       const agg = aggregated[pid][l]
-      return agg.count > 0 ? Number((agg.weight / agg.count).toFixed(2)) : null
+      return agg.weighed > 0 ? Number((agg.weight / agg.weighed).toFixed(2)) : null
     })
     return {
       label: petName,
@@ -112,7 +113,7 @@ export default defineEventHandler(async (event) => {
 
   // Average Duration Dataset
   const durationDatasets = Object.keys(aggregated).map((pid, idx) => {
-    const petName = pid === 'unknown' ? 'Unknown' : petMap.get(pid)?.name || 'Unknown'
+    const petName = petMap.get(pid)?.name || null
     const data = labels.map(l => {
       const agg = aggregated[pid][l]
       return agg.count > 0 ? Math.round(agg.duration / agg.count) : null
@@ -131,7 +132,7 @@ export default defineEventHandler(async (event) => {
   // Waste Output Dataset (Approximation based on visits * average waste per visit)
   // Since we don't have accurate delta weights, we estimate ~25g (0.025kg) of waste per minute of duration
   const wasteDatasets = Object.keys(aggregated).map((pid, idx) => {
-    const petName = pid === 'unknown' ? 'Unknown' : petMap.get(pid)?.name || 'Unknown'
+    const petName = petMap.get(pid)?.name || null
     const data = labels.map(l => {
       const agg = aggregated[pid][l]
       // estimate 25g (0.025kg) per minute, minimum 10g

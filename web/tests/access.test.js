@@ -101,4 +101,34 @@ suite('access', { concurrency: true }, () => {
     assert.equal(rows[0].deodorizerDuration, 60)
     assert.equal(rows[0].tuyaClientSecret, 'the-client-secret')
   })
+
+  test('no response contains a password hash', async (t) => {
+    const { app, admin, member } = await startAppWithUsers(t)
+    const { rows } = await app.db.execute('SELECT passwordHash FROM User')
+    assert.equal(rows.length, 2)
+    const newUser = { name: 'New', email: 'new@example.com', password: 'new-password' }
+
+    for (const [browser, path, method, body] of [
+      [admin, '/api/settings', 'GET'],
+      [member, '/api/settings', 'GET'],
+      [member, '/api/settings', 'POST', { user: { name: 'Renamed' } }],
+      [admin, '/api/users', 'GET'],
+      [admin, '/api/users', 'POST', newUser],
+      [admin, '/api/auth/setup', 'POST', { ...newUser, email: 'other@example.com' }],
+      [member, '/api/auth/login', 'POST', MEMBER],
+      [member, '/api/auth/status', 'GET'],
+      [member, '/api/oidc/link', 'GET']
+    ]) {
+      const { status, data } = await browser.request(path, { method, body })
+      const text = JSON.stringify(data)
+      assert.equal(status, 200, `${method} ${path}`)
+      assert.doesNotMatch(text, /passwordHash/, `${method} ${path}`)
+      for (const { passwordHash } of rows) assert.ok(!text.includes(passwordHash), `${method} ${path}`)
+    }
+
+    // The settings page still gets the fields that it shows
+    const { user } = (await admin.request('/api/settings')).data
+    assert.equal(user.email, 'admin@example.com')
+    for (const field of ['apiKey', 'mqttPassword', 'webhookUrl']) assert.ok(field in user, field)
+  })
 })
