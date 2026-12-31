@@ -497,6 +497,15 @@
       "confirmReset": "Réinitialiser le compteur de la capsule désodorisante sur la litière ? Faites-le après avoir inséré une nouvelle capsule.",
       "lastReset": "Réinitialisée le : {date}"
     },
+    "deepClean": {
+      "title": "Rappel de grand nettoyage",
+      "description": "Changer toute la litière et laver le bac après un certain nombre de visites",
+      "visits": "{n} visites",
+      "progress": "{count} visites sur {total} depuis le {date}",
+      "done": "Marquer comme nettoyé",
+      "confirm": "Avez-vous lavé le bac ? Les visites seront alors recomptées à partir de zéro.",
+      "saveFailed": "Le rappel n'a pas pu être enregistré."
+    },
     "confirm": {
       "safetyTitle": "Avertissement de sécurité",
       "safetyText": "**Ne lancez jamais de cycle manuel si un chat se trouve dans la litière ou à proximité.**\n\nEn continuant, vous assumez l'entière responsabilité de vérifier que la machine est dégagée et peut fonctionner sans danger.",
@@ -515,6 +524,8 @@
       "reset-deodorizer": "Capsule désodorisante réinitialisée pour {days} jours.",
       "deodorizer-low": "La capsule désodorisante est presque épuisée. Préparez-en une nouvelle.",
       "deodorizer-empty": "La capsule désodorisante est épuisée. Remplacez-la et réinitialisez son compteur.",
+      "deep-clean-due": "Le bac a été utilisé {count} fois depuis le dernier grand nettoyage. Il est temps de le laver.",
+      "deep-cleaned": "Le bac a été nettoyé à fond.",
       "settings-changed": "Paramètre de l'appareil modifié via Pawbby Reborn.",
       "settingChanged": "{setting} : {value} (modification via Pawbby Reborn)",
       "podCounterReset": "Compteur de la capsule désodorisante réinitialisé sur l'appareil (via Pawbby Reborn).",

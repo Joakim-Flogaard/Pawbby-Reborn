@@ -497,6 +497,15 @@
       "confirmReset": "Zähler der Geruchskapsel an der Katzentoilette zurücksetzen? Tun Sie das nach dem Einsetzen einer neuen Kapsel.",
       "lastReset": "Zuletzt zurückgesetzt: {date}"
     },
+    "deepClean": {
+      "title": "Erinnerung an Grundreinigung",
+      "description": "Nach einer Anzahl von Besuchen die Streu komplett wechseln und die Toilette auswaschen",
+      "visits": "{n} Besuche",
+      "progress": "{count} von {total} Besuchen seit {date}",
+      "done": "Als gereinigt markieren",
+      "confirm": "Haben Sie die Katzentoilette gereinigt? Die Besuche werden dann wieder ab null gezählt.",
+      "saveFailed": "Die Erinnerung konnte nicht gespeichert werden."
+    },
     "confirm": {
       "safetyTitle": "Sicherheitswarnung",
       "safetyText": "**Starten Sie niemals einen manuellen Zyklus, wenn eine Katze in oder nahe der Katzentoilette ist.**\n\nWenn Sie fortfahren, übernehmen Sie die volle Verantwortung dafür, dass das Gerät frei ist und sicher betrieben werden kann.",
@@ -515,6 +524,8 @@
       "reset-deodorizer": "Geruchskapsel auf {days} Tage zurückgesetzt.",
       "deodorizer-low": "Die Geruchskapsel ist fast aufgebraucht. Halten Sie eine neue bereit.",
       "deodorizer-empty": "Die Geruchskapsel ist aufgebraucht. Ersetzen Sie sie und setzen Sie den Zähler zurück.",
+      "deep-clean-due": "Die Katzentoilette wurde seit der letzten Grundreinigung {count}-mal benutzt. Zeit, sie auszuwaschen.",
+      "deep-cleaned": "Die Katzentoilette wurde gründlich gereinigt.",
       "settings-changed": "Geräteeinstellung über Pawbby Reborn geändert.",
       "settingChanged": "{setting}: {value} (über Pawbby Reborn geändert)",
       "podCounterReset": "Zähler der Geruchskapsel am Gerät zurückgesetzt (über Pawbby Reborn).",

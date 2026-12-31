@@ -1,5 +1,6 @@
 import prisma from "../utils/prisma";
 import type { Device } from "@prisma/client";
+import { countVisitsSinceDeepClean } from "../utils/deepClean";
 import { computeDeviceState } from "../utils/deviceState";
 
 /** Only admins get the keys of the litter box, and nobody gets the Tuya secret back. */
@@ -20,6 +21,7 @@ export default defineEventHandler(async (event) => {
         return {
           ...hideSecrets(d, isAdmin),
           ...state,
+          deepCleanCount: await countVisitsSinceDeepClean(d),
         };
       }),
     );
@@ -57,7 +59,7 @@ export default defineEventHandler(async (event) => {
 
   if (method === "PUT") {
     const body = await readBody(event);
-    const { id, name, mode, deviceId, ipAddress, localKey, tuyaClientId, tuyaClientSecret, tuyaRegion, deodorizerDuration, deodorizerLastReset } = body;
+    const { id, name, mode, deviceId, ipAddress, localKey, tuyaClientId, tuyaClientSecret, tuyaRegion, deodorizerDuration, deodorizerLastReset, deepCleanVisits, deepCleaned } = body;
     if (!id) throw new Error("Device ID required for update");
 
     const safeData: any = {};
@@ -88,16 +90,28 @@ export default defineEventHandler(async (event) => {
     if (deodorizerDuration !== undefined) safeData.deodorizerDuration = deodorizerDuration;
     if (deodorizerLastReset !== undefined) safeData.deodorizerLastReset = deodorizerLastReset;
 
+    // Everyone can also set the reminder for a deep clean, and mark one as done
+    if (deepCleanVisits !== undefined) {
+      if (deepCleanVisits !== null && !(Number.isInteger(deepCleanVisits) && deepCleanVisits >= 10 && deepCleanVisits <= 1000)) {
+        throw createError({ statusCode: 400, statusMessage: "Invalid number of visits" });
+      }
+      safeData.deepCleanVisits = deepCleanVisits;
+      const current = await prisma.device.findUnique({ where: { id: String(id) } });
+      if (deepCleanVisits && !current?.deepCleanVisits) safeData.deepCleanedAt = new Date(); // Start counting now
+    }
+    if (deepCleaned === true) safeData.deepCleanedAt = new Date();
+
     const device = await prisma.device.update({
       where: { id: String(id) },
       data: safeData,
     });
+    if (deepCleaned === true) await prisma.litterEvent.create({ data: { type: "deep-cleaned", deviceId: device.id } });
 
     // Restart daemon (only needed if core settings changed, but safe to call regardless)
     const nitro = useNitroApp();
     await nitro.hooks.callHook("tuya:restart" as any);
     await nitro.hooks.callHook("mqtt:refresh" as any);
-    await nitro.hooks.callHook("deodorizer:check" as any);
+    await nitro.hooks.callHook("reminders:check" as any);
 
     return { device: hideSecrets(device, isAdmin) };
   }

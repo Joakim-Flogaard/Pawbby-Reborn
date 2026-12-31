@@ -229,6 +229,7 @@ export default defineNitroPlugin((nitroApp) => {
           'empty-app',
           'deodorizer-low',
           'deodorizer-empty',
+          'deep-clean-due',
           'lid-removed',
           'lid-replaced',
           'bin-removed',

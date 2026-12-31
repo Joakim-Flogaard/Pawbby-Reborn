@@ -145,6 +145,9 @@ export interface Device {
   tuyaRegion?: string
   deodorizerLastReset?: string
   deodorizerDuration?: number
+  deepCleanVisits?: number | null
+  deepCleanedAt?: string | null
+  deepCleanCount?: number | null
   lastHeartbeat?: string
   status: 'Ready' | 'Cleaning' | 'Flattening' | 'Emptying' | 'Error'
   lastToileted: string
