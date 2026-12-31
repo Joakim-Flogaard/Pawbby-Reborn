@@ -69,7 +69,7 @@ suite('vet visits', { concurrency: true }, () => {
     ], 'write')
     assert.deepEqual((await load()).boxWeights.map(({ weight }) => weight.toFixed(2)), ['5.10', '4.00'])
 
-    const today = new Date().toLocaleDateString('en-CA')
+    const today = new Date().toISOString().slice(0, 10) // The account uses UTC
     await save({ date: today, weight: 4.3 })
     await save({ date: '2020-01-01', weight: 3 })
     const getChart = async () => (await admin.request('/api/history?deviceId=box&days=7')).data.charts.weight
