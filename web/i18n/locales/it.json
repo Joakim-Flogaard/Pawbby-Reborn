@@ -366,7 +366,8 @@
       "avgWeight": "Peso medio ({unit})",
       "avgDuration": "Durata media (secondi)",
       "estWaste": "Rifiuti stimati (g)",
-      "empty": "Nessun dato storico disponibile."
+      "empty": "Nessun dato storico disponibile.",
+      "days": "{n} giorni"
     },
     "settings": {
       "title": "Impostazioni lettiera",

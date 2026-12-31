@@ -366,7 +366,8 @@
       "avgWeight": "Gemiddeld gewicht ({unit})",
       "avgDuration": "Gemiddelde tijdsduur (seconden)",
       "estWaste": "Geschatte hoeveelheid afval (g)",
-      "empty": "Geen historische gegevens beschikbaar."
+      "empty": "Geen historische gegevens beschikbaar.",
+      "days": "{n} dagen"
     },
     "settings": {
       "title": "Kattenbak instellingen",

@@ -366,7 +366,8 @@
       "avgWeight": "Durchschnittsgewicht ({unit})",
       "avgDuration": "Durchschnittsdauer (Sekunden)",
       "estWaste": "Geschätzte Abfallmenge (g)",
-      "empty": "Keine Verlaufsdaten vorhanden."
+      "empty": "Keine Verlaufsdaten vorhanden.",
+      "days": "{n} Tage"
     },
     "settings": {
       "title": "Katzentoiletten-Einstellungen",
