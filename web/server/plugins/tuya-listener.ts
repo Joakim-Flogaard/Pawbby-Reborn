@@ -1084,21 +1084,25 @@ export default defineNitroPlugin((nitroApp) => {
   const offlineMinutes = Number(process.env.OFFLINE_ALERT_MINUTES);
   const offlineDelay = (offlineMinutes > 0 ? offlineMinutes : 10) * 60 * 1000;
   const checkInterval = Math.min(60 * 1000, offlineDelay / 2);
-  const lastConnectedAt = new Map<string, number>();
   let lastCheckAt = Date.now();
 
   const checkConnections = async () => {
     const now = Date.now();
-    // This computer was asleep, so the boxes first get the time to connect again
-    if (now - lastCheckAt > 3 * checkInterval) lastConnectedAt.clear();
+    const wasAsleep = now - lastCheckAt > 1.5 * checkInterval;
     lastCheckAt = now;
 
     const devices = await prisma.device.findMany({ where: { mode: "local" } });
-    for (const { id, name, localKey } of devices) {
+    for (const { id, name, localKey, disconnectedAt } of devices) {
       if (!localKey) continue;
       const isConnected = Boolean(activeDevices.get(id)?.isConnected());
-      if (isConnected || !lastConnectedAt.has(id)) lastConnectedAt.set(id, now);
-      if (!isConnected && now - lastConnectedAt.get(id)! < offlineDelay) continue;
+      if (isConnected === Boolean(disconnectedAt)) {
+        await prisma.device.updateMany({ where: { id }, data: { disconnectedAt: isConnected ? null : new Date(now) } });
+      }
+      if (!isConnected) {
+        // An outage starts when a check first sees it, so sleep before that does not count
+        if (!disconnectedAt || now - disconnectedAt.getTime() < offlineDelay) continue;
+        if (wasAsleep) continue; // The box first gets the time to connect again
+      }
 
       // Read from the database, so a restart of the app does not report the same outage again
       const lastReport = await prisma.litterEvent.findFirst({

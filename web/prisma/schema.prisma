@@ -91,6 +91,7 @@ model Device {
   tuyaRegion       String?
   deodorizerLastReset DateTime?
   deodorizerDuration  Int       @default(30)
+  disconnectedAt      DateTime? // Start of the current outage, kept so that it continues after a restart
   events           LitterEvent[]
 }
 
