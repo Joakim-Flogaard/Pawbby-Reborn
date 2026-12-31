@@ -25,7 +25,8 @@ test('the charts can cover a longer time', async (t) => {
 
   // Other values do not make the server calculate millions of days
   assert.deepEqual(await load('invalid'), [7, 7, 1])
-  assert.deepEqual(await load(-5), [1, 1, 1])
+  assert.deepEqual(await load(''), [7, 7, 1])
+  for (const days of [-5, -0.5, 0, '0.5']) assert.deepEqual(await load(days), [1, 1, 1], String(days))
   assert.deepEqual(await load(1e9), [365, 365, 3])
   assert.deepEqual(await load(30.5), [30, 30, 2])
 })
