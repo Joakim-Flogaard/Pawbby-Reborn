@@ -60,14 +60,20 @@ async function checkNoVisit(pet: Pet, now: number): Promise<Alert | null> {
   const limit = pet.noVisitHours * HOUR
   if (now - since < limit || await wasReported(pet.id, 'health-no-visit', since)) return null
 
-  // The cat could have used any of its boxes, so the one that was online the shortest counts
+  // The cat could have used any box that it used in the last month, so the one that was online the shortest counts.
+  // Not a box that was already offline a day before the last visit, such as an old one: it would stop this alert.
   const recent = await getVisits(pet.id, since - 30 * DAY, now)
-  const deviceIds = new Set(recent.map(({ deviceId }) => deviceId).filter((id) => id !== null))
+  const active = await prisma.litterEvent.groupBy({
+    by: ['deviceId'],
+    where: { type: 'tuya-raw-data', deviceId: { in: recent.flatMap(({ deviceId }) => deviceId ?? []) }, timestamp: { gte: new Date(since - DAY), lte: new Date(now) } }
+  })
+  const deviceIds = active.map(({ deviceId }) => deviceId!)
   const from = Math.max(since, now - 7 * DAY)
-  const onlineTimes = await Promise.all([...deviceIds].map((id) => getOnlineTime(id, from, now)))
+  const onlineTimes = await Promise.all(deviceIds.map((id) => getOnlineTime(id, from, now)))
   if (!onlineTimes.length || Math.min(...onlineTimes) < limit) return null
 
   const hours = Math.floor((now - since) / HOUR)
+  // In any box: a cat that is not recognized could also have gone to another one
   const pets = await prisma.pet.findMany({ select: { id: true } })
   const unknown = await prisma.litterEvent.count({
     where: { type: 'toileted', timestamp: { gt: last.timestamp }, OR: [{ petId: null }, { petId: { notIn: pets.map(({ id }) => id) } }] }
