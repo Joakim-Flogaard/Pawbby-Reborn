@@ -172,6 +172,19 @@
       "flatten": "Grit egaliseren",
       "hardware": "Hardwaremeldingen"
     },
+    "backups": {
+      "description": "Elke nacht wordt naast de database een kopie van alles bewaard. De laatste 7 dagen met een back-up blijven staan.",
+      "daily": "Elke nacht een back-up maken",
+      "create": "Nu back-up maken",
+      "creating": "Back-up maken...",
+      "createFailed": "Back-up maken is mislukt.",
+      "empty": "Er zijn nog geen back-ups.",
+      "restore": "Terugzetten",
+      "restoring": "Terugzetten...",
+      "confirm": "De back-up van {date} terugzetten?\n\nAlles van na dat moment wordt vervangen, ook bezoeken, katten, instellingen, accounts en wachtwoorden. De app maakt eerst een back-up van hoe het nu is.",
+      "restored": "De back-up is teruggezet. De pagina wordt nu opnieuw geladen.",
+      "restoreFailed": "Terugzetten is mislukt. Er is niets veranderd."
+    },
     "api": {
       "description": "Genereer een API-sleutel om Pawbby vanuit externe apps te bedienen.",
       "yourKey": "Je API-sleutel",

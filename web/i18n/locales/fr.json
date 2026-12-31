@@ -172,6 +172,19 @@
       "flatten": "Aplanissement",
       "hardware": "Alertes matérielles"
     },
+    "backups": {
+      "description": "Une copie de toutes les données est enregistrée chaque nuit à côté de la base de données. Les 7 derniers jours avec une sauvegarde sont conservés.",
+      "daily": "Sauvegarder chaque nuit",
+      "create": "Sauvegarder maintenant",
+      "creating": "Sauvegarde...",
+      "createFailed": "Impossible de créer la sauvegarde.",
+      "empty": "Il n'y a pas encore de sauvegarde.",
+      "restore": "Restaurer",
+      "restoring": "Restauration...",
+      "confirm": "Restaurer la sauvegarde du {date} ?\n\nTout ce qui est postérieur est remplacé, y compris les visites, les chats, les paramètres, les comptes et les mots de passe. L'application sauvegarde d'abord l'état actuel.",
+      "restored": "La sauvegarde a été restaurée. La page va se recharger.",
+      "restoreFailed": "Impossible de restaurer la sauvegarde. Rien n'a été modifié."
+    },
     "api": {
       "description": "Générez une clé API pour contrôler Pawbby depuis des applications externes.",
       "yourKey": "Votre clé API",

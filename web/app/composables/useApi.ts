@@ -10,6 +10,7 @@ export interface User {
   webhookUrl?: string
   webhookTextOnly?: boolean
   timezone?: string
+  enableAutomatedBackups?: boolean
   role?: string
   apiKey?: string
   mqttEnabled?: boolean
@@ -18,6 +19,12 @@ export interface User {
   mqttUsername?: string
   mqttPassword?: string
   mqttBaseTopic?: string
+}
+
+export interface Backup {
+  name: string
+  createdAt: string
+  size: number // Bytes
 }
 
 export interface OidcConfig {
@@ -209,6 +216,20 @@ export const useApi = () => {
     return await $fetch('/api/users', { method: 'POST', body: userData })
   }
 
+  const getBackups = async (): Promise<Backup[]> => {
+    const { backups } = await $fetch('/api/backups') as any
+    return backups
+  }
+
+  const createBackup = async (): Promise<Backup[]> => {
+    const { backups } = await $fetch('/api/backups', { method: 'POST', body: {} }) as any
+    return backups
+  }
+
+  const restoreBackup = async (name: string) => {
+    await $fetch('/api/backups/restore', { method: 'POST', body: { name } })
+  }
+
   const getOidcConfig = async (): Promise<OidcConfig | null> => {
     const { config } = await $fetch('/api/oidc/config') as any
     return config
@@ -363,6 +384,9 @@ export const useApi = () => {
     addUser,
     generateApiKey,
     updateUser,
+    getBackups,
+    createBackup,
+    restoreBackup,
     getOidcConfig,
     updateOidcConfig,
     testOidcProvider,

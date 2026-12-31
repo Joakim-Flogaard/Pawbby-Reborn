@@ -172,6 +172,19 @@
       "flatten": "Livella lettiera",
       "hardware": "Avvisi hardware"
     },
+    "backups": {
+      "description": "Ogni notte viene salvata una copia di tutto accanto al database. Vengono conservati gli ultimi 7 giorni con un backup.",
+      "daily": "Esegui il backup ogni notte",
+      "create": "Esegui backup ora",
+      "creating": "Backup in corso...",
+      "createFailed": "Impossibile creare il backup.",
+      "empty": "Non ci sono ancora backup.",
+      "restore": "Ripristina",
+      "restoring": "Ripristino...",
+      "confirm": "Ripristinare il backup del {date}?\n\nTutto ciò che è successivo viene sostituito, compresi visite, gatti, impostazioni, account e password. Prima l'app esegue un backup dello stato attuale.",
+      "restored": "Il backup è stato ripristinato. La pagina verrà ricaricata.",
+      "restoreFailed": "Impossibile ripristinare il backup. Non è stato modificato nulla."
+    },
     "api": {
       "description": "Genera una chiave API per controllare Pawbby da app esterne.",
       "yourKey": "La tua chiave API",
