@@ -79,7 +79,13 @@
     "exportEmpty": "Nessun dato disponibile da esportare.",
     "exportFailed": "Si è verificato un errore durante la preparazione dei dati da esportare.",
     "noEmail": "Nessuna email",
-    "passwordFailed": "Impossibile aggiornare la password"
+    "passwordFailed": "Impossibile aggiornare la password",
+    "healthAlerts": "Avvisi salute",
+    "healthAlertsHint": "Compaiono nella cronologia e vengono inviati al tuo webhook. Lascia vuoto un campo per disattivare quell'avviso. Non sostituiscono il veterinario.",
+    "noVisitHours": "Nessuna visita da (ore)",
+    "visitIncreasePercent": "Più visite del solito (%)",
+    "weightChangePercent": "Variazione di peso in un mese (%)",
+    "saveFailed": "Salvataggio non riuscito. Controlla i valori."
   },
   "settings": {
     "title": "Impostazioni",
@@ -493,6 +499,9 @@
       "lid-replaced": "Il coperchio è stato rimesso sulla lettiera.",
       "bin-removed": "Sicurezza: il cassetto dei rifiuti è stato rimosso.",
       "bin-replaced": "Il cassetto dei rifiuti è stato inserito.",
+      "health-no-visit": "Avviso salute: {name} non usa la lettiera da {hours} ore.",
+      "health-many-visits": "Avviso salute: {name} ha usato la lettiera {count} volte in 24 ore. Di solito sono {usual}.",
+      "health-weight": "Avviso salute: il peso di {name} è cambiato del {percent}% in un mese, da {from} a {weight}.",
       "litter-added": "Aggiunta lettiera nuova: {weight}.",
       "litter-removed": "Lettiera rimossa: {weight}.",
       "bin-normal": "Il livello del cassetto è tornato normale.",
@@ -695,7 +704,8 @@
       "entitySensors": "**Sensori:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Sensori binari:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Pulsanti di azione:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Dispositivi per gatto:** ogni animale viene aggiunto come dispositivo Home Assistant dedicato, con misura del peso (`state_class: measurement`), durata della visita, visite di oggi e data e ora dell'ultimo utilizzo."
+      "entityCats": "**Dispositivi per gatto:** ogni animale viene aggiunto come dispositivo Home Assistant dedicato, con misura del peso (`state_class: measurement`), durata della visita, visite di oggi e data e ora dell'ultimo utilizzo.",
+      "entityHealth": "**Health Alert:** i gatti con gli avvisi salute attivi hanno anche un'entità evento, con i tipi `health-no-visit`, `health-many-visits` e `health-weight`. Il suo attributo `message` (in inglese) può essere usato direttamente in una notifica."
     }
   }
 }

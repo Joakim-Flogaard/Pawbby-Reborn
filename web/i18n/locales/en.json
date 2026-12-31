@@ -79,7 +79,13 @@
     "exportEmpty": "No data available to export.",
     "exportFailed": "An error occurred while preparing the export data.",
     "noEmail": "No email",
-    "passwordFailed": "Failed to update password"
+    "passwordFailed": "Failed to update password",
+    "healthAlerts": "Health alerts",
+    "healthAlertsHint": "Shown on the timeline and sent to your webhook. Leave a field empty to turn that alert off. They do not replace a vet.",
+    "noVisitHours": "No visit for (hours)",
+    "visitIncreasePercent": "More visits than usual (%)",
+    "weightChangePercent": "Weight change in a month (%)",
+    "saveFailed": "Could not save. Check the values."
   },
   "settings": {
     "title": "Settings",
@@ -493,6 +499,9 @@
       "lid-replaced": "The lid was put back on the litter box.",
       "bin-removed": "Safety trigger: The waste collection bin was removed.",
       "bin-replaced": "The waste collection bin was installed.",
+      "health-no-visit": "Health alert: {name} has not used the litter box for {hours} hours.",
+      "health-many-visits": "Health alert: {name} used the litter box {count} times in 24 hours. The usual number is {usual}.",
+      "health-weight": "Health alert: the weight of {name} changed by {percent}% in a month, from {from} to {weight}.",
       "litter-added": "{weight} of fresh litter was added to the box.",
       "litter-removed": "{weight} of litter was removed from the box.",
       "bin-normal": "Waste bin level is back to normal.",
@@ -695,7 +704,8 @@
       "entitySensors": "**Sensors:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Binary Sensors:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Action Buttons:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp."
+      "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp.",
+      "entityHealth": "**Health Alert:** Cats with health alerts turned on also get an event entity, with the event types `health-no-visit`, `health-many-visits` and `health-weight`. Its `message` attribute is ready to use in a notification."
     }
   }
 }

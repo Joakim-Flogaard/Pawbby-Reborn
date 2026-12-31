@@ -79,7 +79,13 @@
     "exportEmpty": "Aucune donnée à exporter.",
     "exportFailed": "Une erreur est survenue lors de la préparation des données à exporter.",
     "noEmail": "Aucun e-mail",
-    "passwordFailed": "Échec de la mise à jour du mot de passe"
+    "passwordFailed": "Échec de la mise à jour du mot de passe",
+    "healthAlerts": "Alertes santé",
+    "healthAlertsHint": "Affichées dans l'historique et envoyées à votre webhook. Laissez un champ vide pour désactiver cette alerte. Elles ne remplacent pas un vétérinaire.",
+    "noVisitHours": "Aucune visite depuis (heures)",
+    "visitIncreasePercent": "Plus de visites que d'habitude (%)",
+    "weightChangePercent": "Variation de poids en un mois (%)",
+    "saveFailed": "Échec de l'enregistrement. Vérifiez les valeurs."
   },
   "settings": {
     "title": "Paramètres",
@@ -493,6 +499,9 @@
       "lid-replaced": "Le couvercle a été remis sur la litière.",
       "bin-removed": "Alerte de sécurité : le bac à déchets a été retiré.",
       "bin-replaced": "Le bac à déchets a été installé.",
+      "health-no-visit": "Alerte santé : {name} n'a pas utilisé la litière depuis {hours} heures.",
+      "health-many-visits": "Alerte santé : {name} a utilisé la litière {count} fois en 24 heures. D'habitude, c'est {usual}.",
+      "health-weight": "Alerte santé : le poids de {name} a changé de {percent} % en un mois, de {from} à {weight}.",
       "litter-added": "Litière neuve ajoutée : {weight}.",
       "litter-removed": "Litière retirée : {weight}.",
       "bin-normal": "Le niveau du bac à déchets est revenu à la normale.",
@@ -695,7 +704,8 @@
       "entitySensors": "**Capteurs :** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Capteurs binaires :** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Boutons d'action :** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Appareils par chat :** chaque animal est ajouté comme un appareil Home Assistant dédié avec mesure du poids (`state_class: measurement`), durée de passage, passages du jour et horodatage de la dernière utilisation."
+      "entityCats": "**Appareils par chat :** chaque animal est ajouté comme un appareil Home Assistant dédié avec mesure du poids (`state_class: measurement`), durée de passage, passages du jour et horodatage de la dernière utilisation.",
+      "entityHealth": "**Health Alert :** les chats dont les alertes santé sont activées ont aussi une entité événement, avec les types `health-no-visit`, `health-many-visits` et `health-weight`. Son attribut `message` (en anglais) peut être utilisé directement dans une notification."
     }
   }
 }

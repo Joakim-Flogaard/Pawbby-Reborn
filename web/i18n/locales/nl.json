@@ -79,7 +79,13 @@
     "exportEmpty": "Geen gegevens om te exporteren.",
     "exportFailed": "Er is een fout opgetreden bij het voorbereiden van de export.",
     "noEmail": "Geen e-mail",
-    "passwordFailed": "Wachtwoord bijwerken mislukt"
+    "passwordFailed": "Wachtwoord bijwerken mislukt",
+    "healthAlerts": "Gezondheidsmeldingen",
+    "healthAlertsHint": "Staan op de tijdlijn en gaan naar je webhook. Laat een veld leeg om die melding uit te zetten. Ze vervangen geen dierenarts.",
+    "noVisitHours": "Geen bezoek gedurende (uren)",
+    "visitIncreasePercent": "Meer bezoeken dan normaal (%)",
+    "weightChangePercent": "Gewichtsverandering in een maand (%)",
+    "saveFailed": "Opslaan is mislukt. Controleer de waarden."
   },
   "settings": {
     "title": "Instellingen",
@@ -493,6 +499,9 @@
       "lid-replaced": "Het deksel is weer op de kattenbak geplaatst.",
       "bin-removed": "Veiligheidsmelding: de opvangbak is verwijderd.",
       "bin-replaced": "De opvangbak is geplaatst.",
+      "health-no-visit": "Gezondheidsmelding: {name} heeft de kattenbak {hours} uur niet gebruikt.",
+      "health-many-visits": "Gezondheidsmelding: {name} heeft de kattenbak {count} keer gebruikt in 24 uur. Normaal is dat {usual}.",
+      "health-weight": "Gezondheidsmelding: het gewicht van {name} is in een maand {percent}% veranderd, van {from} naar {weight}.",
       "litter-added": "Er is {weight} vers grit in de bak gedaan.",
       "litter-removed": "Er is {weight} grit uit de bak gehaald.",
       "bin-normal": "Het niveau van de opvangbak is weer normaal.",
@@ -695,7 +704,8 @@
       "entitySensors": "**Sensoren:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Binaire sensoren:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Actieknoppen:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik."
+      "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik.",
+      "entityHealth": "**Health Alert:** katten waarvoor gezondheidsmeldingen aanstaan krijgen ook een gebeurtenis-entiteit, met de types `health-no-visit`, `health-many-visits` en `health-weight`. Het attribuut `message` (in het Engels) kun je direct in een melding gebruiken."
     }
   }
 }

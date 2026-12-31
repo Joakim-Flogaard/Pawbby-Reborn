@@ -45,6 +45,11 @@ export interface Pet {
   birthDate?: string // YYYY-MM-DD
   weight: number
   imageBase64?: string
+  healthAlerts?: boolean
+  // An empty limit turns that alert off
+  noVisitHours?: number | null | ''
+  visitIncreasePercent?: number | null | ''
+  weightChangePercent?: number | null | ''
 }
 
 export interface DeviceSettings {

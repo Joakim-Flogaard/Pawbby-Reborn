@@ -337,6 +337,7 @@ action:
           <li><RichText :text="$t('apiDocs.mqtt.entityBinary')" code="text-white/80" /></li>
           <li><RichText :text="$t('apiDocs.mqtt.entityButtons')" /></li>
           <li><RichText :text="$t('apiDocs.mqtt.entityCats')" code="text-white/80" /></li>
+          <li><RichText :text="$t('apiDocs.mqtt.entityHealth')" code="text-white/80" /></li>
         </ul>
       </section>
     </div>
