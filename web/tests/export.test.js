@@ -21,6 +21,7 @@ async function startAppWithData(t) {
     `INSERT INTO Device (id, name, deviceId, ipAddress, localKey, tuyaClientId, tuyaClientSecret)
       VALUES ('box', 'private-box', 'private-device', 'private-ip', 'private-local-key', 'private-client', 'private-secret')`,
     `INSERT INTO Pet (id, name, weight, imageBase64) VALUES ('cat', 'private-cat', 4.2, 'private-photo')`,
+    `INSERT INTO VetVisit (id, petId, date, weight, reason, notes) VALUES ('visit', 'cat', '2020-01-01', 4.2, 'private-reason', 'private-notes')`,
     `INSERT INTO LitterEvent (id, petId, weight, type, deviceId, rawData) VALUES ('event', 'cat', 4.2, 'toileted', 'box', '{"dps":{}}')`,
     `INSERT INTO OidcConfig (id, issuer, clientId, clientSecret, dashboardUrl)
       VALUES (1, 'https://private-issuer', 'private-oidc', 'private-oidc-secret', 'https://private-dashboard')`,
@@ -56,6 +57,7 @@ suite('export', { concurrency: true }, () => {
     const db = createClient({ url: `file:${file}` })
     t.after(() => db.close())
     assert.equal((await db.execute('SELECT * FROM User')).rows.length, 2)
+    assert.equal((await db.execute('SELECT * FROM VetVisit')).rows.length, 0)
     const { rows } = await db.execute('SELECT Pet.name, LitterEvent.rawData FROM LitterEvent JOIN Pet ON Pet.id = petId')
     assert.deepEqual({ ...rows[0] }, { name: 'Pet 1', rawData: '{"dps":{}}' })
 

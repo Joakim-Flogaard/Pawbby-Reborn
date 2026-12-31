@@ -1425,7 +1425,7 @@ const currentChartData = computed(() => {
   if (!historyData.value) return null
   return {
     labels: historyData.value.labels.map((day: string) => new Date(day).toLocaleDateString(locale.value, { month: 'short', day: 'numeric', timeZone: 'UTC' })),
-    datasets: (historyData.value.charts[selectedChart.value] || []).map((cat: any) => ({ ...cat, label: cat.label || t('litter.record.unknownCats') }))
+    datasets: (historyData.value.charts[selectedChart.value] || []).map((cat: any) => ({ ...cat, label: cat.isVet ? t('vet.chartLabel', { name: cat.label }) : cat.label || t('litter.record.unknownCats') }))
   }
 })
 

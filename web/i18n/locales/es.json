@@ -87,6 +87,22 @@
     "weightChangePercent": "Cambio de peso en un mes (%)",
     "saveFailed": "No se pudo guardar. Revisa los valores."
   },
+  "vet": {
+    "title": "Visitas al veterinario",
+    "add": "Añadir visita",
+    "date": "Fecha",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Por ejemplo, revisión anual",
+    "notes": "Notas",
+    "empty": "Aún no hay visitas. También puedes añadir visitas anteriores con su fecha.",
+    "vet": "Veterinario",
+    "box": "Arenero",
+    "chartLabel": "{name} (veterinario)",
+    "confirmDelete": "¿Eliminar esta visita al veterinario?",
+    "loadFailed": "No se pudieron cargar las visitas al veterinario.",
+    "saveFailed": "No se pudo guardar la visita.",
+    "deleteFailed": "No se pudo eliminar la visita."
+  },
   "settings": {
     "title": "Ajustes",
     "subtitle": "Configura tus preferencias, notificaciones e integraciones.",

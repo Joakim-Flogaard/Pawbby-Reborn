@@ -262,6 +262,8 @@
               </div>
             </div>
             <input ref="fileInput" type="file" accept="image/*" class="hidden" @change="handleImageUpload" />
+            <button v-if="isEditingPetId" @click="isVetOpen = true"
+              class="mt-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm text-white/90 hover:bg-white/10 transition-colors">{{ $t('vet.title') }}</button>
           </div>
 
           <div>
@@ -306,6 +308,9 @@
         </div>
       </div>
     </div>
+
+    <VetVisits v-if="isVetOpen && isEditingPetId" :pet-id="isEditingPetId" :pet-name="petForm.name || ''"
+      :unit="user?.weightUnit || 'kg'" @close="isVetOpen = false" />
 
     <!-- Export Data Modal -->
     <div v-if="isExportModalOpen"
@@ -549,6 +554,8 @@ const deletePet = async () => {
     isEditPetOpen.value = false
   }
 }
+
+const isVetOpen = ref(false)
 
 // Export Modal
 const isExportModalOpen = ref(false)

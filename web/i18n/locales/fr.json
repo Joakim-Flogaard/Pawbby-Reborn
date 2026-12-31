@@ -87,6 +87,22 @@
     "weightChangePercent": "Variation de poids en un mois (%)",
     "saveFailed": "Échec de l'enregistrement. Vérifiez les valeurs."
   },
+  "vet": {
+    "title": "Visites vétérinaires",
+    "add": "Ajouter",
+    "date": "Date",
+    "reason": "Motif",
+    "reasonPlaceholder": "Par exemple, contrôle annuel",
+    "notes": "Notes",
+    "empty": "Aucune visite pour le moment. Vous pouvez aussi ajouter d'anciennes visites avec leur date.",
+    "vet": "Vétérinaire",
+    "box": "Litière",
+    "chartLabel": "{name} (vétérinaire)",
+    "confirmDelete": "Supprimer cette visite vétérinaire ?",
+    "loadFailed": "Impossible de charger les visites vétérinaires.",
+    "saveFailed": "Impossible d'enregistrer la visite.",
+    "deleteFailed": "Impossible de supprimer la visite."
+  },
   "settings": {
     "title": "Paramètres",
     "subtitle": "Configurez vos préférences d'application, notifications et intégrations.",
