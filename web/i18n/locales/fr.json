@@ -166,6 +166,8 @@
       "url": "URL du webhook",
       "urlPlaceholder": "Collez l'URL Discord, Slack ou ntfy...",
       "textOnlyHint": "Pour ntfy et les autres services qui affichent le message tel qu'il est envoyé. Laissez cette option désactivée pour Discord et Slack.",
+      "language": "Langue des notifications",
+      "languageHint": "Aussi pour les alertes de santé dans Home Assistant",
       "testSuccess": "Notification de test envoyée avec succès !",
       "testFailed": "Échec de l'envoi de la notification de test. Vérifiez l'URL.",
       "textOnly": "Envoyer en texte seul",
@@ -777,5 +779,33 @@
       "entityCats": "**Appareils par chat :** chaque animal est ajouté comme un appareil Home Assistant dédié avec mesure du poids (`state_class: measurement`), durée de passage, passages du jour et horodatage de la dernière utilisation.",
       "entityHealth": "**Health Alert :** les chats dont les alertes santé sont activées ont aussi une entité événement, avec les types `health-no-visit`, `health-many-visits` et `health-weight`. Son attribut `message` (en anglais) peut être utilisé directement dans une notification."
     }
+  },
+  "push": {
+    "unknownCat": "Un chat inconnu",
+    "visit": "🐈 **{name}** vient d'utiliser le bac !\n- **Poids** : {weight}\n- **Durée** : {duration}",
+    "cleanCompleted": "✨ Nettoyage terminé avec succès.",
+    "autoClean": "🧹 Nettoyage automatique démarré.",
+    "manualClean": "🧹 Nettoyage manuel démarré.",
+    "flatten": "🔄 Nivellement de la litière.",
+    "empty": "🗑️ Vidage du bac à litière.",
+    "lidRemoved": "⚠️ Le couvercle du bac a été retiré !",
+    "binRemoved": "⚠️ Le bac à déchets a été retiré !",
+    "binFull": "🗑️ Le bac à déchets est plein et doit être vidé.",
+    "binNormal": "✅ Le bac à déchets n'est plus plein.",
+    "litterLow": "⚠️ Il reste peu de litière. Veuillez en rajouter.",
+    "litterSufficient": "✅ Le niveau de litière est suffisant.",
+    "drumRemoved": "⚠️ Le tambour du bac a été retiré !",
+    "offline": "📡 **{name}** est hors ligne. Les visites et les alertes sont perdues jusqu'à son retour.",
+    "online": "✅ **{name}** est de nouveau en ligne.",
+    "podLastDay": "🌸 La capsule désodorisante de **{name}** sera épuisée dans 1 jour.",
+    "podLow": "🌸 La capsule désodorisante de **{name}** sera épuisée dans {days} jours.",
+    "podEmpty": "🌸 La capsule désodorisante de **{name}** est épuisée. Remplacez-la et réinitialisez son compteur.",
+    "deepClean": "🧽 **{name}** a servi {count} fois depuis le dernier grand nettoyage. Il est temps de le laver.",
+    "noVisit": "🚨 **{name}** n'a pas utilisé le bac depuis {hours} heures.",
+    "noVisitUnknown": "Depuis, des chats inconnus l'ont utilisé ({count}×) : il peut s'agir de {name}.",
+    "manyVisits": "🚨 **{name}** a utilisé le bac {count} fois en 24 heures. Le nombre habituel est {usual}.",
+    "weightLost": "🚨 **{name}** a perdu {percent}% en un mois : de {from} à {weight}.",
+    "weightGained": "🚨 **{name}** a pris {percent}% en un mois : de {from} à {weight}.",
+    "test": "✅ **PAWBBY Reborn** : les notifications push sont bien configurées !"
   }
 }

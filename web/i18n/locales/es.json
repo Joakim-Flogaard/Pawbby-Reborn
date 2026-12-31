@@ -166,6 +166,8 @@
       "url": "URL del webhook",
       "urlPlaceholder": "Pega la URL de Discord, Slack o ntfy...",
       "textOnlyHint": "Para ntfy y otros servicios que muestran el mensaje tal como se envía. Déjalo desactivado para Discord y Slack.",
+      "language": "Idioma de las notificaciones",
+      "languageHint": "También para las alertas de salud en Home Assistant",
       "testSuccess": "¡Notificación de prueba enviada con éxito!",
       "testFailed": "No se pudo enviar la notificación de prueba. Comprueba la URL.",
       "textOnly": "Enviar solo como texto",
@@ -777,5 +779,33 @@
       "entityCats": "**Dispositivos por gato:** Cada mascota se añade como un dispositivo propio de Home Assistant con medición de peso (`state_class: measurement`), duración de la visita, visitas de hoy y hora del último uso.",
       "entityHealth": "**Health Alert:** Los gatos con las alertas de salud activadas también tienen una entidad de evento, con los tipos `health-no-visit`, `health-many-visits` y `health-weight`. Su atributo `message` (en inglés) se puede usar directamente en una notificación."
     }
+  },
+  "push": {
+    "unknownCat": "Un gato desconocido",
+    "visit": "🐈 ¡**{name}** acaba de usar el arenero!\n- **Peso**: {weight}\n- **Duración**: {duration}",
+    "cleanCompleted": "✨ La limpieza ha terminado correctamente.",
+    "autoClean": "🧹 Ha empezado la limpieza automática.",
+    "manualClean": "🧹 Ha empezado la limpieza manual.",
+    "flatten": "🔄 Nivelando la arena.",
+    "empty": "🗑️ Vaciando el arenero.",
+    "lidRemoved": "⚠️ ¡Se ha quitado la tapa del arenero!",
+    "binRemoved": "⚠️ ¡Se ha quitado el depósito de residuos del arenero!",
+    "binFull": "🗑️ El depósito de residuos está lleno y hay que vaciarlo.",
+    "binNormal": "✅ El depósito de residuos ya no está lleno.",
+    "litterLow": "⚠️ Queda poca arena. Rellena el arenero.",
+    "litterSufficient": "✅ Hay suficiente arena.",
+    "drumRemoved": "⚠️ ¡Se ha quitado el tambor del arenero!",
+    "offline": "📡 **{name}** está sin conexión. Hasta que vuelva se perderán visitas y avisos.",
+    "online": "✅ **{name}** vuelve a estar en línea.",
+    "podLastDay": "🌸 La cápsula desodorante de **{name}** se agota en 1 día.",
+    "podLow": "🌸 La cápsula desodorante de **{name}** se agota en {days} días.",
+    "podEmpty": "🌸 La cápsula desodorante de **{name}** está agotada. Cámbiala y reinicia su contador.",
+    "deepClean": "🧽 **{name}** se ha usado {count} veces desde la última limpieza a fondo. Es hora de lavarlo.",
+    "noVisit": "🚨 **{name}** no ha usado el arenero en {hours} horas.",
+    "noVisitUnknown": "Desde entonces lo han usado gatos desconocidos ({count}×), que podrían ser {name}.",
+    "manyVisits": "🚨 **{name}** ha usado el arenero {count} veces en 24 horas. Lo habitual es {usual}.",
+    "weightLost": "🚨 **{name}** ha perdido un {percent}% en un mes: de {from} a {weight}.",
+    "weightGained": "🚨 **{name}** ha ganado un {percent}% en un mes: de {from} a {weight}.",
+    "test": "✅ **PAWBBY Reborn**: ¡Las notificaciones push están bien configuradas!"
   }
 }
