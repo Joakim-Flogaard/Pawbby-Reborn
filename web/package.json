@@ -1,8 +1,9 @@
 {
   "name": "web",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "type": "module",
   "private": true,
+  "repository": "https://github.com/Joakim-Flogaard/Pawbby-Reborn",
   "scripts": {
     "build": "prisma generate && nuxt build",
     "dev": "nuxt dev",

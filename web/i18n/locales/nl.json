@@ -155,6 +155,7 @@
     "checking": "Controleren...",
     "updateAvailable": "Update beschikbaar!",
     "upToDate": "Up-to-date",
+    "updateCheckFailed": "Controle mislukt",
     "exportDatabase": "Database exporteren",
     "exportDatabaseText": "Dit downloadt een veilige, geanonimiseerde kopie van je database. Alle wifi-wachtwoorden, Tuya-sleutels, IP-adressen en namen zijn permanent gewist.",
     "updatingText": "Pawbby Reborn wordt bijgewerkt. Dit duurt meestal 1-2 minuten. De pagina wordt automatisch vernieuwd als het klaar is.",
@@ -227,7 +228,7 @@
     "cleared": "Cache gewist. De app wordt nu herladen.",
     "exportDatabaseShare": "Kom na het downloaden naar onze [Discord-server](https://discord.gg/Tw43AKZkge) en sleep het bestand naar het kanaal **#database-dump** om ons te helpen nieuwe functies te vinden!",
     "updating": "Bijwerken...",
-    "updateManual": "Er is een nieuwe versie van het dashboard beschikbaar! Automatische updates zijn in jouw omgeving echter uitgeschakeld. Voer de upgradecommando's handmatig uit."
+    "updateManual": "Er is een nieuwe versie van het dashboard beschikbaar! Deze kan niet vanaf hier worden geïnstalleerd. Werk het dashboard bij op de manier waarop je het hebt geïnstalleerd, bijvoorbeeld met Docker of in Home Assistant."
   },
   "users": {
     "title": "Gebruikersbeheer",

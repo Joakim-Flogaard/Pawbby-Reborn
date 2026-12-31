@@ -144,7 +144,7 @@
 
     <!-- GitHub Link Card -->
     <div class="pt-4">
-      <a href="https://github.com/Joakim-Flogaard/Pawbby-Reborn/" target="_blank"
+      <a :href="REPOSITORY_URL" target="_blank"
         class="bg-gradient-to-r from-[#24292e] to-pawbby-card/80 rounded-2xl h-20 flex items-center justify-between px-6 cursor-pointer border border-white/5 hover:border-white/20 transition-colors">
         <div class="flex items-center space-x-4">
           <div class="text-white">
