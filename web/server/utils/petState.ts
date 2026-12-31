@@ -1,3 +1,4 @@
+import { getStartOfToday, getUserTimeZone } from './localDay'
 import prisma from './prisma'
 
 export interface PetLiveState {
@@ -21,8 +22,7 @@ export interface PetLiveState {
 export async function computePetStates(): Promise<PetLiveState[]> {
   const pets = await prisma.pet.findMany()
 
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const today = getStartOfToday(await getUserTimeZone())
 
   const result: PetLiveState[] = []
   for (const pet of pets) {

@@ -79,7 +79,51 @@
     "exportEmpty": "Nessun dato disponibile da esportare.",
     "exportFailed": "Si è verificato un errore durante la preparazione dei dati da esportare.",
     "noEmail": "Nessuna email",
-    "passwordFailed": "Impossibile aggiornare la password"
+    "passwordFailed": "Impossibile aggiornare la password",
+    "healthAlerts": "Avvisi salute",
+    "healthAlertsHint": "Compaiono nella cronologia e vengono inviati al tuo webhook. Lascia vuoto un campo per disattivare quell'avviso. Non sostituiscono il veterinario.",
+    "noVisitHours": "Nessuna visita da (ore)",
+    "visitIncreasePercent": "Più visite del solito (%)",
+    "weightChangePercent": "Variazione di peso in un mese (%)",
+    "saveFailed": "Salvataggio non riuscito. Controlla i valori."
+  },
+  "vet": {
+    "title": "Visite veterinarie",
+    "add": "Aggiungi visita",
+    "date": "Data",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Ad esempio, controllo annuale",
+    "notes": "Note",
+    "empty": "Ancora nessuna visita. Puoi aggiungere anche visite passate con la loro data.",
+    "vet": "Veterinario",
+    "box": "Lettiera",
+    "chartLabel": "{name} (veterinario)",
+    "confirmDelete": "Eliminare questa visita veterinaria?",
+    "loadFailed": "Impossibile caricare le visite veterinarie.",
+    "saveFailed": "Impossibile salvare la visita.",
+    "deleteFailed": "Impossibile eliminare la visita."
+  },
+  "vetReport": {
+    "open": "Rapporto per il veterinario",
+    "print": "Stampa o salva come PDF",
+    "period": "Periodo",
+    "months": "{n} mesi",
+    "born": "Data di nascita: {date}",
+    "litterBox": "Visite alla lettiera",
+    "noVisits": "In questo periodo non sono state registrate visite di questo gatto.",
+    "week": "Settimana dal",
+    "month": "Mese",
+    "total": "Intero periodo",
+    "visits": "Visite",
+    "perDay": "Al giorno",
+    "weight": "Peso",
+    "duration": "Durata",
+    "explanation": "Peso e durata sono medie misurate dalla lettiera. I gatti vengono riconosciuti dal peso, quindi una visita può mancare o appartenere a un altro gatto. I giorni senza visite non contano nel numero al giorno, perché la lettiera poteva essere spenta.",
+    "alerts": "Avvisi sulla salute",
+    "noAlerts": "Nessun avviso in questo periodo.",
+    "vetVisits": "Tutte le visite dal veterinario",
+    "noVetVisits": "Non sono state aggiunte visite dal veterinario.",
+    "loadFailed": "Impossibile caricare il rapporto."
   },
   "settings": {
     "title": "Impostazioni",
@@ -122,6 +166,8 @@
       "url": "URL del webhook",
       "urlPlaceholder": "Incolla l'URL di Discord, Slack o ntfy...",
       "textOnlyHint": "Per ntfy e altri servizi che mostrano il messaggio così com'è inviato. Lascia disattivato per Discord e Slack.",
+      "language": "Lingua delle notifiche",
+      "languageHint": "Anche per gli avvisi sulla salute in Home Assistant",
       "testSuccess": "Notifica di prova inviata con successo!",
       "testFailed": "Impossibile inviare la notifica di prova. Controlla l'URL.",
       "textOnly": "Invia solo testo",
@@ -149,6 +195,20 @@
       "empty": "Svuota cassetto",
       "flatten": "Livella lettiera",
       "hardware": "Avvisi hardware"
+    },
+    "backups": {
+      "description": "Ogni notte viene salvata una copia di tutto accanto al database. Vengono conservati gli ultimi 7 giorni con un backup.",
+      "daily": "Esegui il backup ogni notte",
+      "create": "Esegui backup ora",
+      "creating": "Backup in corso...",
+      "createFailed": "Impossibile creare il backup.",
+      "empty": "Non ci sono ancora backup.",
+      "downloadHint": "Conserva anche un download su un altro dispositivo: questi backup vanno persi se il disco si guasta. Tienilo privato, perché contiene le chiavi e le impostazioni di questa app.",
+      "restore": "Ripristina",
+      "restoring": "Ripristino...",
+      "confirm": "Ripristinare il backup del {date}?\n\nTutto ciò che è successivo viene sostituito, compresi visite, gatti, impostazioni, account e password. Prima l'app esegue un backup dello stato attuale.",
+      "restored": "Il backup è stato ripristinato. La pagina verrà ricaricata.",
+      "restoreFailed": "Impossibile ripristinare il backup. Non è stato modificato nulla."
     },
     "api": {
       "description": "Genera una chiave API per controllare Pawbby da app esterne.",
@@ -317,7 +377,7 @@
     },
     "record": {
       "title": "Registro dettagliato",
-      "pawIdHint": "PawID riconosce i gatti in base al loro peso. Aggiornalo tempestivamente se il peso del tuo gatto cambia.",
+      "pawIdHint": "PawID riconosce ogni gatto dal peso delle ultime visite. Un gatto nuovo viene riconosciuto dal peso nel suo profilo. Se una visita non ha un gatto, assegnalo qui sotto così PawID impara.",
       "unknownCats": "Gatti sconosciuti",
       "assign": "Assegna",
       "empty": "Nessuna registrazione trovata.",
@@ -331,7 +391,8 @@
       "avgWeight": "Peso medio ({unit})",
       "avgDuration": "Durata media (secondi)",
       "estWaste": "Rifiuti stimati (g)",
-      "empty": "Nessun dato storico disponibile."
+      "empty": "Nessun dato storico disponibile.",
+      "days": "{n} giorni"
     },
     "settings": {
       "title": "Impostazioni lettiera",
@@ -461,6 +522,15 @@
       "confirmReset": "Azzerare il contatore della capsula deodorante sulla lettiera? Fallo dopo aver inserito una nuova capsula.",
       "lastReset": "Ultimo azzeramento: {date}"
     },
+    "deepClean": {
+      "title": "Promemoria pulizia a fondo",
+      "description": "Cambia tutta la lettiera e lava la cassetta dopo un certo numero di visite",
+      "visits": "{n} visite",
+      "progress": "{count} visite su {total} dal {date}",
+      "done": "Segna come pulita",
+      "confirm": "Hai lavato la lettiera? Le visite verranno contate di nuovo da zero.",
+      "saveFailed": "Impossibile salvare il promemoria."
+    },
     "confirm": {
       "safetyTitle": "Avviso di sicurezza",
       "safetyText": "**Non avviare mai un ciclo manuale se un gatto è dentro o vicino alla lettiera.**\n\nProcedendo, ti assumi la piena responsabilità di verificare che la macchina sia libera e sicura da azionare.",
@@ -477,6 +547,10 @@
       "toileted": "{name} ha usato la lettiera (peso: {weight}, durata: {seconds}s)",
       "quick-visit": "{name} ha fatto una visita senza usare la lettiera (peso: {weight}, durata: {seconds}s)",
       "reset-deodorizer": "Capsula deodorante azzerata per {days} giorni.",
+      "deodorizer-low": "La capsula deodorante è quasi esaurita. Tieni pronta una nuova.",
+      "deodorizer-empty": "La capsula deodorante è esaurita. Sostituiscila e azzera il contatore.",
+      "deep-clean-due": "La lettiera è stata usata {count} volte dall'ultima pulizia a fondo. È ora di lavarla.",
+      "deep-cleaned": "La lettiera è stata pulita a fondo.",
       "settings-changed": "Impostazione del dispositivo modificata tramite Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (modifica tramite Pawbby Reborn)",
       "podCounterReset": "Contatore della capsula deodorante azzerato sul dispositivo (tramite Pawbby Reborn).",
@@ -493,6 +567,9 @@
       "lid-replaced": "Il coperchio è stato rimesso sulla lettiera.",
       "bin-removed": "Sicurezza: il cassetto dei rifiuti è stato rimosso.",
       "bin-replaced": "Il cassetto dei rifiuti è stato inserito.",
+      "health-no-visit": "Avviso salute: {name} non usa la lettiera da {hours} ore.",
+      "health-many-visits": "Avviso salute: {name} ha usato la lettiera {count} volte in 24 ore. Di solito sono {usual}.",
+      "health-weight": "Avviso salute: il peso di {name} è cambiato del {percent}% in un mese, da {from} a {weight}.",
       "litter-added": "Aggiunta lettiera nuova: {weight}.",
       "litter-removed": "Lettiera rimossa: {weight}.",
       "bin-normal": "Il livello del cassetto è tornato normale.",
@@ -500,7 +577,9 @@
       "litter-low": "Avviso sensore: la lettiera è quasi esaurita. Aggiungine altra.",
       "litter-sufficient": "Il livello della lettiera è di nuovo sufficiente.",
       "drum-removed": "Sicurezza: il tamburo è stato rimosso dalla lettiera.",
-      "drum-installed": "Il tamburo è stato reinstallato."
+      "drum-installed": "Il tamburo è stato reinstallato.",
+      "device-offline": "La lettiera è offline. Visite e avvisi non vengono registrati finché non torna online.",
+      "device-online": "La lettiera è di nuovo online."
     }
   },
   "oidc": {
@@ -673,11 +752,13 @@
       "cleanCompleted": "`clean-completed` — Ciclo di pulizia completato con successo",
       "flatten": "`flatten` / `auto-flatten` — Lettiera livellata",
       "empty": "`empty` — Ciclo di svuotamento del tamburo",
+      "deodorizer": "`deodorizer-low` / `deodorizer-empty` — Alla capsula deodorante restano 3 giorni / è esaurita",
       "binFull": "`bin-full` / `bin-normal` — Cassetto pieno / svuotato",
       "binRemoved": "`bin-removed` / `bin-replaced` — Cassetto dei rifiuti estratto / reinserito",
       "lid": "`lid-removed` / `lid-replaced` — Coperchio superiore rimosso / rimontato",
       "drum": "`drum-removed` / `drum-installed` — Tamburo principale rimosso / installato",
       "litter": "`litter-low` / `litter-sufficient` — Avviso lettiera scarsa / livello normale",
+      "connection": "`device-offline` / `device-online` — Lettiera disconnessa / riconnessa",
       "automation": "Esempio di automazione Home Assistant (notifica immediata delle visite)",
       "topics": "Riferimento dei topic MQTT",
       "eventStream": "Flusso eventi in tempo reale:",
@@ -695,7 +776,36 @@
       "entitySensors": "**Sensori:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Sensori binari:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Pulsanti di azione:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Dispositivi per gatto:** ogni animale viene aggiunto come dispositivo Home Assistant dedicato, con misura del peso (`state_class: measurement`), durata della visita, visite di oggi e data e ora dell'ultimo utilizzo."
+      "entityCats": "**Dispositivi per gatto:** ogni animale viene aggiunto come dispositivo Home Assistant dedicato, con misura del peso (`state_class: measurement`), durata della visita, visite di oggi e data e ora dell'ultimo utilizzo.",
+      "entityHealth": "**Health Alert:** i gatti con gli avvisi salute attivi hanno anche un'entità evento, con i tipi `health-no-visit`, `health-many-visits` e `health-weight`. Il suo attributo `message` (in inglese) può essere usato direttamente in una notifica."
     }
+  },
+  "push": {
+    "unknownCat": "Un gatto sconosciuto",
+    "visit": "🐈 **{name}** ha appena usato la lettiera!\n- **Peso**: {weight}\n- **Durata**: {duration}",
+    "cleanCompleted": "✨ Pulizia completata.",
+    "autoClean": "🧹 Pulizia automatica avviata.",
+    "manualClean": "🧹 Pulizia manuale avviata.",
+    "flatten": "🔄 Livellamento della lettiera.",
+    "empty": "🗑️ Svuotamento della lettiera.",
+    "lidRemoved": "⚠️ Il coperchio della lettiera è stato rimosso!",
+    "binRemoved": "⚠️ Il contenitore dei rifiuti è stato rimosso dalla lettiera!",
+    "binFull": "🗑️ Il contenitore dei rifiuti è pieno e va svuotato.",
+    "binNormal": "✅ Il contenitore dei rifiuti non è più pieno.",
+    "litterLow": "⚠️ La sabbia sta finendo. Riempi la lettiera.",
+    "litterSufficient": "✅ Il livello di sabbia è sufficiente.",
+    "drumRemoved": "⚠️ Il tamburo della lettiera è stato rimosso!",
+    "offline": "📡 **{name}** è offline. Finché non torna, visite e avvisi vanno persi.",
+    "online": "✅ **{name}** è di nuovo online.",
+    "podLastDay": "🌸 La capsula deodorante di **{name}** si esaurisce tra 1 giorno.",
+    "podLow": "🌸 La capsula deodorante di **{name}** si esaurisce tra {days} giorni.",
+    "podEmpty": "🌸 La capsula deodorante di **{name}** è esaurita. Sostituiscila e azzera il contatore.",
+    "deepClean": "🧽 **{name}** è stata usata {count} volte dall'ultima pulizia a fondo. È ora di lavarla.",
+    "noVisit": "🚨 **{name}** non usa la lettiera da {hours} ore.",
+    "noVisitUnknown": "Da allora l'hanno usata gatti sconosciuti ({count}×): potrebbe trattarsi di {name}.",
+    "manyVisits": "🚨 **{name}** ha usato la lettiera {count} volte in 24 ore. Il numero abituale è {usual}.",
+    "weightLost": "🚨 **{name}** ha perso il {percent}% in un mese: da {from} a {weight}.",
+    "weightGained": "🚨 **{name}** ha preso il {percent}% in un mese: da {from} a {weight}.",
+    "test": "✅ **PAWBBY Reborn**: le notifiche push sono configurate correttamente!"
   }
 }

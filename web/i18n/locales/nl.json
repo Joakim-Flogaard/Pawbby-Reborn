@@ -79,7 +79,51 @@
     "exportEmpty": "Geen gegevens om te exporteren.",
     "exportFailed": "Er is een fout opgetreden bij het voorbereiden van de export.",
     "noEmail": "Geen e-mail",
-    "passwordFailed": "Wachtwoord bijwerken mislukt"
+    "passwordFailed": "Wachtwoord bijwerken mislukt",
+    "healthAlerts": "Gezondheidsmeldingen",
+    "healthAlertsHint": "Staan op de tijdlijn en gaan naar je webhook. Laat een veld leeg om die melding uit te zetten. Ze vervangen geen dierenarts.",
+    "noVisitHours": "Geen bezoek gedurende (uren)",
+    "visitIncreasePercent": "Meer bezoeken dan normaal (%)",
+    "weightChangePercent": "Gewichtsverandering in een maand (%)",
+    "saveFailed": "Opslaan is mislukt. Controleer de waarden."
+  },
+  "vet": {
+    "title": "Dierenartsbezoeken",
+    "add": "Toevoegen",
+    "date": "Datum",
+    "reason": "Reden",
+    "reasonPlaceholder": "Bijvoorbeeld jaarlijkse controle",
+    "notes": "Notities",
+    "empty": "Nog geen bezoeken. Je kunt ook eerdere bezoeken toevoegen, met hun eigen datum.",
+    "vet": "Dierenarts",
+    "box": "Kattenbak",
+    "chartLabel": "{name} (dierenarts)",
+    "confirmDelete": "Dit dierenartsbezoek verwijderen?",
+    "loadFailed": "De dierenartsbezoeken konden niet worden geladen.",
+    "saveFailed": "Het bezoek kon niet worden opgeslagen.",
+    "deleteFailed": "Het bezoek kon niet worden verwijderd."
+  },
+  "vetReport": {
+    "open": "Rapport voor de dierenarts",
+    "print": "Afdrukken of opslaan als pdf",
+    "period": "Periode",
+    "months": "{n} maanden",
+    "born": "Geboren op {date}",
+    "litterBox": "Bezoeken aan de kattenbak",
+    "noVisits": "In deze periode zijn geen bezoeken van deze kat vastgelegd.",
+    "week": "Week vanaf",
+    "month": "Maand",
+    "total": "Hele periode",
+    "visits": "Bezoeken",
+    "perDay": "Per dag",
+    "weight": "Gewicht",
+    "duration": "Duur",
+    "explanation": "Gewicht en duur zijn gemiddelden, gemeten door de kattenbak. Katten worden herkend aan hun gewicht, dus een bezoek kan ontbreken of van een andere kat zijn. Dagen zonder bezoek tellen niet mee voor het aantal per dag, omdat de kattenbak uit kan hebben gestaan.",
+    "alerts": "Gezondheidsmeldingen",
+    "noAlerts": "Er waren geen meldingen in deze periode.",
+    "vetVisits": "Alle bezoeken aan de dierenarts",
+    "noVetVisits": "Er zijn geen bezoeken aan de dierenarts toegevoegd.",
+    "loadFailed": "Het rapport kon niet worden geladen."
   },
   "settings": {
     "title": "Instellingen",
@@ -122,6 +166,8 @@
       "url": "Webhook-URL",
       "urlPlaceholder": "Plak Discord-, Slack- of ntfy-URL...",
       "textOnlyHint": "Voor ntfy en andere diensten die het bericht tonen zoals het is verzonden. Laat dit uit voor Discord en Slack.",
+      "language": "Taal van meldingen",
+      "languageHint": "Ook voor de gezondheidsmeldingen in Home Assistant",
       "testSuccess": "Testmelding verzonden!",
       "testFailed": "Testmelding verzenden mislukt. Controleer de URL.",
       "textOnly": "Alleen als tekst verzenden",
@@ -149,6 +195,20 @@
       "empty": "Bak legen",
       "flatten": "Grit egaliseren",
       "hardware": "Hardwaremeldingen"
+    },
+    "backups": {
+      "description": "Elke nacht wordt naast de database een kopie van alles bewaard. De laatste 7 dagen met een back-up blijven staan.",
+      "daily": "Elke nacht een back-up maken",
+      "create": "Nu back-up maken",
+      "creating": "Back-up maken...",
+      "createFailed": "Back-up maken is mislukt.",
+      "empty": "Er zijn nog geen back-ups.",
+      "downloadHint": "Bewaar ook een download op een ander apparaat: deze back-ups gaan verloren als de schijf stukgaat. Houd die privé, want er staan de sleutels en instellingen van deze app in.",
+      "restore": "Terugzetten",
+      "restoring": "Terugzetten...",
+      "confirm": "De back-up van {date} terugzetten?\n\nAlles van na dat moment wordt vervangen, ook bezoeken, katten, instellingen, accounts en wachtwoorden. De app maakt eerst een back-up van hoe het nu is.",
+      "restored": "De back-up is teruggezet. De pagina wordt nu opnieuw geladen.",
+      "restoreFailed": "Terugzetten is mislukt. Er is niets veranderd."
     },
     "api": {
       "description": "Genereer een API-sleutel om Pawbby vanuit externe apps te bedienen.",
@@ -317,7 +377,7 @@
     },
     "record": {
       "title": "Gedetailleerd rapport",
-      "pawIdHint": "PawID herkent katten op basis van gewicht, werk dit direct bij als het gewicht van je kat verandert.",
+      "pawIdHint": "PawID herkent elke kat aan het gewicht bij de laatste bezoeken. Een nieuwe kat wordt herkend aan het gewicht in het profiel. Staat er bij een bezoek geen kat, wijs die dan hieronder toe zodat PawID ervan leert.",
       "unknownCats": "Onbekende katten",
       "assign": "Toewijzen",
       "empty": "Geen registraties gevonden.",
@@ -331,7 +391,8 @@
       "avgWeight": "Gemiddeld gewicht ({unit})",
       "avgDuration": "Gemiddelde tijdsduur (seconden)",
       "estWaste": "Geschatte hoeveelheid afval (g)",
-      "empty": "Geen historische gegevens beschikbaar."
+      "empty": "Geen historische gegevens beschikbaar.",
+      "days": "{n} dagen"
     },
     "settings": {
       "title": "Kattenbak instellingen",
@@ -461,6 +522,15 @@
       "confirmReset": "De teller van de geurcapsule op de kattenbak resetten? Doe dit na het plaatsen van een nieuwe capsule.",
       "lastReset": "Laatst gereset: {date}"
     },
+    "deepClean": {
+      "title": "Herinnering grote schoonmaak",
+      "description": "Ververs na een aantal bezoeken al het grit en was de bak",
+      "visits": "{n} bezoeken",
+      "progress": "{count} van {total} bezoeken sinds {date}",
+      "done": "Schoongemaakt",
+      "confirm": "Heb je de kattenbak gewassen? De bezoeken worden dan weer vanaf nul geteld.",
+      "saveFailed": "De herinnering kon niet worden opgeslagen."
+    },
     "confirm": {
       "safetyTitle": "Veiligheidswaarschuwing",
       "safetyText": "**Start nooit een handmatige cyclus als er een kat in of bij de kattenbak is.**\n\nAls je doorgaat, ben je er zelf volledig verantwoordelijk voor dat de machine vrij is en veilig kan draaien.",
@@ -477,6 +547,10 @@
       "toileted": "{name} heeft de kattenbak gebruikt (gewicht: {weight}, duur: {seconds}s)",
       "quick-visit": "{name} kwam langs maar gebruikte de bak niet (gewicht: {weight}, duur: {seconds}s)",
       "reset-deodorizer": "Geurcapsule gereset voor {days} dagen.",
+      "deodorizer-low": "De geurcapsule is bijna op. Leg een nieuwe klaar.",
+      "deodorizer-empty": "De geurcapsule is op. Vervang hem en reset de teller.",
+      "deep-clean-due": "De kattenbak is {count} keer gebruikt sinds de laatste grote schoonmaak. Tijd om hem te wassen.",
+      "deep-cleaned": "De kattenbak is grondig schoongemaakt.",
       "settings-changed": "Apparaatinstelling gewijzigd via Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (gewijzigd via Pawbby Reborn)",
       "podCounterReset": "Teller van de geurcapsule gereset op het apparaat (via Pawbby Reborn).",
@@ -493,6 +567,9 @@
       "lid-replaced": "Het deksel is weer op de kattenbak geplaatst.",
       "bin-removed": "Veiligheidsmelding: de opvangbak is verwijderd.",
       "bin-replaced": "De opvangbak is geplaatst.",
+      "health-no-visit": "Gezondheidsmelding: {name} heeft de kattenbak {hours} uur niet gebruikt.",
+      "health-many-visits": "Gezondheidsmelding: {name} heeft de kattenbak {count} keer gebruikt in 24 uur. Normaal is dat {usual}.",
+      "health-weight": "Gezondheidsmelding: het gewicht van {name} is in een maand {percent}% veranderd, van {from} naar {weight}.",
       "litter-added": "Er is {weight} vers grit in de bak gedaan.",
       "litter-removed": "Er is {weight} grit uit de bak gehaald.",
       "bin-normal": "Het niveau van de opvangbak is weer normaal.",
@@ -500,7 +577,9 @@
       "litter-low": "Sensormelding: het grit is bijna op. Bijvullen nodig.",
       "litter-sufficient": "Er is weer voldoende grit.",
       "drum-removed": "Veiligheidsmelding: de trommel is uit de kattenbak gehaald.",
-      "drum-installed": "De trommel is teruggeplaatst."
+      "drum-installed": "De trommel is teruggeplaatst.",
+      "device-offline": "De kattenbak is offline. Bezoeken en meldingen worden gemist tot hij terug is.",
+      "device-online": "De kattenbak is weer online."
     }
   },
   "oidc": {
@@ -673,11 +752,13 @@
       "cleanCompleted": "`clean-completed` — Reinigingscyclus voltooid",
       "flatten": "`flatten` / `auto-flatten` — Grit geëgaliseerd",
       "empty": "`empty` — Cyclus om de trommel te legen",
+      "deodorizer": "`deodorizer-low` / `deodorizer-empty` — Geurcapsule gaat nog 3 dagen mee / is op",
       "binFull": "`bin-full` / `bin-normal` — Opvangbak vol / geleegd",
       "binRemoved": "`bin-removed` / `bin-replaced` — Opvanglade uitgenomen / teruggeplaatst",
       "lid": "`lid-removed` / `lid-replaced` — Deksel verwijderd / teruggeplaatst",
       "drum": "`drum-removed` / `drum-installed` — Trommel verwijderd / geplaatst",
       "litter": "`litter-low` / `litter-sufficient` — Waarschuwing gritniveau / normaal",
+      "connection": "`device-offline` / `device-online` — Verbinding met kattenbak verbroken / hersteld",
       "automation": "Voorbeeld van een Home Assistant-automatisering (directe bezoekmelding)",
       "topics": "Overzicht van MQTT-topics",
       "eventStream": "Live gebeurtenisstroom:",
@@ -695,7 +776,36 @@
       "entitySensors": "**Sensoren:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Binaire sensoren:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Actieknoppen:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik."
+      "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik.",
+      "entityHealth": "**Health Alert:** katten waarvoor gezondheidsmeldingen aanstaan krijgen ook een gebeurtenis-entiteit, met de types `health-no-visit`, `health-many-visits` en `health-weight`. Het attribuut `message` (in het Engels) kun je direct in een melding gebruiken."
     }
+  },
+  "push": {
+    "unknownCat": "Een onbekende kat",
+    "visit": "🐈 **{name}** heeft net de kattenbak gebruikt!\n- **Gewicht**: {weight}\n- **Duur**: {duration}",
+    "cleanCompleted": "✨ Schoonmaakbeurt voltooid.",
+    "autoClean": "🧹 Automatische schoonmaakbeurt gestart.",
+    "manualClean": "🧹 Handmatige schoonmaakbeurt gestart.",
+    "flatten": "🔄 Het grit wordt gladgestreken.",
+    "empty": "🗑️ De kattenbak wordt geleegd.",
+    "lidRemoved": "⚠️ Het deksel is van de kattenbak gehaald!",
+    "binRemoved": "⚠️ De afvalbak is uit de kattenbak gehaald!",
+    "binFull": "🗑️ De afvalbak is vol en moet worden geleegd.",
+    "binNormal": "✅ De afvalbak is niet meer vol.",
+    "litterLow": "⚠️ Er is weinig grit over. Vul de kattenbak bij.",
+    "litterSufficient": "✅ Er is weer genoeg grit.",
+    "drumRemoved": "⚠️ De trommel is uit de kattenbak gehaald!",
+    "offline": "📡 **{name}** is offline. Bezoeken en waarschuwingen worden gemist tot het apparaat terug is.",
+    "online": "✅ **{name}** is weer online.",
+    "podLastDay": "🌸 De geurcapsule van **{name}** is over 1 dag op.",
+    "podLow": "🌸 De geurcapsule van **{name}** is over {days} dagen op.",
+    "podEmpty": "🌸 De geurcapsule van **{name}** is op. Vervang hem en reset de teller.",
+    "deepClean": "🧽 **{name}** is {count} keer gebruikt sinds de laatste grote schoonmaak. Tijd om te wassen.",
+    "noVisit": "🚨 **{name}** heeft de kattenbak al {hours} uur niet gebruikt.",
+    "noVisitUnknown": "Sindsdien hebben onbekende katten hem gebruikt ({count}×), en dat kan {name} zijn.",
+    "manyVisits": "🚨 **{name}** heeft de kattenbak {count} keer gebruikt in 24 uur. Gewoonlijk is dat {usual}.",
+    "weightLost": "🚨 **{name}** is in een maand {percent}% afgevallen: van {from} naar {weight}.",
+    "weightGained": "🚨 **{name}** is in een maand {percent}% aangekomen: van {from} naar {weight}.",
+    "test": "✅ **PAWBBY Reborn**: de pushmeldingen zijn goed ingesteld!"
   }
 }

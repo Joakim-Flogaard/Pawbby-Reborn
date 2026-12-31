@@ -79,6 +79,8 @@ async function anonymize(prisma) {
     });
   }
 
+  await prisma.vetVisit.deleteMany();
+
   const pets = await prisma.pet.findMany({ select: { id: true }, orderBy: { id: 'asc' } });
   for (const [i, { id }] of pets.entries()) {
     await prisma.pet.update({ where: { id }, data: { name: `Pet ${i + 1}`, imageBase64: null } });

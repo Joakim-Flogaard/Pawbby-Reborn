@@ -15,6 +15,7 @@ model User {
   weightUnit   String   @default("kg")
   webhookUrl   String?
   webhookTextOnly Boolean @default(false) // Send only the message instead of JSON, e.g. for ntfy
+  webhookLanguage String @default("en")
   role         String   @default("USER")
   timezone     String?  @default("UTC")
   enableAutomatedBackups Boolean @default(true)
@@ -71,12 +72,31 @@ model OidcConfig {
   allowedGroup    String?
 }
 
+model VetVisit {
+  id     String  @id @default(cuid())
+  petId  String
+  date   String  // YYYY-MM-DD
+  weight Float?  // kg, on the scale of the vet
+  reason String?
+  notes  String?
+  pet    Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
+
+  @@index([petId, date])
+}
+
 model Pet {
   id          String   @id @default(cuid())
+  vetVisits   VetVisit[]
   name        String
   birthDate   String?
   weight      Float
   imageBase64 String?
+
+  // An empty limit turns that check off
+  healthAlerts         Boolean @default(false)
+  noVisitHours         Int?    @default(24)
+  visitIncreasePercent Int?    @default(100)
+  weightChangePercent  Int?    @default(5)
 }
 
 model Device {
@@ -91,6 +111,9 @@ model Device {
   tuyaRegion       String?
   deodorizerLastReset DateTime?
   deodorizerDuration  Int       @default(30)
+  disconnectedAt      DateTime? // Start of the current outage, kept so that it continues after a restart
+  deepCleanVisits  Int?      // Remind after this number of visits, empty is off
+  deepCleanedAt    DateTime? // Visits are counted from here
   events           LitterEvent[]
 }
 

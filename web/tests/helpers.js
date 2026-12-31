@@ -8,7 +8,7 @@ import { createClient } from '@libsql/client'
 export const SESSION_PASSWORD = 'session-password-for-automated-tests'
 const WEB_DIR = path.resolve(import.meta.dirname, '..')
 
-function getFreePort() {
+export function getFreePort() {
   return new Promise((resolve, reject) => {
     const server = net.createServer()
     server.on('error', reject)
@@ -42,6 +42,32 @@ function getSchemaFile() {
 }
 
 /**
+ * Start the server on a free port, and wait until it listens there. Another test can take the port just before that, so its
+ * own output is checked: a request could get an answer from the app of the other test.
+ */
+async function startServer(env) {
+  let output = ''
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const port = await getFreePort()
+    const server = spawn(process.execPath, ['.output/server/index.mjs'], {
+      cwd: WEB_DIR,
+      env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), DISABLE_UPDATES: 'true', SESSION_PASSWORD, ...env },
+      stdio: 'pipe'
+    })
+    output = ''
+    server.stdout.on('data', (data) => { output += data })
+    server.stderr.on('data', (data) => { output += data })
+    for (let i = 0; i < 300 && server.exitCode === null && !output.includes('EADDRINUSE'); i++) {
+      if (output.includes('Listening on')) return { server, url: `http://127.0.0.1:${port}` }
+      await new Promise((resolve) => setTimeout(resolve, 100))
+    }
+    server.kill()
+    if (!output.includes('EADDRINUSE')) break
+  }
+  throw new Error(`The app did not start. Did you run "npm run build"?\n${output}`)
+}
+
+/**
  * Start the built app (run `npm run build` first) with its own empty database.
  * It is stopped when test `t` ends. Use `env` to change its environment variables.
  */
@@ -49,19 +75,11 @@ export async function startApp(t, env) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pawbby-test-'))
   const dbFile = path.join(dir, 'test.db')
   fs.copyFileSync(getSchemaFile(), dbFile)
-  const port = await getFreePort()
-
-  const server = spawn(process.execPath, ['.output/server/index.mjs'], {
-    cwd: WEB_DIR,
-    env: { ...process.env, DATABASE_URL: `file:${dbFile}`, HOST: '127.0.0.1', PORT: String(port), DISABLE_UPDATES: 'true', SESSION_PASSWORD, ...env },
-    stdio: 'pipe'
-  })
-  let output = ''
-  server.stdout.on('data', (data) => { output += data })
-  server.stderr.on('data', (data) => { output += data })
+  const { server, url } = await startServer({ DATABASE_URL: `file:${dbFile}`, ...env })
   const exited = new Promise((resolve) => server.once('exit', resolve))
 
-  const db = createClient({ url: `file:${dbFile}` })
+  // Wait while the app is writing
+  const db = createClient({ url: `file:${dbFile}`, timeout: 15000 })
   t.after(async () => {
     db.close()
     server.kill()
@@ -69,15 +87,7 @@ export async function startApp(t, env) {
     removeDir(dir)
   })
 
-  await db.execute('PRAGMA busy_timeout = 5000') // Wait while the app is writing
-
-  const url = `http://127.0.0.1:${port}`
-  for (let i = 0; i < 300 && server.exitCode === null; i++) {
-    const res = await fetch(`${url}/api/auth/status`).catch(() => null)
-    if (res?.ok) return { url, db, dbFile }
-    await new Promise((resolve) => setTimeout(resolve, 100))
-  }
-  throw new Error(`The app did not start. Did you run "npm run build"?\n${output}`)
+  return { url, db, dbFile }
 }
 
 /** A minimal browser: keeps cookies and does not follow redirects. */

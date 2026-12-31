@@ -41,7 +41,12 @@ export function useEventText() {
       name: petName || t(log.type === 'toileted' ? 'litter.events.unknownCat' : 'litter.events.aCat'),
       weight: log.weight,
       seconds: log.duration ?? 0,
-      days: log.details?.duration
+      days: log.details?.duration,
+      hours: log.details?.hours,
+      count: log.details?.count,
+      usual: log.details?.usual,
+      percent: log.details?.percent,
+      from: log.details?.from
     })
   }
 }

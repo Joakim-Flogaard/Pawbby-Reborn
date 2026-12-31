@@ -1,3 +1,6 @@
+import prisma from '../../utils/prisma'
+import { getNotificationText } from '../../utils/notificationText'
+
 export default defineEventHandler(async (event) => {
   if (event.context.userRole !== 'ADMIN') {
     throw createError({ statusCode: 403, statusMessage: 'Forbidden - Admins only' })
@@ -8,10 +11,9 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Webhook URL is required' })
   }
 
-  const message = {
-    content: "✅ **PAWBBY Reborn**: Webhook push notifications are successfully configured!",
-    text: "✅ *PAWBBY Reborn*: Webhook push notifications are successfully configured!"
-  }
+  const user = await prisma.user.findFirst()
+  const content = getNotificationText(user, 'test')
+  const message = { content, text: content.replaceAll('**', '*') }
 
   try {
     await sendWebhook(body.webhookUrl, message, body.webhookTextOnly === true)

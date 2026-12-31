@@ -1,15 +1,21 @@
+import { createLocalDate, getUserTimeZone } from '../utils/localDay'
 import prisma from '../utils/prisma'
+
+const DAY = 24 * 3600 * 1000
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const deviceId = query.deviceId as string
-  const days = Number(query.days) || 7
+  const requestedDays = Number(query.days || 7)
+  const days = Number.isNaN(requestedDays) ? 7 : Math.min(Math.max(Math.trunc(requestedDays), 1), 365)
 
   if (!deviceId) throw new Error('Device ID required')
 
-  const startDate = new Date()
-  startDate.setDate(startDate.getDate() - days)
-  startDate.setHours(0, 0, 0, 0)
+  // The last days for the user, as YYYY-MM-DD
+  const getDate = createLocalDate(await getUserTimeZone())
+  const today = Date.parse(getDate(Date.now()))
+  const labels = Array.from({ length: days }, (_, i) => new Date(today - (days - 1 - i) * DAY).toISOString().slice(0, 10))
+  const startDate = new Date(Date.parse(labels[0]!) - DAY) // Early enough for every time zone
 
   // 1. Fetch toileted events
   const events = await prisma.litterEvent.findMany({
@@ -25,15 +31,7 @@ export default defineEventHandler(async (event) => {
   const pets = await prisma.pet.findMany()
   const petMap = new Map(pets.map(p => [p.id, p]))
 
-  // 3. Generate date labels (YYYY-MM-DD)
-  const labels: string[] = []
-  for (let i = days - 1; i >= 0; i--) {
-    const d = new Date()
-    d.setDate(d.getDate() - i)
-    labels.push(d.toLocaleDateString('en-CA'))
-  }
-
-  // 4. Group data by day and pet
+  // 3. Group data by day and pet
   // We'll organize it as:
   // aggregated[petId][dateString] = { count, visits with a weight, totalWeight, totalDuration }
   
@@ -57,10 +55,10 @@ export default defineEventHandler(async (event) => {
   const isLbs = user?.weightUnit === 'lb'
 
   events.forEach(e => {
-    const dateStr = e.timestamp.toLocaleDateString('en-CA')
+    const dateStr = getDate(e.timestamp)
     const pid = e.petId && petMap.has(e.petId) ? e.petId : 'unknown'
     
-    // Ignore if dateStr is outside our labels (e.g. timezone edge cases)
+    // Ignore if dateStr is outside our labels
     if (aggregated[pid] && aggregated[pid][dateStr]) {
       aggregated[pid][dateStr].count += 1
       
@@ -76,7 +74,7 @@ export default defineEventHandler(async (event) => {
     }
   })
 
-  // 5. Format datasets for Chart.js. Unknown cats have no label: the page translates it
+  // 4. Format datasets for Chart.js. Unknown cats have no label: the page translates it
   const colors = ['#F9A826', '#3D7A41', '#2A6372', '#D84C4C', '#9CA3AF']
 
   // Visit Count Dataset
@@ -110,6 +108,26 @@ export default defineEventHandler(async (event) => {
       spanGaps: true
     }
   }).filter(ds => ds.data.some(v => v !== null))
+
+  // Weights measured by the vet, as separate points because it is another scale. Only for cats that used this box
+  const vetVisits = await prisma.vetVisit.findMany({
+    where: { weight: { not: null }, date: { gte: labels[0], lte: labels[labels.length - 1] } },
+    orderBy: { date: 'asc' }
+  })
+  const vetDatasets = pets.map((pet, idx) => {
+    const weights = new Map(vetVisits.filter(v => v.petId === pet.id).map(v => [v.date, v.weight! * (isLbs ? 2.20462 : 1)]))
+    return {
+      label: pet.name,
+      isVet: true, // The page adds this to the label
+      data: labels.map(l => weights.has(l) ? Number(weights.get(l)!.toFixed(2)) : null),
+      backgroundColor: colors[idx % colors.length],
+      borderColor: '#ffffff',
+      borderWidth: 2,
+      showLine: false,
+      pointStyle: 'rectRot',
+      pointRadius: 7
+    }
+  }).filter((ds, idx) => ds.data.some(v => v !== null) && labels.some(l => aggregated[pets[idx].id][l].weighed > 0))
 
   // Average Duration Dataset
   const durationDatasets = Object.keys(aggregated).map((pid, idx) => {
@@ -153,7 +171,7 @@ export default defineEventHandler(async (event) => {
     labels,
     charts: {
       visits: visitDatasets,
-      weight: weightDatasets,
+      weight: [...weightDatasets, ...vetDatasets],
       duration: durationDatasets,
       waste: wasteDatasets
     }

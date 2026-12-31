@@ -27,6 +27,7 @@ logs
 
 # Prisma Database
 dev.db
+*.backup*
 share.db
 share.db-journal
 dev.db-journal
