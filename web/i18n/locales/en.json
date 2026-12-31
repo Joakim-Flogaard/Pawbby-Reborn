@@ -317,7 +317,7 @@
     },
     "record": {
       "title": "Detailed Record",
-      "pawIdHint": "PawID matches cats based on their weight, so please update it promptly if there are any changes in your cat's weight.",
+      "pawIdHint": "PawID recognizes each cat by its weight on recent visits. A new cat is matched by the weight in its profile. If a visit has no cat, assign one below so PawID can learn.",
       "unknownCats": "Unknown cats",
       "assign": "Assign",
       "empty": "No records found.",

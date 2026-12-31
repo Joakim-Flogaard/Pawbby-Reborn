@@ -317,7 +317,7 @@
     },
     "record": {
       "title": "Detailliertes Protokoll",
-      "pawIdHint": "PawID erkennt Katzen anhand ihres Gewichts. Bitte aktualisieren Sie es umgehend, wenn sich das Gewicht Ihrer Katze ändert.",
+      "pawIdHint": "PawID erkennt jede Katze an ihrem Gewicht bei den letzten Besuchen. Eine neue Katze wird anhand des Gewichts in ihrem Profil erkannt. Fehlt bei einem Besuch die Katze, ordnen Sie sie unten zu, damit PawID dazulernt.",
       "unknownCats": "Unbekannte Katzen",
       "assign": "Zuordnen",
       "empty": "Keine Einträge gefunden.",
