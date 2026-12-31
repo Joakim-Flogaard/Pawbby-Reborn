@@ -73,6 +73,24 @@ export interface VetHistory {
   boxWeights: { date: string; weight: number }[] // Average per week, in kg
 }
 
+interface VetReportPart {
+  visits: number
+  visitsPerDay: number | null
+  weight: number | null // Average, in kg
+  duration: number | null // Average, in seconds
+}
+
+export interface VetReport {
+  pet: Pick<Pet, 'id' | 'name' | 'birthDate'>
+  from: string
+  to: string
+  byWeek: boolean // Or by month
+  total: VetReportPart
+  periods: (VetReportPart & { start: string })[]
+  alerts: { type: string; date: string; weight: number | null; details: Record<string, number> }[]
+  vetVisits: VetVisit[]
+}
+
 export interface DeviceSettings {
   autoClean: boolean
   softClumps: boolean
@@ -280,6 +298,10 @@ export const useApi = () => {
     return await $fetch('/api/vet-visits', { query: { petId } }) as VetHistory
   }
 
+  const getVetReport = async (petId: string, days: number): Promise<VetReport> => {
+    return await $fetch('/api/vet-report', { query: { petId, days } }) as VetReport
+  }
+
   /** Add a visit, or change it when it has an id. */
   const saveVetVisit = async (visit: Omit<VetVisit, 'id'> & { id?: string }) => {
     await $fetch('/api/vet-visits', { method: 'POST', body: visit })
@@ -415,6 +437,7 @@ export const useApi = () => {
     updatePet,
     deletePet,
     getVetHistory,
+    getVetReport,
     saveVetVisit,
     deleteVetVisit,
     resizeImage,

@@ -103,6 +103,28 @@
     "saveFailed": "Het bezoek kon niet worden opgeslagen.",
     "deleteFailed": "Het bezoek kon niet worden verwijderd."
   },
+  "vetReport": {
+    "open": "Rapport voor de dierenarts",
+    "print": "Afdrukken of opslaan als pdf",
+    "period": "Periode",
+    "months": "{n} maanden",
+    "born": "Geboren op {date}",
+    "litterBox": "Bezoeken aan de kattenbak",
+    "noVisits": "In deze periode zijn geen bezoeken van deze kat vastgelegd.",
+    "week": "Week vanaf",
+    "month": "Maand",
+    "total": "Hele periode",
+    "visits": "Bezoeken",
+    "perDay": "Per dag",
+    "weight": "Gewicht",
+    "duration": "Duur",
+    "explanation": "Gewicht en duur zijn gemiddelden, gemeten door de kattenbak. Katten worden herkend aan hun gewicht, dus een bezoek kan ontbreken of van een andere kat zijn. Dagen zonder bezoek tellen niet mee voor het aantal per dag, omdat de kattenbak uit kan hebben gestaan.",
+    "alerts": "Gezondheidsmeldingen",
+    "noAlerts": "Er waren geen meldingen in deze periode.",
+    "vetVisits": "Alle bezoeken aan de dierenarts",
+    "noVetVisits": "Er zijn geen bezoeken aan de dierenarts toegevoegd.",
+    "loadFailed": "Het rapport kon niet worden geladen."
+  },
   "settings": {
     "title": "Instellingen",
     "subtitle": "Configureer je voorkeuren, meldingen en integraties.",
