@@ -164,33 +164,33 @@ export default defineNitroPlugin((nitroApp) => {
     return event;
   };
 
-  const startTuyaListener = async () => {
+  /** Close the connection of a box and cancel what was planned for it. */
+  const stopDevice = (id: string) => {
+    const device = activeDevices.get(id);
+    activeDevices.delete(id); // First, so its last events are ignored
+    clearTimeout(retryTimeouts.get(id));
+    retryTimeouts.delete(id);
+    clearInterval(pingIntervals.get(id));
+    pingIntervals.delete(id);
+    try {
+      device?.client?.destroy?.();
+      device?.disconnect();
+    } catch (e) {}
+  };
+
+  /** Connect to every box again, or only to one so that the others stay connected. One start at a time. */
+  let starting = Promise.resolve();
+  const startTuyaListener = (onlyId?: string) => {
+    starting = starting.then(() => connectDevices(onlyId));
+    return starting;
+  };
+
+  const connectDevices = async (onlyId?: string) => {
     try {
       const devices = await prisma.device.findMany({
-        where: { mode: "local" },
+        where: { mode: "local", id: onlyId },
       });
-
-      // Disconnect all existing devices
-      for (const [id, device] of activeDevices.entries()) {
-        try {
-          if (device.client && typeof device.client.destroy === "function") {
-            device.client.destroy();
-          }
-          device.disconnect();
-        } catch (e) {}
-      }
-      activeDevices.clear();
-
-      // Clear timeouts and intervals
-      for (const [id, timeoutId] of retryTimeouts.entries()) {
-        clearTimeout(timeoutId);
-      }
-      retryTimeouts.clear();
-
-      for (const [id, intervalId] of pingIntervals.entries()) {
-        clearInterval(intervalId);
-      }
-      pingIntervals.clear();
+      for (const id of onlyId ? [onlyId] : [...activeDevices.keys()]) stopDevice(id);
 
       for (const config of devices) {
         if (!config.deviceId || !config.localKey) continue;
@@ -280,7 +280,10 @@ export default defineNitroPlugin((nitroApp) => {
           });
         }
 
+        const isReplaced = () => activeDevices.get(config.id) !== currentDevice;
+
         const scheduleRetry = (delayMs = 10000, reason = "") => {
+          if (isReplaced()) return;
           if (pingIntervals.has(config.id)) {
             clearInterval(pingIntervals.get(config.id));
             pingIntervals.delete(config.id);
@@ -291,7 +294,7 @@ export default defineNitroPlugin((nitroApp) => {
             );
             const timeout = setTimeout(() => {
               retryTimeouts.delete(config.id);
-              startTuyaListener();
+              startTuyaListener(config.id);
             }, delayMs);
             retryTimeouts.set(config.id, timeout);
           }
@@ -830,6 +833,7 @@ export default defineNitroPlugin((nitroApp) => {
         currentDevice
           .find()
           .then(() => {
+            if (isReplaced()) return;
             console.log(`[Tuya] Found device ${config.name}! Connecting...`);
             currentDevice.connect().catch((e: any) => {
               console.error(
