@@ -93,9 +93,9 @@ export default defineEventHandler(async (event) => {
       data: safeData,
     });
 
-    // Restart daemon (only needed if core settings changed, but safe to call regardless)
     const nitro = useNitroApp();
-    await nitro.hooks.callHook("tuya:restart" as any);
+    // This disconnects every box for a moment, so not for the deodorizer
+    if ("name" in safeData) await nitro.hooks.callHook("tuya:restart" as any);
     await nitro.hooks.callHook("mqtt:refresh" as any);
     await nitro.hooks.callHook("deodorizer:check" as any);
 
