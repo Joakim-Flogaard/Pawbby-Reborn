@@ -541,7 +541,9 @@
       "litter-low": "Sensorwarnung: Wenig Streu. Bitte nachfüllen.",
       "litter-sufficient": "Es ist wieder ausreichend Streu vorhanden.",
       "drum-removed": "Sicherheitsmeldung: Die Trommel/Walze wurde aus der Katzentoilette entfernt.",
-      "drum-installed": "Die Trommel/Walze wurde wieder eingesetzt."
+      "drum-installed": "Die Trommel/Walze wurde wieder eingesetzt.",
+      "device-offline": "Die Katzentoilette ist offline. Besuche und Warnungen werden erst wieder erfasst, wenn sie verbunden ist.",
+      "device-online": "Die Katzentoilette ist wieder online."
     }
   },
   "oidc": {
@@ -720,6 +722,7 @@
       "lid": "`lid-removed` / `lid-replaced` — Obere Abdeckung abgenommen / wieder aufgesetzt",
       "drum": "`drum-removed` / `drum-installed` — Haupttrommel entfernt / eingesetzt",
       "litter": "`litter-low` / `litter-sufficient` — Warnung wegen wenig Streu / Füllstand normal",
+      "connection": "`device-offline` / `device-online` — Katzentoilette getrennt / wieder verbunden",
       "automation": "Beispiel für eine Home Assistant Automation (sofortige Besuchsmeldung)",
       "topics": "Übersicht der MQTT-Topics",
       "eventStream": "Live-Ereignisstrom:",

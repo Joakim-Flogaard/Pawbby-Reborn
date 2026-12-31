@@ -541,7 +541,9 @@
       "litter-low": "Alerta del sensor: nivel de arena bajo. Hay que rellenar.",
       "litter-sufficient": "El nivel de arena vuelve a ser suficiente.",
       "drum-removed": "Activación de seguridad: se retiró el tambor del arenero.",
-      "drum-installed": "Se volvió a instalar el tambor."
+      "drum-installed": "Se volvió a instalar el tambor.",
+      "device-offline": "El arenero está sin conexión. No se registran visitas ni avisos hasta que vuelva.",
+      "device-online": "El arenero vuelve a estar en línea."
     }
   },
   "oidc": {
@@ -720,6 +722,7 @@
       "lid": "`lid-removed` / `lid-replaced` — Cubierta superior retirada / recolocada",
       "drum": "`drum-removed` / `drum-installed` — Tambor principal retirado / instalado",
       "litter": "`litter-low` / `litter-sufficient` — Aviso de nivel de arena / nivel normal",
+      "connection": "`device-offline` / `device-online` — Arenero desconectado / conectado de nuevo",
       "automation": "Ejemplo de automatización en Home Assistant (notificación inmediata de visita)",
       "topics": "Referencia de topics MQTT",
       "eventStream": "Flujo de eventos en directo:",

@@ -241,6 +241,8 @@ export default defineNitroPlugin((nitroApp) => {
           'drum-installed',
           'litter-added',
           'litter-removed',
+          'device-offline',
+          'device-online',
         ],
         device: dev,
         ...avail,

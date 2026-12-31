@@ -541,7 +541,9 @@
       "litter-low": "Alerte capteur : niveau de litière bas. Remplissage nécessaire.",
       "litter-sufficient": "Le niveau de litière est de nouveau suffisant.",
       "drum-removed": "Alerte de sécurité : le tambour a été retiré de la litière.",
-      "drum-installed": "Le tambour a été réinstallé."
+      "drum-installed": "Le tambour a été réinstallé.",
+      "device-offline": "La litière est hors ligne. Les visites et les alertes ne sont plus enregistrées jusqu'à son retour.",
+      "device-online": "La litière est de nouveau en ligne."
     }
   },
   "oidc": {
@@ -720,6 +722,7 @@
       "lid": "`lid-removed` / `lid-replaced` — Couvercle supérieur retiré / remis",
       "drum": "`drum-removed` / `drum-installed` — Tambour principal retiré / installé",
       "litter": "`litter-low` / `litter-sufficient` — Alerte de litière basse / niveau normal",
+      "connection": "`device-offline` / `device-online` — Litière déconnectée / reconnectée",
       "automation": "Exemple d'automatisation Home Assistant (notification de passage instantanée)",
       "topics": "Référence des topics MQTT",
       "eventStream": "Flux d'événements en direct :",

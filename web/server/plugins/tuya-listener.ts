@@ -1070,5 +1070,52 @@ export default defineNitroPlugin((nitroApp) => {
     },
   );
 
+  // Report a box that stays disconnected. Short interruptions, such as a restart of the router, are ignored.
+  const offlineMinutes = Number(process.env.OFFLINE_ALERT_MINUTES);
+  const offlineDelay = (offlineMinutes > 0 ? offlineMinutes : 10) * 60 * 1000;
+  const checkInterval = Math.min(60 * 1000, offlineDelay / 2);
+  let lastCheckAt = Date.now();
+
+  const checkConnections = async () => {
+    const now = Date.now();
+    const wasAsleep = now - lastCheckAt > 1.5 * checkInterval;
+    lastCheckAt = now;
+
+    const devices = await prisma.device.findMany({ where: { mode: "local" } });
+    for (const { id, name, localKey, disconnectedAt } of devices) {
+      if (!localKey) continue;
+      const isConnected = Boolean(activeDevices.get(id)?.isConnected());
+      if (isConnected === Boolean(disconnectedAt)) {
+        await prisma.device.updateMany({ where: { id }, data: { disconnectedAt: isConnected ? null : new Date(now) } });
+      }
+      if (!isConnected) {
+        // An outage starts when a check first sees it, so sleep before that does not count
+        if (!disconnectedAt || now - disconnectedAt.getTime() < offlineDelay) continue;
+        if (wasAsleep) continue; // The box first gets the time to connect again
+      }
+
+      // Read from the database, so a restart of the app does not report the same outage again
+      const lastReport = await prisma.litterEvent.findFirst({
+        where: { deviceId: id, type: { in: ["device-offline", "device-online"] } },
+        orderBy: { timestamp: "desc" },
+      });
+      if (isConnected === (lastReport?.type !== "device-offline")) continue;
+
+      await recordEvent({ type: isConnected ? "device-online" : "device-offline", deviceId: id });
+      const message = isConnected
+        ? `✅ **${name}** is online again.`
+        : `📡 **${name}** is offline. Visits and warnings are missed until it is back.`;
+      await dispatchWebhook(await prisma.user.findFirst(), message, "error");
+    }
+  };
+
+  const scheduleConnectionCheck = () => {
+    setTimeout(async () => {
+      await checkConnections().catch((e) => console.error("[Tuya] Connection check failed:", e?.message || e));
+      scheduleConnectionCheck();
+    }, checkInterval);
+  };
+  scheduleConnectionCheck();
+
   setTimeout(() => startTuyaListener(), 1000);
 });

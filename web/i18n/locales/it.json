@@ -541,7 +541,9 @@
       "litter-low": "Avviso sensore: la lettiera è quasi esaurita. Aggiungine altra.",
       "litter-sufficient": "Il livello della lettiera è di nuovo sufficiente.",
       "drum-removed": "Sicurezza: il tamburo è stato rimosso dalla lettiera.",
-      "drum-installed": "Il tamburo è stato reinstallato."
+      "drum-installed": "Il tamburo è stato reinstallato.",
+      "device-offline": "La lettiera è offline. Visite e avvisi non vengono registrati finché non torna online.",
+      "device-online": "La lettiera è di nuovo online."
     }
   },
   "oidc": {
@@ -720,6 +722,7 @@
       "lid": "`lid-removed` / `lid-replaced` — Coperchio superiore rimosso / rimontato",
       "drum": "`drum-removed` / `drum-installed` — Tamburo principale rimosso / installato",
       "litter": "`litter-low` / `litter-sufficient` — Avviso lettiera scarsa / livello normale",
+      "connection": "`device-offline` / `device-online` — Lettiera disconnessa / riconnessa",
       "automation": "Esempio di automazione Home Assistant (notifica immediata delle visite)",
       "topics": "Riferimento dei topic MQTT",
       "eventStream": "Flusso eventi in tempo reale:",
