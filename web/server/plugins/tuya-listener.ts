@@ -3,6 +3,7 @@ import prisma from "../utils/prisma";
 import { decodeDeviceStatus, buildSettingCommand, utcOffsetHoursFor } from "../utils/deviceSettings";
 import type { SettingCommand } from "../utils/deviceSettings";
 import { sendWebhook } from "../utils/webhook";
+import { findPetByWeight } from "../utils/petMatch";
 
 export default defineNitroPlugin((nitroApp) => {
   interface DeviceState {
@@ -386,19 +387,8 @@ export default defineNitroPlugin((nitroApp) => {
             }
 
             // PawID Matching Logic
-            const pets = await prisma.pet.findMany();
-            let matchedPetId = null;
-            let minDiff = 0.3; // 300g threshold for matching
-
-            if (weightInKg > 0) {
-              for (const pet of pets) {
-                const diff = Math.abs(pet.weight - weightInKg);
-                if (diff <= minDiff) {
-                  minDiff = diff;
-                  matchedPetId = pet.id;
-                }
-              }
-            }
+            const matchedPet = await findPetByWeight(weightInKg);
+            const matchedPetId = matchedPet?.id ?? null;
 
             console.log(
               `[PawID] Toilet visit detected via DP 107! Weight: ${weightInKg}kg, Duration: ${durationSecs}s. Matched Pet: ${matchedPetId || "Unknown"}`,
@@ -417,7 +407,7 @@ export default defineNitroPlugin((nitroApp) => {
             try {
               const user = await prisma.user.findFirst();
               if (user) {
-                const petName = matchedPetId ? pets.find(p => p.id === matchedPetId)?.name : 'An unknown cat';
+                const petName = matchedPet?.name ?? 'An unknown cat';
                 const min = Math.floor(durationSecs / 60);
                 const sec = durationSecs % 60;
                 const durStr = min > 0 ? `${min}m ${sec}s` : `${sec}s`;

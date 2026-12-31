@@ -317,7 +317,7 @@
     },
     "record": {
       "title": "Registro dettagliato",
-      "pawIdHint": "PawID riconosce i gatti in base al loro peso. Aggiornalo tempestivamente se il peso del tuo gatto cambia.",
+      "pawIdHint": "PawID riconosce ogni gatto dal peso delle ultime visite. Un gatto nuovo viene riconosciuto dal peso nel suo profilo. Se una visita non ha un gatto, assegnalo qui sotto così PawID impara.",
       "unknownCats": "Gatti sconosciuti",
       "assign": "Assegna",
       "empty": "Nessuna registrazione trovata.",
