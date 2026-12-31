@@ -40,6 +40,31 @@ suite('backups', { concurrency: true }, () => {
     assert.equal(login.status, 200)
   })
 
+  test('a backup can be downloaded, but no other file', async (t) => {
+    const app = await startApp(t)
+    const admin = await registerAdmin(app)
+    await addPet(admin, 'Milo')
+    const [{ name, size }] = await create(admin)
+    const download = (browser, file) => browser.request(`/api/backups/download?name=${encodeURIComponent(file)}`)
+
+    // `request` reads text, so get the bytes with the same session
+    const res = await fetch(`${app.url}/api/backups/download?name=${encodeURIComponent(name)}`, { headers: { cookie: [...admin.cookies].map((pair) => pair.join('=')).join('; ') } })
+    assert.equal(res.status, 200)
+    assert.equal(res.headers.get('content-disposition'), `attachment; filename="${name}"`)
+    assert.equal(Number(res.headers.get('content-length')), size)
+    const bytes = Buffer.from(await res.arrayBuffer())
+    assert.deepEqual(bytes, fs.readFileSync(path.join(path.dirname(app.dbFile), name)))
+
+    for (const file of [path.basename(app.dbFile), `../${path.basename(path.dirname(app.dbFile))}/${name}`, `${name}/`, '', 'missing']) {
+      assert.equal((await download(admin, file)).status, 404, file)
+    }
+    await admin.request('/api/users', { method: 'POST', body: { name: 'Member', email: 'member@example.com', password: 'member-password' } })
+    const member = createBrowser(app.url)
+    await member.request('/api/auth/login', { method: 'POST', body: { email: 'member@example.com', password: 'member-password' } })
+    assert.equal((await download(member, name)).status, 403)
+    assert.equal((await download(createBrowser(app.url), name)).status, 401)
+  })
+
   test('a backup of an earlier version can be restored', async (t) => {
     const app = await startApp(t)
     const admin = await registerAdmin(app)

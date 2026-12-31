@@ -179,6 +179,7 @@
       "creating": "Backup in corso...",
       "createFailed": "Impossibile creare il backup.",
       "empty": "Non ci sono ancora backup.",
+      "downloadHint": "Conserva anche un download su un altro dispositivo: questi backup vanno persi se il disco si guasta. Tienilo privato, perché contiene le chiavi e le impostazioni di questa app.",
       "restore": "Ripristina",
       "restoring": "Ripristino...",
       "confirm": "Ripristinare il backup del {date}?\n\nTutto ciò che è successivo viene sostituito, compresi visite, gatti, impostazioni, account e password. Prima l'app esegue un backup dello stato attuale.",
