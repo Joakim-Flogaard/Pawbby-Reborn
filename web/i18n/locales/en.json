@@ -144,6 +144,8 @@
       "url": "Webhook URL",
       "urlPlaceholder": "Paste Discord, Slack or ntfy URL...",
       "textOnlyHint": "For ntfy and other services that show the message as it is sent. Leave this off for Discord and Slack.",
+      "language": "Language of notifications",
+      "languageHint": "Also for the health alerts in Home Assistant",
       "testSuccess": "Test notification sent successfully!",
       "testFailed": "Failed to send test notification. Check the URL.",
       "textOnly": "Send as text only",
@@ -754,5 +756,33 @@
       "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp.",
       "entityHealth": "**Health Alert:** Cats with health alerts turned on also get an event entity, with the event types `health-no-visit`, `health-many-visits` and `health-weight`. Its `message` attribute is ready to use in a notification."
     }
+  },
+  "push": {
+    "unknownCat": "An unknown cat",
+    "visit": "🐈 **{name}** just used the litter box!\n- **Weight**: {weight}\n- **Duration**: {duration}",
+    "cleanCompleted": "✨ Cleaning cycle completed successfully.",
+    "autoClean": "🧹 Auto-cleaning cycle started.",
+    "manualClean": "🧹 Manual cleaning cycle started.",
+    "flatten": "🔄 Smoothing/Flattening litter.",
+    "empty": "🗑️ Emptying litter box.",
+    "lidRemoved": "⚠️ Top cover/lid removed from the litter box!",
+    "binRemoved": "⚠️ Waste bin removed from the litter box!",
+    "binFull": "🗑️ Waste bin is full and needs to be emptied.",
+    "binNormal": "✅ Waste bin is no longer full.",
+    "litterLow": "⚠️ Litter level is low. Please refill the litter box.",
+    "litterSufficient": "✅ Litter level is sufficient.",
+    "drumRemoved": "⚠️ Drum/roller removed from the litter box!",
+    "offline": "📡 **{name}** is offline. Visits and warnings are missed until it is back.",
+    "online": "✅ **{name}** is online again.",
+    "podLastDay": "🌸 The deodorizing pod of **{name}** runs out in 1 day.",
+    "podLow": "🌸 The deodorizing pod of **{name}** runs out in {days} days.",
+    "podEmpty": "🌸 The deodorizing pod of **{name}** has run out. Replace it and reset its counter.",
+    "deepClean": "🧽 **{name}** was used {count} times since its last deep clean. Time to wash it.",
+    "noVisit": "🚨 **{name}** has not used the litter box for {hours} hours.",
+    "noVisitUnknown": "Unknown cats used it since then ({count}×), which could be {name}.",
+    "manyVisits": "🚨 **{name}** used the litter box {count} times in 24 hours. The usual number is {usual}.",
+    "weightLost": "🚨 **{name}** lost {percent}% in a month: from {from} to {weight}.",
+    "weightGained": "🚨 **{name}** gained {percent}% in a month: from {from} to {weight}.",
+    "test": "✅ **PAWBBY Reborn**: Webhook push notifications are successfully configured!"
   }
 }

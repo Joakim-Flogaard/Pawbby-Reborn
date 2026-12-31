@@ -1,5 +1,6 @@
 import prisma from '../utils/prisma'
 import { countVisitsSinceDeepClean } from '../utils/deepClean'
+import { getNotificationText, type NotificationKey } from '../utils/notificationText'
 import { sendWebhook } from '../utils/webhook'
 
 const DAY = 24 * 3600 * 1000
@@ -11,13 +12,14 @@ interface Reminder {
   type: 'deodorizer-low' | 'deodorizer-empty' | 'deep-clean-due'
   since: Date // Report it once after this moment
   rawData?: string // And once for each of these
-  message: string
+  text: NotificationKey
+  values: Record<string, string | number>
 }
 
 /** How often sending was tried, for the messages that still have to be sent. A restart of the app forgets these. */
 const unsent = new Map<string, number>()
 
-async function remind({ deviceId, type, since, rawData, message }: Reminder) {
+async function remind({ deviceId, type, since, rawData, text, values }: Reminder) {
   const reported = await prisma.litterEvent.count({ where: { deviceId, type, rawData, timestamp: { gte: since } } })
   const key = `${deviceId} ${type}`
   if (!reported) {
@@ -31,6 +33,7 @@ async function remind({ deviceId, type, since, rawData, message }: Reminder) {
 
   const user = await prisma.user.findFirst()
   if (!user?.webhookUrl || !user.notifyPushError) return
+  const message = getNotificationText(user, text, values)
   sendWebhook(user.webhookUrl, { content: message, text: message }, user.webhookTextOnly)
     .catch((e) => {
       console.error('[Webhook Error]', e.message)
@@ -49,9 +52,8 @@ async function checkDeodorizers() {
       deviceId: id,
       type: timeLeft > 0 ? 'deodorizer-low' : 'deodorizer-empty',
       since: deodorizerLastReset!,
-      message: timeLeft > 0
-        ? `🌸 The deodorizing pod of **${name}** runs out in ${days} ${days === 1 ? 'day' : 'days'}.`
-        : `🌸 The deodorizing pod of **${name}** has run out. Replace it and reset its counter.`
+      text: timeLeft <= 0 ? 'podEmpty' : days === 1 ? 'podLastDay' : 'podLow',
+      values: { name, days }
     })
   }
 }
@@ -68,7 +70,8 @@ async function checkDeepCleans() {
       type: 'deep-clean-due',
       since: deepCleanedAt!,
       rawData: JSON.stringify({ count: deepCleanVisits }),
-      message: `🧽 **${name}** was used ${count} times since its last deep clean. Time to wash it.`
+      text: 'deepClean',
+      values: { name, count }
     })
   }
 }

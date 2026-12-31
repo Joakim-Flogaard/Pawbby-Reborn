@@ -144,6 +144,8 @@
       "url": "Webhook-URL",
       "urlPlaceholder": "Discord-, Slack- oder ntfy-URL einfügen...",
       "textOnlyHint": "Für ntfy und andere Dienste, die die Nachricht so anzeigen, wie sie gesendet wird. Für Discord und Slack ausgeschaltet lassen.",
+      "language": "Sprache der Benachrichtigungen",
+      "languageHint": "Auch für die Gesundheitswarnungen in Home Assistant",
       "testSuccess": "Testbenachrichtigung erfolgreich gesendet!",
       "testFailed": "Testbenachrichtigung konnte nicht gesendet werden. Prüfen Sie die URL.",
       "textOnly": "Nur als Text senden",
@@ -754,5 +756,33 @@
       "entityCats": "**Geräte pro Katze:** Jedes Haustier wird als eigenes Home Assistant Gerät angelegt, mit Gewichtsmessung (`state_class: measurement`), Besuchsdauer, heutigen Besuchen und Zeitpunkt der letzten Nutzung.",
       "entityHealth": "**Health Alert:** Katzen mit eingeschalteten Gesundheitshinweisen erhalten zusätzlich eine Ereignis-Entität mit den Ereignistypen `health-no-visit`, `health-many-visits` und `health-weight`. Ihr Attribut `message` (auf Englisch) kann direkt in einer Benachrichtigung verwendet werden."
     }
+  },
+  "push": {
+    "unknownCat": "Eine unbekannte Katze",
+    "visit": "🐈 **{name}** hat gerade die Katzentoilette benutzt!\n- **Gewicht**: {weight}\n- **Dauer**: {duration}",
+    "cleanCompleted": "✨ Reinigung erfolgreich abgeschlossen.",
+    "autoClean": "🧹 Automatische Reinigung gestartet.",
+    "manualClean": "🧹 Manuelle Reinigung gestartet.",
+    "flatten": "🔄 Die Streu wird geglättet.",
+    "empty": "🗑️ Die Katzentoilette wird geleert.",
+    "lidRemoved": "⚠️ Der Deckel der Katzentoilette wurde abgenommen!",
+    "binRemoved": "⚠️ Der Abfallbehälter wurde aus der Katzentoilette entfernt!",
+    "binFull": "🗑️ Der Abfallbehälter ist voll und muss geleert werden.",
+    "binNormal": "✅ Der Abfallbehälter ist nicht mehr voll.",
+    "litterLow": "⚠️ Es ist nur noch wenig Streu vorhanden. Bitte nachfüllen.",
+    "litterSufficient": "✅ Es ist wieder genug Streu vorhanden.",
+    "drumRemoved": "⚠️ Die Trommel wurde aus der Katzentoilette entfernt!",
+    "offline": "📡 **{name}** ist offline. Bis zur Rückkehr fehlen Besuche und Warnungen.",
+    "online": "✅ **{name}** ist wieder online.",
+    "podLastDay": "🌸 Die Geruchskapsel von **{name}** ist in 1 Tag aufgebraucht.",
+    "podLow": "🌸 Die Geruchskapsel von **{name}** ist in {days} Tagen aufgebraucht.",
+    "podEmpty": "🌸 Die Geruchskapsel von **{name}** ist aufgebraucht. Ersetzen Sie sie und setzen Sie den Zähler zurück.",
+    "deepClean": "🧽 **{name}** wurde seit der letzten Grundreinigung {count}-mal benutzt. Zeit für die nächste.",
+    "noVisit": "🚨 **{name}** hat die Katzentoilette seit {hours} Stunden nicht benutzt.",
+    "noVisitUnknown": "Seitdem haben unbekannte Katzen sie benutzt ({count}×), was {name} gewesen sein könnte.",
+    "manyVisits": "🚨 **{name}** hat die Katzentoilette in 24 Stunden {count}-mal benutzt. Üblich ist {usual}.",
+    "weightLost": "🚨 **{name}** hat in einem Monat {percent}% abgenommen: von {from} auf {weight}.",
+    "weightGained": "🚨 **{name}** hat in einem Monat {percent}% zugenommen: von {from} auf {weight}.",
+    "test": "✅ **PAWBBY Reborn**: Die Push-Benachrichtigungen sind richtig eingerichtet!"
   }
 }

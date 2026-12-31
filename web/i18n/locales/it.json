@@ -144,6 +144,8 @@
       "url": "URL del webhook",
       "urlPlaceholder": "Incolla l'URL di Discord, Slack o ntfy...",
       "textOnlyHint": "Per ntfy e altri servizi che mostrano il messaggio così com'è inviato. Lascia disattivato per Discord e Slack.",
+      "language": "Lingua delle notifiche",
+      "languageHint": "Anche per gli avvisi sulla salute in Home Assistant",
       "testSuccess": "Notifica di prova inviata con successo!",
       "testFailed": "Impossibile inviare la notifica di prova. Controlla l'URL.",
       "textOnly": "Invia solo testo",
@@ -754,5 +756,33 @@
       "entityCats": "**Dispositivi per gatto:** ogni animale viene aggiunto come dispositivo Home Assistant dedicato, con misura del peso (`state_class: measurement`), durata della visita, visite di oggi e data e ora dell'ultimo utilizzo.",
       "entityHealth": "**Health Alert:** i gatti con gli avvisi salute attivi hanno anche un'entità evento, con i tipi `health-no-visit`, `health-many-visits` e `health-weight`. Il suo attributo `message` (in inglese) può essere usato direttamente in una notifica."
     }
+  },
+  "push": {
+    "unknownCat": "Un gatto sconosciuto",
+    "visit": "🐈 **{name}** ha appena usato la lettiera!\n- **Peso**: {weight}\n- **Durata**: {duration}",
+    "cleanCompleted": "✨ Pulizia completata.",
+    "autoClean": "🧹 Pulizia automatica avviata.",
+    "manualClean": "🧹 Pulizia manuale avviata.",
+    "flatten": "🔄 Livellamento della lettiera.",
+    "empty": "🗑️ Svuotamento della lettiera.",
+    "lidRemoved": "⚠️ Il coperchio della lettiera è stato rimosso!",
+    "binRemoved": "⚠️ Il contenitore dei rifiuti è stato rimosso dalla lettiera!",
+    "binFull": "🗑️ Il contenitore dei rifiuti è pieno e va svuotato.",
+    "binNormal": "✅ Il contenitore dei rifiuti non è più pieno.",
+    "litterLow": "⚠️ La sabbia sta finendo. Riempi la lettiera.",
+    "litterSufficient": "✅ Il livello di sabbia è sufficiente.",
+    "drumRemoved": "⚠️ Il tamburo della lettiera è stato rimosso!",
+    "offline": "📡 **{name}** è offline. Finché non torna, visite e avvisi vanno persi.",
+    "online": "✅ **{name}** è di nuovo online.",
+    "podLastDay": "🌸 La capsula deodorante di **{name}** si esaurisce tra 1 giorno.",
+    "podLow": "🌸 La capsula deodorante di **{name}** si esaurisce tra {days} giorni.",
+    "podEmpty": "🌸 La capsula deodorante di **{name}** è esaurita. Sostituiscila e azzera il contatore.",
+    "deepClean": "🧽 **{name}** è stata usata {count} volte dall'ultima pulizia a fondo. È ora di lavarla.",
+    "noVisit": "🚨 **{name}** non usa la lettiera da {hours} ore.",
+    "noVisitUnknown": "Da allora l'hanno usata gatti sconosciuti ({count}×): potrebbe trattarsi di {name}.",
+    "manyVisits": "🚨 **{name}** ha usato la lettiera {count} volte in 24 ore. Il numero abituale è {usual}.",
+    "weightLost": "🚨 **{name}** ha perso il {percent}% in un mese: da {from} a {weight}.",
+    "weightGained": "🚨 **{name}** ha preso il {percent}% in un mese: da {from} a {weight}.",
+    "test": "✅ **PAWBBY Reborn**: le notifiche push sono configurate correttamente!"
   }
 }

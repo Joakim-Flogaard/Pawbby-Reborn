@@ -9,6 +9,7 @@ export interface User {
   weightUnit?: 'kg' | 'lb'
   webhookUrl?: string
   webhookTextOnly?: boolean
+  webhookLanguage?: string
   timezone?: string
   enableAutomatedBackups?: boolean
   role?: string

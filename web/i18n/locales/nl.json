@@ -144,6 +144,8 @@
       "url": "Webhook-URL",
       "urlPlaceholder": "Plak Discord-, Slack- of ntfy-URL...",
       "textOnlyHint": "Voor ntfy en andere diensten die het bericht tonen zoals het is verzonden. Laat dit uit voor Discord en Slack.",
+      "language": "Taal van meldingen",
+      "languageHint": "Ook voor de gezondheidsmeldingen in Home Assistant",
       "testSuccess": "Testmelding verzonden!",
       "testFailed": "Testmelding verzenden mislukt. Controleer de URL.",
       "textOnly": "Alleen als tekst verzenden",
@@ -754,5 +756,33 @@
       "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik.",
       "entityHealth": "**Health Alert:** katten waarvoor gezondheidsmeldingen aanstaan krijgen ook een gebeurtenis-entiteit, met de types `health-no-visit`, `health-many-visits` en `health-weight`. Het attribuut `message` (in het Engels) kun je direct in een melding gebruiken."
     }
+  },
+  "push": {
+    "unknownCat": "Een onbekende kat",
+    "visit": "🐈 **{name}** heeft net de kattenbak gebruikt!\n- **Gewicht**: {weight}\n- **Duur**: {duration}",
+    "cleanCompleted": "✨ Schoonmaakbeurt voltooid.",
+    "autoClean": "🧹 Automatische schoonmaakbeurt gestart.",
+    "manualClean": "🧹 Handmatige schoonmaakbeurt gestart.",
+    "flatten": "🔄 Het grit wordt gladgestreken.",
+    "empty": "🗑️ De kattenbak wordt geleegd.",
+    "lidRemoved": "⚠️ Het deksel is van de kattenbak gehaald!",
+    "binRemoved": "⚠️ De afvalbak is uit de kattenbak gehaald!",
+    "binFull": "🗑️ De afvalbak is vol en moet worden geleegd.",
+    "binNormal": "✅ De afvalbak is niet meer vol.",
+    "litterLow": "⚠️ Er is weinig grit over. Vul de kattenbak bij.",
+    "litterSufficient": "✅ Er is weer genoeg grit.",
+    "drumRemoved": "⚠️ De trommel is uit de kattenbak gehaald!",
+    "offline": "📡 **{name}** is offline. Bezoeken en waarschuwingen worden gemist tot het apparaat terug is.",
+    "online": "✅ **{name}** is weer online.",
+    "podLastDay": "🌸 De geurcapsule van **{name}** is over 1 dag op.",
+    "podLow": "🌸 De geurcapsule van **{name}** is over {days} dagen op.",
+    "podEmpty": "🌸 De geurcapsule van **{name}** is op. Vervang hem en reset de teller.",
+    "deepClean": "🧽 **{name}** is {count} keer gebruikt sinds de laatste grote schoonmaak. Tijd om te wassen.",
+    "noVisit": "🚨 **{name}** heeft de kattenbak al {hours} uur niet gebruikt.",
+    "noVisitUnknown": "Sindsdien hebben onbekende katten hem gebruikt ({count}×), en dat kan {name} zijn.",
+    "manyVisits": "🚨 **{name}** heeft de kattenbak {count} keer gebruikt in 24 uur. Gewoonlijk is dat {usual}.",
+    "weightLost": "🚨 **{name}** is in een maand {percent}% afgevallen: van {from} naar {weight}.",
+    "weightGained": "🚨 **{name}** is in een maand {percent}% aangekomen: van {from} naar {weight}.",
+    "test": "✅ **PAWBBY Reborn**: de pushmeldingen zijn goed ingesteld!"
   }
 }

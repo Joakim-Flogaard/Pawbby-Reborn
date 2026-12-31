@@ -328,6 +328,17 @@
             <input type="checkbox" v-model="user.webhookTextOnly" @change="saveWebhookTextOnly" class="accent-pawbby-primary w-5 h-5 rounded shrink-0" />
           </label>
 
+          <label v-if="user" class="flex items-center justify-between gap-4 text-sm text-white/90">
+            <span>
+              {{ $t('settings.webhook.language') }}
+              <span class="block text-xs text-pawbby-muted">{{ $t('settings.webhook.languageHint') }}</span>
+            </span>
+            <select v-model="user.webhookLanguage" @change="saveWebhookLanguage"
+              class="bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-pawbby-primary">
+              <option v-for="{ code, name } in availableLocalesList" :key="code" :value="code">{{ name }}</option>
+            </select>
+          </label>
+
           <button @click="testWebhook" :disabled="testingWebhook || !webhookUrl"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
             {{ testingWebhook ? $t('common.testing') : $t('settings.webhook.test') }}
@@ -783,6 +794,11 @@ const saveWebhookUrl = async () => {
 const saveWebhookTextOnly = async () => {
   if (!user.value) return
   await api.updateUser({ webhookTextOnly: user.value.webhookTextOnly })
+}
+
+const saveWebhookLanguage = async () => {
+  if (!user.value) return
+  await api.updateUser({ webhookLanguage: user.value.webhookLanguage })
 }
 
 const showBackupsModal = ref(false)
