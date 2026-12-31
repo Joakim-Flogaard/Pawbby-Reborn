@@ -1086,6 +1086,7 @@ const user = ref<User | null>(null)
 const device = ref<Device | null>(null)
 const pets = ref<Pet[]>([])
 const logs = ref<DeviceLog[]>([])
+const oldestLogTime = ref<string | null>(null)
 let pollInterval: any = null
 
 const historyData = ref<any>(null)
@@ -1118,11 +1119,12 @@ let isLoadingData = false
 const loadData = async (forceStatic = false) => {
   if (isLoadingData) return
   isLoadingData = true
+  const date = selectedDateFilter.value
 
   try {
     const promises: Promise<any>[] = [
       api.getDevices(),
-      api.getLogs(deviceId)
+      api.getLogs(deviceId, date)
     ]
     if (forceStatic || pets.value.length === 0) {
       promises.push(api.getPets())
@@ -1133,7 +1135,8 @@ const loadData = async (forceStatic = false) => {
 
     const results = await Promise.all(promises)
     const devices = results[0]
-    const rawLogs = results[1]
+    const { events: rawLogs, oldest } = results[1]
+    oldestLogTime.value = oldest
 
     if (results.length > 2) {
       let idx = 2
@@ -1168,6 +1171,8 @@ const loadData = async (forceStatic = false) => {
   } finally {
     isLoadingData = false
   }
+  // Another date was selected meanwhile
+  if (date !== selectedDateFilter.value) await loadData()
 }
 
 const loadHistory = async () => {
@@ -1335,15 +1340,10 @@ const maxDate = computed(() => {
 })
 
 const minDate = computed(() => {
-  if (logs.value && logs.value.length > 0) {
-    // The logs are ordered by timestamp descending, so the last log is the oldest
-    const oldestLog = logs.value[logs.value.length - 1]
-    if (oldestLog && oldestLog.localDate) {
-      return oldestLog.localDate
-    }
-  }
-  return maxDate.value
+  return oldestLogTime.value ? formatLocalDate(oldestLogTime.value, user.value?.timezone) : maxDate.value
 })
+
+watch(selectedDateFilter, () => loadData())
 
 const filteredLogs = computed(() => {
   return logs.value.filter(log => {

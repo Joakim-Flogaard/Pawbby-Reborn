@@ -8,7 +8,7 @@ import { createClient } from '@libsql/client'
 export const SESSION_PASSWORD = 'session-password-for-automated-tests'
 const WEB_DIR = path.resolve(import.meta.dirname, '..')
 
-function getFreePort() {
+export function getFreePort() {
   return new Promise((resolve, reject) => {
     const server = net.createServer()
     server.on('error', reject)
@@ -61,15 +61,14 @@ export async function startApp(t, env) {
   server.stderr.on('data', (data) => { output += data })
   const exited = new Promise((resolve) => server.once('exit', resolve))
 
-  const db = createClient({ url: `file:${dbFile}` })
+  // Wait while the app is writing
+  const db = createClient({ url: `file:${dbFile}`, timeout: 15000 })
   t.after(async () => {
     db.close()
     server.kill()
     await exited
     removeDir(dir)
   })
-
-  await db.execute('PRAGMA busy_timeout = 5000') // Wait while the app is writing
 
   const url = `http://127.0.0.1:${port}`
   for (let i = 0; i < 300 && server.exitCode === null; i++) {
