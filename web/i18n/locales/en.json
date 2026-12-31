@@ -155,6 +155,7 @@
     "checking": "Checking...",
     "updateAvailable": "Update Available!",
     "upToDate": "Up to date",
+    "updateCheckFailed": "Could not check",
     "exportDatabase": "Export Database",
     "exportDatabaseText": "This will securely download an anonymized copy of your database. All Wi-Fi passwords, Tuya keys, IPs, and names have been permanently erased.",
     "updatingText": "Pawbby Reborn is currently updating. This usually takes 1-2 minutes. The page will automatically refresh when complete.",
@@ -227,7 +228,7 @@
     "cleared": "Cache cleared. The app will now reload.",
     "exportDatabaseShare": "Once downloaded, join our [Discord Server](https://discord.gg/Tw43AKZkge) and drag-and-drop the file into the **#database-dump** channel to help us find new features!",
     "updating": "Updating...",
-    "updateManual": "A new version of the dashboard is available! However, automatic updates are disabled in your environment. Please run the upgrade commands manually."
+    "updateManual": "A new version of the dashboard is available! It cannot be installed from here. Update it the way you installed it, for example with Docker or in Home Assistant."
   },
   "users": {
     "title": "User Management",

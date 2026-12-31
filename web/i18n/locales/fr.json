@@ -155,6 +155,7 @@
     "checking": "Vérification...",
     "updateAvailable": "Mise à jour disponible !",
     "upToDate": "À jour",
+    "updateCheckFailed": "Échec de la vérification",
     "exportDatabase": "Exporter la base de données",
     "exportDatabaseText": "Télécharge une copie sécurisée et anonymisée de votre base de données.",
     "updatingText": "Pawbby Reborn est en cours de mise à jour. Cela prend généralement 1 à 2 minutes. La page s'actualisera automatiquement une fois terminé.",
@@ -227,7 +228,7 @@
     "cleared": "Cache vidé. L'application va maintenant se recharger.",
     "exportDatabaseShare": "Une fois le fichier téléchargé, rejoignez notre [serveur Discord](https://discord.gg/Tw43AKZkge) et glissez-le dans le salon **#database-dump** pour nous aider à découvrir de nouvelles fonctionnalités !",
     "updating": "Mise à jour...",
-    "updateManual": "Une nouvelle version du tableau de bord est disponible ! Les mises à jour automatiques sont toutefois désactivées dans votre environnement. Veuillez exécuter manuellement les commandes de mise à jour."
+    "updateManual": "Une nouvelle version du tableau de bord est disponible ! Elle ne peut pas être installée d'ici. Mettez-le à jour de la même façon que vous l'avez installé, par exemple avec Docker ou dans Home Assistant."
   },
   "users": {
     "title": "Gestion des utilisateurs",

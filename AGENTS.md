@@ -11,7 +11,7 @@ This file is for AI coding agents. Read the guide of a folder before changing so
 | `web/prisma` | [web/prisma/AGENTS.md](web/prisma/AGENTS.md) | Database schema and migrations |
 | `web/tests` | [web/tests/AGENTS.md](web/tests/AGENTS.md) | Automated tests |
 
-Other places: `docs/` is the website, `VALUES.md` and `DP105_SETTINGS.md` describe the protocol of the box, `OIDC.md` single sign-on and `UPGRADING.md` what users must do after an update. `upgrade.sh` and `ecosystem.config.cjs` are used by installations without Docker.
+Other places: `docs/` is the website, `VALUES.md` and `DP105_SETTINGS.md` describe the protocol of the box, `OIDC.md` single sign-on and `UPGRADING.md` what users must do after an update. `upgrade.sh` and `ecosystem.config.cjs` are used by installations without Docker. The address of the project is `repository` in `web/package.json`: use that in the app, so that a fork can change it in one place.
 
 ## Commands
 
