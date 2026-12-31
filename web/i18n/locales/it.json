@@ -498,6 +498,15 @@
       "confirmReset": "Azzerare il contatore della capsula deodorante sulla lettiera? Fallo dopo aver inserito una nuova capsula.",
       "lastReset": "Ultimo azzeramento: {date}"
     },
+    "deepClean": {
+      "title": "Promemoria pulizia a fondo",
+      "description": "Cambia tutta la lettiera e lava la cassetta dopo un certo numero di visite",
+      "visits": "{n} visite",
+      "progress": "{count} visite su {total} dal {date}",
+      "done": "Segna come pulita",
+      "confirm": "Hai lavato la lettiera? Le visite verranno contate di nuovo da zero.",
+      "saveFailed": "Impossibile salvare il promemoria."
+    },
     "confirm": {
       "safetyTitle": "Avviso di sicurezza",
       "safetyText": "**Non avviare mai un ciclo manuale se un gatto è dentro o vicino alla lettiera.**\n\nProcedendo, ti assumi la piena responsabilità di verificare che la macchina sia libera e sicura da azionare.",
@@ -516,6 +525,8 @@
       "reset-deodorizer": "Capsula deodorante azzerata per {days} giorni.",
       "deodorizer-low": "La capsula deodorante è quasi esaurita. Tieni pronta una nuova.",
       "deodorizer-empty": "La capsula deodorante è esaurita. Sostituiscila e azzera il contatore.",
+      "deep-clean-due": "La lettiera è stata usata {count} volte dall'ultima pulizia a fondo. È ora di lavarla.",
+      "deep-cleaned": "La lettiera è stata pulita a fondo.",
       "settings-changed": "Impostazione del dispositivo modificata tramite Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (modifica tramite Pawbby Reborn)",
       "podCounterReset": "Contatore della capsula deodorante azzerato sul dispositivo (tramite Pawbby Reborn).",

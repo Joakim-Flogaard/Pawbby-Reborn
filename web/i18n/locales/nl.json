@@ -498,6 +498,15 @@
       "confirmReset": "De teller van de geurcapsule op de kattenbak resetten? Doe dit na het plaatsen van een nieuwe capsule.",
       "lastReset": "Laatst gereset: {date}"
     },
+    "deepClean": {
+      "title": "Herinnering grote schoonmaak",
+      "description": "Ververs na een aantal bezoeken al het grit en was de bak",
+      "visits": "{n} bezoeken",
+      "progress": "{count} van {total} bezoeken sinds {date}",
+      "done": "Schoongemaakt",
+      "confirm": "Heb je de kattenbak gewassen? De bezoeken worden dan weer vanaf nul geteld.",
+      "saveFailed": "De herinnering kon niet worden opgeslagen."
+    },
     "confirm": {
       "safetyTitle": "Veiligheidswaarschuwing",
       "safetyText": "**Start nooit een handmatige cyclus als er een kat in of bij de kattenbak is.**\n\nAls je doorgaat, ben je er zelf volledig verantwoordelijk voor dat de machine vrij is en veilig kan draaien.",
@@ -516,6 +525,8 @@
       "reset-deodorizer": "Geurcapsule gereset voor {days} dagen.",
       "deodorizer-low": "De geurcapsule is bijna op. Leg een nieuwe klaar.",
       "deodorizer-empty": "De geurcapsule is op. Vervang hem en reset de teller.",
+      "deep-clean-due": "De kattenbak is {count} keer gebruikt sinds de laatste grote schoonmaak. Tijd om hem te wassen.",
+      "deep-cleaned": "De kattenbak is grondig schoongemaakt.",
       "settings-changed": "Apparaatinstelling gewijzigd via Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (gewijzigd via Pawbby Reborn)",
       "podCounterReset": "Teller van de geurcapsule gereset op het apparaat (via Pawbby Reborn).",

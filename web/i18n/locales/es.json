@@ -498,6 +498,15 @@
       "confirmReset": "¿Reiniciar el contador de la cápsula desodorante del arenero? Hazlo después de poner una cápsula nueva.",
       "lastReset": "Último reinicio: {date}"
     },
+    "deepClean": {
+      "title": "Aviso de limpieza a fondo",
+      "description": "Cambia toda la arena y lava el arenero tras un número de visitas",
+      "visits": "{n} visitas",
+      "progress": "{count} de {total} visitas desde el {date}",
+      "done": "Marcar como limpio",
+      "confirm": "¿Has lavado el arenero? Las visitas volverán a contarse desde cero.",
+      "saveFailed": "No se pudo guardar el aviso."
+    },
     "confirm": {
       "safetyTitle": "Aviso de seguridad",
       "safetyText": "**Nunca inicies un ciclo manual si hay un gato dentro o cerca del arenero.**\n\nAl continuar, asumes toda la responsabilidad de asegurarte de que la máquina está despejada y es seguro ponerla en marcha.",
@@ -516,6 +525,8 @@
       "reset-deodorizer": "Cápsula desodorante reiniciada a {days} días.",
       "deodorizer-low": "La cápsula desodorante está casi agotada. Ten una nueva preparada.",
       "deodorizer-empty": "La cápsula desodorante está agotada. Cámbiala y reinicia su contador.",
+      "deep-clean-due": "El arenero se ha usado {count} veces desde la última limpieza a fondo. Es hora de lavarlo.",
+      "deep-cleaned": "El arenero se limpió a fondo.",
       "settings-changed": "Ajuste del dispositivo cambiado desde Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (cambiado desde Pawbby Reborn)",
       "podCounterReset": "Contador de la cápsula desodorante reiniciado en el dispositivo (desde Pawbby Reborn).",

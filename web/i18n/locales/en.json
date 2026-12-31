@@ -498,6 +498,15 @@
       "confirmReset": "Reset the deodorizing pod counter on the litter box? Do this after inserting a new pod.",
       "lastReset": "Last Reset: {date}"
     },
+    "deepClean": {
+      "title": "Deep Clean Reminder",
+      "description": "Replace all litter and wash the box after a number of visits",
+      "visits": "{n} visits",
+      "progress": "{count} of {total} visits since {date}",
+      "done": "Mark as Cleaned",
+      "confirm": "Did you wash the litter box? The visits are then counted from zero again.",
+      "saveFailed": "The reminder could not be saved."
+    },
     "confirm": {
       "safetyTitle": "Safety Warning",
       "safetyText": "**Never initiate a manual cycle if a cat is inside or near the litter box.**\n\nBy proceeding, you accept full responsibility for ensuring the machine is clear and safe to operate.",
@@ -516,6 +525,8 @@
       "reset-deodorizer": "Deodorizing pod reset for {days} days.",
       "deodorizer-low": "The deodorizing pod is almost used up. Get a new one ready.",
       "deodorizer-empty": "The deodorizing pod is used up. Replace it and reset its counter.",
+      "deep-clean-due": "The litter box was used {count} times since the last deep clean. Time to wash it.",
+      "deep-cleaned": "The litter box was deep cleaned.",
       "settings-changed": "Device setting changed via Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (changed via Pawbby Reborn)",
       "podCounterReset": "Deodorizing pod counter reset on the device (via Pawbby Reborn).",
