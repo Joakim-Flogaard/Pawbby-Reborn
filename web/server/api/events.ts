@@ -1,5 +1,8 @@
 import prisma from '../utils/prisma'
 
+const HOUR = 3600 * 1000
+const MAX_EVENTS = 500 // Without a date
+
 export default defineEventHandler(async (event) => {
   const method = event.method
 
@@ -33,13 +36,21 @@ export default defineEventHandler(async (event) => {
 
   if (!deviceId) return { events: [] }
 
+  const where = { deviceId, type: { not: 'tuya-raw-data' } }
+
+  // The page knows the time zone of the user, so it gets every event that is on this date somewhere in the world
+  let period
+  if (query.date) {
+    const start = Date.parse(`${query.date}T00:00:00Z`)
+    if (Number.isNaN(start)) throw createError({ statusCode: 400, statusMessage: 'Invalid date' })
+    period = { gte: new Date(start - 14 * HOUR), lt: new Date(start + 36 * HOUR) }
+  }
   const dbEvents = await prisma.litterEvent.findMany({
-    where: { 
-      deviceId,
-      type: { not: 'tuya-raw-data' }
-    },
-    orderBy: { timestamp: 'desc' }
+    where: { ...where, timestamp: period },
+    orderBy: { timestamp: 'desc' },
+    take: period ? undefined : MAX_EVENTS
   })
+  const oldest = await prisma.litterEvent.findFirst({ where, orderBy: { timestamp: 'asc' }, select: { timestamp: true } })
 
   const pets = await prisma.pet.findMany()
   const user = await prisma.user.findFirst()
@@ -55,9 +66,10 @@ export default defineEventHandler(async (event) => {
   const mappedLogs = dbEvents.map(e => {
     // The page describes the event in the user's language
     let details: any = null
-    if ((e.type === 'reset-deodorizer' || e.type === 'settings-changed') && e.rawData) {
+    if ((e.type === 'reset-deodorizer' || e.type === 'settings-changed' || e.type === 'deep-clean-due' || e.type.startsWith('health-')) && e.rawData) {
       try {
         details = JSON.parse(e.rawData)
+        if (details.fromWeight) details.from = formatWeight(details.fromWeight)
       } catch (err) {}
     }
 
@@ -89,5 +101,5 @@ export default defineEventHandler(async (event) => {
     }
   })
 
-  return { events: mappedLogs }
+  return { events: mappedLogs, oldest: oldest?.timestamp.toISOString() ?? null }
 })

@@ -79,7 +79,51 @@
     "exportEmpty": "Keine Daten zum Exportieren vorhanden.",
     "exportFailed": "Beim Vorbereiten der Exportdaten ist ein Fehler aufgetreten.",
     "noEmail": "Keine E-Mail",
-    "passwordFailed": "Passwort konnte nicht aktualisiert werden"
+    "passwordFailed": "Passwort konnte nicht aktualisiert werden",
+    "healthAlerts": "Gesundheitshinweise",
+    "healthAlertsHint": "Erscheinen im Verlauf und werden an Ihren Webhook gesendet. Lassen Sie ein Feld leer, um diesen Hinweis auszuschalten. Sie ersetzen keinen Tierarzt.",
+    "noVisitHours": "Kein Besuch seit (Stunden)",
+    "visitIncreasePercent": "Mehr Besuche als üblich (%)",
+    "weightChangePercent": "Gewichtsänderung in einem Monat (%)",
+    "saveFailed": "Speichern fehlgeschlagen. Prüfen Sie die Werte."
+  },
+  "vet": {
+    "title": "Tierarztbesuche",
+    "add": "Hinzufügen",
+    "date": "Datum",
+    "reason": "Grund",
+    "reasonPlaceholder": "Zum Beispiel jährliche Untersuchung",
+    "notes": "Notizen",
+    "empty": "Noch keine Besuche. Sie können auch frühere Besuche mit ihrem Datum hinzufügen.",
+    "vet": "Tierarzt",
+    "box": "Katzentoilette",
+    "chartLabel": "{name} (Tierarzt)",
+    "confirmDelete": "Diesen Tierarztbesuch löschen?",
+    "loadFailed": "Die Tierarztbesuche konnten nicht geladen werden.",
+    "saveFailed": "Der Besuch konnte nicht gespeichert werden.",
+    "deleteFailed": "Der Besuch konnte nicht gelöscht werden."
+  },
+  "vetReport": {
+    "open": "Bericht für den Tierarzt",
+    "print": "Drucken oder als PDF speichern",
+    "period": "Zeitraum",
+    "months": "{n} Monate",
+    "born": "Geboren am {date}",
+    "litterBox": "Besuche der Katzentoilette",
+    "noVisits": "In diesem Zeitraum wurden keine Besuche dieser Katze erfasst.",
+    "week": "Woche ab",
+    "month": "Monat",
+    "total": "Gesamter Zeitraum",
+    "visits": "Besuche",
+    "perDay": "Pro Tag",
+    "weight": "Gewicht",
+    "duration": "Dauer",
+    "explanation": "Gewicht und Dauer sind Durchschnittswerte, gemessen von der Katzentoilette. Katzen werden an ihrem Gewicht erkannt, daher kann ein Besuch fehlen oder zu einer anderen Katze gehören. Tage ohne Besuche zählen bei der Anzahl pro Tag nicht mit, da die Katzentoilette ausgeschaltet gewesen sein kann.",
+    "alerts": "Gesundheitswarnungen",
+    "noAlerts": "In diesem Zeitraum gab es keine Warnungen.",
+    "vetVisits": "Alle Tierarztbesuche",
+    "noVetVisits": "Es wurden keine Tierarztbesuche hinzugefügt.",
+    "loadFailed": "Der Bericht konnte nicht geladen werden."
   },
   "settings": {
     "title": "Einstellungen",
@@ -122,6 +166,8 @@
       "url": "Webhook-URL",
       "urlPlaceholder": "Discord-, Slack- oder ntfy-URL einfügen...",
       "textOnlyHint": "Für ntfy und andere Dienste, die die Nachricht so anzeigen, wie sie gesendet wird. Für Discord und Slack ausgeschaltet lassen.",
+      "language": "Sprache der Benachrichtigungen",
+      "languageHint": "Auch für die Gesundheitswarnungen in Home Assistant",
       "testSuccess": "Testbenachrichtigung erfolgreich gesendet!",
       "testFailed": "Testbenachrichtigung konnte nicht gesendet werden. Prüfen Sie die URL.",
       "textOnly": "Nur als Text senden",
@@ -149,6 +195,20 @@
       "empty": "Behälter leeren",
       "flatten": "Streu glätten",
       "hardware": "Hardware-Warnungen"
+    },
+    "backups": {
+      "description": "Jede Nacht wird neben der Datenbank eine Kopie aller Daten gespeichert. Die letzten 7 Tage mit einem Backup bleiben erhalten.",
+      "daily": "Jede Nacht sichern",
+      "create": "Jetzt sichern",
+      "creating": "Wird gesichert...",
+      "createFailed": "Backup konnte nicht erstellt werden.",
+      "empty": "Es gibt noch keine Backups.",
+      "downloadHint": "Bewahren Sie auch einen Download auf einem anderen Gerät auf: Diese Backups gehen verloren, wenn der Datenträger ausfällt. Halten Sie ihn privat, denn er enthält die Schlüssel und Einstellungen dieser App.",
+      "restore": "Wiederherstellen",
+      "restoring": "Wird wiederhergestellt...",
+      "confirm": "Backup vom {date} wiederherstellen?\n\nAlles nach diesem Zeitpunkt wird ersetzt, auch Besuche, Katzen, Einstellungen, Konten und Passwörter. Die App erstellt zuerst ein Backup des aktuellen Stands.",
+      "restored": "Das Backup wurde wiederhergestellt. Die Seite wird jetzt neu geladen.",
+      "restoreFailed": "Backup konnte nicht wiederhergestellt werden. Es wurde nichts geändert."
     },
     "api": {
       "description": "Erstellen Sie einen API-Schlüssel, um Pawbby über externe Apps zu steuern.",
@@ -317,7 +377,7 @@
     },
     "record": {
       "title": "Detailliertes Protokoll",
-      "pawIdHint": "PawID erkennt Katzen anhand ihres Gewichts. Bitte aktualisieren Sie es umgehend, wenn sich das Gewicht Ihrer Katze ändert.",
+      "pawIdHint": "PawID erkennt jede Katze an ihrem Gewicht bei den letzten Besuchen. Eine neue Katze wird anhand des Gewichts in ihrem Profil erkannt. Fehlt bei einem Besuch die Katze, ordnen Sie sie unten zu, damit PawID dazulernt.",
       "unknownCats": "Unbekannte Katzen",
       "assign": "Zuordnen",
       "empty": "Keine Einträge gefunden.",
@@ -331,7 +391,8 @@
       "avgWeight": "Durchschnittsgewicht ({unit})",
       "avgDuration": "Durchschnittsdauer (Sekunden)",
       "estWaste": "Geschätzte Abfallmenge (g)",
-      "empty": "Keine Verlaufsdaten vorhanden."
+      "empty": "Keine Verlaufsdaten vorhanden.",
+      "days": "{n} Tage"
     },
     "settings": {
       "title": "Katzentoiletten-Einstellungen",
@@ -461,6 +522,15 @@
       "confirmReset": "Zähler der Geruchskapsel an der Katzentoilette zurücksetzen? Tun Sie das nach dem Einsetzen einer neuen Kapsel.",
       "lastReset": "Zuletzt zurückgesetzt: {date}"
     },
+    "deepClean": {
+      "title": "Erinnerung an Grundreinigung",
+      "description": "Nach einer Anzahl von Besuchen die Streu komplett wechseln und die Toilette auswaschen",
+      "visits": "{n} Besuche",
+      "progress": "{count} von {total} Besuchen seit {date}",
+      "done": "Als gereinigt markieren",
+      "confirm": "Haben Sie die Katzentoilette gereinigt? Die Besuche werden dann wieder ab null gezählt.",
+      "saveFailed": "Die Erinnerung konnte nicht gespeichert werden."
+    },
     "confirm": {
       "safetyTitle": "Sicherheitswarnung",
       "safetyText": "**Starten Sie niemals einen manuellen Zyklus, wenn eine Katze in oder nahe der Katzentoilette ist.**\n\nWenn Sie fortfahren, übernehmen Sie die volle Verantwortung dafür, dass das Gerät frei ist und sicher betrieben werden kann.",
@@ -477,6 +547,10 @@
       "toileted": "{name} hat die Katzentoilette benutzt (Gewicht: {weight}, Dauer: {seconds} s)",
       "quick-visit": "{name} war da, hat die Toilette aber nicht benutzt (Gewicht: {weight}, Dauer: {seconds} s)",
       "reset-deodorizer": "Geruchskapsel auf {days} Tage zurückgesetzt.",
+      "deodorizer-low": "Die Geruchskapsel ist fast aufgebraucht. Halten Sie eine neue bereit.",
+      "deodorizer-empty": "Die Geruchskapsel ist aufgebraucht. Ersetzen Sie sie und setzen Sie den Zähler zurück.",
+      "deep-clean-due": "Die Katzentoilette wurde seit der letzten Grundreinigung {count}-mal benutzt. Zeit, sie auszuwaschen.",
+      "deep-cleaned": "Die Katzentoilette wurde gründlich gereinigt.",
       "settings-changed": "Geräteeinstellung über Pawbby Reborn geändert.",
       "settingChanged": "{setting}: {value} (über Pawbby Reborn geändert)",
       "podCounterReset": "Zähler der Geruchskapsel am Gerät zurückgesetzt (über Pawbby Reborn).",
@@ -493,6 +567,9 @@
       "lid-replaced": "Der Deckel wurde wieder auf die Katzentoilette gesetzt.",
       "bin-removed": "Sicherheitsmeldung: Der Auffangbehälter wurde entfernt.",
       "bin-replaced": "Der Auffangbehälter wurde eingesetzt.",
+      "health-no-visit": "Gesundheitshinweis: {name} hat die Katzentoilette seit {hours} Stunden nicht benutzt.",
+      "health-many-visits": "Gesundheitshinweis: {name} hat die Katzentoilette in 24 Stunden {count}-mal benutzt. Üblich sind {usual}.",
+      "health-weight": "Gesundheitshinweis: Das Gewicht von {name} hat sich in einem Monat um {percent} % geändert, von {from} auf {weight}.",
       "litter-added": "{weight} frische Streu wurde in die Box gefüllt.",
       "litter-removed": "{weight} Streu wurde aus der Box entnommen.",
       "bin-normal": "Der Füllstand des Auffangbehälters ist wieder normal.",
@@ -500,7 +577,9 @@
       "litter-low": "Sensorwarnung: Wenig Streu. Bitte nachfüllen.",
       "litter-sufficient": "Es ist wieder ausreichend Streu vorhanden.",
       "drum-removed": "Sicherheitsmeldung: Die Trommel/Walze wurde aus der Katzentoilette entfernt.",
-      "drum-installed": "Die Trommel/Walze wurde wieder eingesetzt."
+      "drum-installed": "Die Trommel/Walze wurde wieder eingesetzt.",
+      "device-offline": "Die Katzentoilette ist offline. Besuche und Warnungen werden erst wieder erfasst, wenn sie verbunden ist.",
+      "device-online": "Die Katzentoilette ist wieder online."
     }
   },
   "oidc": {
@@ -673,11 +752,13 @@
       "cleanCompleted": "`clean-completed` — Reinigungszyklus erfolgreich beendet",
       "flatten": "`flatten` / `auto-flatten` — Streubett geglättet",
       "empty": "`empty` — Zyklus zum Leeren der Trommel",
+      "deodorizer": "`deodorizer-low` / `deodorizer-empty` — Geruchskapsel hält noch 3 Tage / ist aufgebraucht",
       "binFull": "`bin-full` / `bin-normal` — Auffangbehälter voll / geleert",
       "binRemoved": "`bin-removed` / `bin-replaced` — Abfallschublade entnommen / wieder eingesetzt",
       "lid": "`lid-removed` / `lid-replaced` — Obere Abdeckung abgenommen / wieder aufgesetzt",
       "drum": "`drum-removed` / `drum-installed` — Haupttrommel entfernt / eingesetzt",
       "litter": "`litter-low` / `litter-sufficient` — Warnung wegen wenig Streu / Füllstand normal",
+      "connection": "`device-offline` / `device-online` — Katzentoilette getrennt / wieder verbunden",
       "automation": "Beispiel für eine Home Assistant Automation (sofortige Besuchsmeldung)",
       "topics": "Übersicht der MQTT-Topics",
       "eventStream": "Live-Ereignisstrom:",
@@ -695,7 +776,36 @@
       "entitySensors": "**Sensoren:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Binärsensoren:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Aktionstasten:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Geräte pro Katze:** Jedes Haustier wird als eigenes Home Assistant Gerät angelegt, mit Gewichtsmessung (`state_class: measurement`), Besuchsdauer, heutigen Besuchen und Zeitpunkt der letzten Nutzung."
+      "entityCats": "**Geräte pro Katze:** Jedes Haustier wird als eigenes Home Assistant Gerät angelegt, mit Gewichtsmessung (`state_class: measurement`), Besuchsdauer, heutigen Besuchen und Zeitpunkt der letzten Nutzung.",
+      "entityHealth": "**Health Alert:** Katzen mit eingeschalteten Gesundheitshinweisen erhalten zusätzlich eine Ereignis-Entität mit den Ereignistypen `health-no-visit`, `health-many-visits` und `health-weight`. Ihr Attribut `message` (auf Englisch) kann direkt in einer Benachrichtigung verwendet werden."
     }
+  },
+  "push": {
+    "unknownCat": "Eine unbekannte Katze",
+    "visit": "🐈 **{name}** hat gerade die Katzentoilette benutzt!\n- **Gewicht**: {weight}\n- **Dauer**: {duration}",
+    "cleanCompleted": "✨ Reinigung erfolgreich abgeschlossen.",
+    "autoClean": "🧹 Automatische Reinigung gestartet.",
+    "manualClean": "🧹 Manuelle Reinigung gestartet.",
+    "flatten": "🔄 Die Streu wird geglättet.",
+    "empty": "🗑️ Die Katzentoilette wird geleert.",
+    "lidRemoved": "⚠️ Der Deckel der Katzentoilette wurde abgenommen!",
+    "binRemoved": "⚠️ Der Abfallbehälter wurde aus der Katzentoilette entfernt!",
+    "binFull": "🗑️ Der Abfallbehälter ist voll und muss geleert werden.",
+    "binNormal": "✅ Der Abfallbehälter ist nicht mehr voll.",
+    "litterLow": "⚠️ Es ist nur noch wenig Streu vorhanden. Bitte nachfüllen.",
+    "litterSufficient": "✅ Es ist wieder genug Streu vorhanden.",
+    "drumRemoved": "⚠️ Die Trommel wurde aus der Katzentoilette entfernt!",
+    "offline": "📡 **{name}** ist offline. Bis zur Rückkehr fehlen Besuche und Warnungen.",
+    "online": "✅ **{name}** ist wieder online.",
+    "podLastDay": "🌸 Die Geruchskapsel von **{name}** ist in 1 Tag aufgebraucht.",
+    "podLow": "🌸 Die Geruchskapsel von **{name}** ist in {days} Tagen aufgebraucht.",
+    "podEmpty": "🌸 Die Geruchskapsel von **{name}** ist aufgebraucht. Ersetzen Sie sie und setzen Sie den Zähler zurück.",
+    "deepClean": "🧽 **{name}** wurde seit der letzten Grundreinigung {count}-mal benutzt. Zeit für die nächste.",
+    "noVisit": "🚨 **{name}** hat die Katzentoilette seit {hours} Stunden nicht benutzt.",
+    "noVisitUnknown": "Seitdem haben unbekannte Katzen sie benutzt ({count}×), was {name} gewesen sein könnte.",
+    "manyVisits": "🚨 **{name}** hat die Katzentoilette in 24 Stunden {count}-mal benutzt. Üblich ist {usual}.",
+    "weightLost": "🚨 **{name}** hat in einem Monat {percent}% abgenommen: von {from} auf {weight}.",
+    "weightGained": "🚨 **{name}** hat in einem Monat {percent}% zugenommen: von {from} auf {weight}.",
+    "test": "✅ **PAWBBY Reborn**: Die Push-Benachrichtigungen sind richtig eingerichtet!"
   }
 }

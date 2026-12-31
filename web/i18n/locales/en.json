@@ -79,7 +79,51 @@
     "exportEmpty": "No data available to export.",
     "exportFailed": "An error occurred while preparing the export data.",
     "noEmail": "No email",
-    "passwordFailed": "Failed to update password"
+    "passwordFailed": "Failed to update password",
+    "healthAlerts": "Health alerts",
+    "healthAlertsHint": "Shown on the timeline and sent to your webhook. Leave a field empty to turn that alert off. They do not replace a vet.",
+    "noVisitHours": "No visit for (hours)",
+    "visitIncreasePercent": "More visits than usual (%)",
+    "weightChangePercent": "Weight change in a month (%)",
+    "saveFailed": "Could not save. Check the values."
+  },
+  "vet": {
+    "title": "Vet Visits",
+    "add": "Add Visit",
+    "date": "Date",
+    "reason": "Reason",
+    "reasonPlaceholder": "Such as a yearly check-up",
+    "notes": "Notes",
+    "empty": "No visits yet. You can also add earlier visits, with their own date.",
+    "vet": "Vet",
+    "box": "Litter box",
+    "chartLabel": "{name} (vet)",
+    "confirmDelete": "Delete this vet visit?",
+    "loadFailed": "The vet visits could not be loaded.",
+    "saveFailed": "The visit could not be saved.",
+    "deleteFailed": "The visit could not be deleted."
+  },
+  "vetReport": {
+    "open": "Report for the Vet",
+    "print": "Print or Save as PDF",
+    "period": "Period",
+    "months": "{n} months",
+    "born": "Born {date}",
+    "litterBox": "Litter Box Visits",
+    "noVisits": "No visits of this cat were recorded in this period.",
+    "week": "Week from",
+    "month": "Month",
+    "total": "Whole period",
+    "visits": "Visits",
+    "perDay": "Per day",
+    "weight": "Weight",
+    "duration": "Duration",
+    "explanation": "Weight and duration are averages, measured by the litter box. Cats are recognized by their weight, so a visit can be missing or belong to another cat. Days without visits are left out of the number per day, because the litter box may have been off.",
+    "alerts": "Health Alerts",
+    "noAlerts": "There were no alerts in this period.",
+    "vetVisits": "All Vet Visits",
+    "noVetVisits": "No vet visits were added.",
+    "loadFailed": "The report could not be loaded."
   },
   "settings": {
     "title": "Settings",
@@ -122,6 +166,8 @@
       "url": "Webhook URL",
       "urlPlaceholder": "Paste Discord, Slack or ntfy URL...",
       "textOnlyHint": "For ntfy and other services that show the message as it is sent. Leave this off for Discord and Slack.",
+      "language": "Language of notifications",
+      "languageHint": "Also for the health alerts in Home Assistant",
       "testSuccess": "Test notification sent successfully!",
       "testFailed": "Failed to send test notification. Check the URL.",
       "textOnly": "Send as text only",
@@ -149,6 +195,20 @@
       "empty": "Empty Bin",
       "flatten": "Flatten Litter",
       "hardware": "Hardware Alerts"
+    },
+    "backups": {
+      "description": "A copy of everything is saved every night, next to the database. The last 7 days with a backup are kept.",
+      "daily": "Back up every night",
+      "create": "Back Up Now",
+      "creating": "Backing up...",
+      "createFailed": "Failed to make a backup.",
+      "empty": "There are no backups yet.",
+      "downloadHint": "Also keep a download on another device: these backups are lost when the disk fails. Keep it private, because it contains the keys and settings of this app.",
+      "restore": "Restore",
+      "restoring": "Restoring...",
+      "confirm": "Restore the backup of {date}?\n\nEverything after that moment is replaced, including visits, cats, settings, accounts and passwords. The app first makes a backup of how it is now.",
+      "restored": "The backup was restored. The page will now reload.",
+      "restoreFailed": "Failed to restore the backup. Nothing was changed."
     },
     "api": {
       "description": "Generate an API key to control Pawbby from external apps.",
@@ -317,7 +377,7 @@
     },
     "record": {
       "title": "Detailed Record",
-      "pawIdHint": "PawID matches cats based on their weight, so please update it promptly if there are any changes in your cat's weight.",
+      "pawIdHint": "PawID recognizes each cat by its weight on recent visits. A new cat is matched by the weight in its profile. If a visit has no cat, assign one below so PawID can learn.",
       "unknownCats": "Unknown cats",
       "assign": "Assign",
       "empty": "No records found.",
@@ -331,7 +391,8 @@
       "avgWeight": "Average Weight ({unit})",
       "avgDuration": "Average Duration (seconds)",
       "estWaste": "Estimated Waste Output (g)",
-      "empty": "No historical data available."
+      "empty": "No historical data available.",
+      "days": "{n} days"
     },
     "settings": {
       "title": "Litter Box Settings",
@@ -461,6 +522,15 @@
       "confirmReset": "Reset the deodorizing pod counter on the litter box? Do this after inserting a new pod.",
       "lastReset": "Last Reset: {date}"
     },
+    "deepClean": {
+      "title": "Deep Clean Reminder",
+      "description": "Replace all litter and wash the box after a number of visits",
+      "visits": "{n} visits",
+      "progress": "{count} of {total} visits since {date}",
+      "done": "Mark as Cleaned",
+      "confirm": "Did you wash the litter box? The visits are then counted from zero again.",
+      "saveFailed": "The reminder could not be saved."
+    },
     "confirm": {
       "safetyTitle": "Safety Warning",
       "safetyText": "**Never initiate a manual cycle if a cat is inside or near the litter box.**\n\nBy proceeding, you accept full responsibility for ensuring the machine is clear and safe to operate.",
@@ -477,6 +547,10 @@
       "toileted": "{name} used the litter box (Weight: {weight}, Duration: {seconds}s)",
       "quick-visit": "{name} visited but didn't use it (Weight: {weight}, Duration: {seconds}s)",
       "reset-deodorizer": "Deodorizing pod reset for {days} days.",
+      "deodorizer-low": "The deodorizing pod is almost used up. Get a new one ready.",
+      "deodorizer-empty": "The deodorizing pod is used up. Replace it and reset its counter.",
+      "deep-clean-due": "The litter box was used {count} times since the last deep clean. Time to wash it.",
+      "deep-cleaned": "The litter box was deep cleaned.",
       "settings-changed": "Device setting changed via Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (changed via Pawbby Reborn)",
       "podCounterReset": "Deodorizing pod counter reset on the device (via Pawbby Reborn).",
@@ -493,6 +567,9 @@
       "lid-replaced": "The lid was put back on the litter box.",
       "bin-removed": "Safety trigger: The waste collection bin was removed.",
       "bin-replaced": "The waste collection bin was installed.",
+      "health-no-visit": "Health alert: {name} has not used the litter box for {hours} hours.",
+      "health-many-visits": "Health alert: {name} used the litter box {count} times in 24 hours. The usual number is {usual}.",
+      "health-weight": "Health alert: the weight of {name} changed by {percent}% in a month, from {from} to {weight}.",
       "litter-added": "{weight} of fresh litter was added to the box.",
       "litter-removed": "{weight} of litter was removed from the box.",
       "bin-normal": "Waste bin level is back to normal.",
@@ -500,7 +577,9 @@
       "litter-low": "Sensor alert: Litter level is low. Refill required.",
       "litter-sufficient": "Litter level is back to sufficient.",
       "drum-removed": "Safety trigger: The drum/roller was removed from the litter box.",
-      "drum-installed": "The drum/roller was re-installed."
+      "drum-installed": "The drum/roller was re-installed.",
+      "device-offline": "The litter box is offline. Visits and warnings are missed until it is back.",
+      "device-online": "The litter box is online again."
     }
   },
   "oidc": {
@@ -673,11 +752,13 @@
       "cleanCompleted": "`clean-completed` — Cleaning cycle finished successfully",
       "flatten": "`flatten` / `auto-flatten` — Litter bed flattened",
       "empty": "`empty` — Drum emptying cycle",
+      "deodorizer": "`deodorizer-low` / `deodorizer-empty` — Deodorizing pod has 3 days left / is used up",
       "binFull": "`bin-full` / `bin-normal` — Waste bin full / emptied",
       "binRemoved": "`bin-removed` / `bin-replaced` — Waste drawer detached / re-inserted",
       "lid": "`lid-removed` / `lid-replaced` — Top cover removed / re-attached",
       "drum": "`drum-removed` / `drum-installed` — Main drum removed / installed",
       "litter": "`litter-low` / `litter-sufficient` — Litter level warning / normal",
+      "connection": "`device-offline` / `device-online` — Litter box disconnected / connected again",
       "automation": "Example Home Assistant Automation (Instant Visit Notification)",
       "topics": "MQTT Topics Reference",
       "eventStream": "Live Event Stream:",
@@ -695,7 +776,36 @@
       "entitySensors": "**Sensors:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Binary Sensors:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Action Buttons:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp."
+      "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp.",
+      "entityHealth": "**Health Alert:** Cats with health alerts turned on also get an event entity, with the event types `health-no-visit`, `health-many-visits` and `health-weight`. Its `message` attribute is ready to use in a notification."
     }
+  },
+  "push": {
+    "unknownCat": "An unknown cat",
+    "visit": "🐈 **{name}** just used the litter box!\n- **Weight**: {weight}\n- **Duration**: {duration}",
+    "cleanCompleted": "✨ Cleaning cycle completed successfully.",
+    "autoClean": "🧹 Auto-cleaning cycle started.",
+    "manualClean": "🧹 Manual cleaning cycle started.",
+    "flatten": "🔄 Smoothing/Flattening litter.",
+    "empty": "🗑️ Emptying litter box.",
+    "lidRemoved": "⚠️ Top cover/lid removed from the litter box!",
+    "binRemoved": "⚠️ Waste bin removed from the litter box!",
+    "binFull": "🗑️ Waste bin is full and needs to be emptied.",
+    "binNormal": "✅ Waste bin is no longer full.",
+    "litterLow": "⚠️ Litter level is low. Please refill the litter box.",
+    "litterSufficient": "✅ Litter level is sufficient.",
+    "drumRemoved": "⚠️ Drum/roller removed from the litter box!",
+    "offline": "📡 **{name}** is offline. Visits and warnings are missed until it is back.",
+    "online": "✅ **{name}** is online again.",
+    "podLastDay": "🌸 The deodorizing pod of **{name}** runs out in 1 day.",
+    "podLow": "🌸 The deodorizing pod of **{name}** runs out in {days} days.",
+    "podEmpty": "🌸 The deodorizing pod of **{name}** has run out. Replace it and reset its counter.",
+    "deepClean": "🧽 **{name}** was used {count} times since its last deep clean. Time to wash it.",
+    "noVisit": "🚨 **{name}** has not used the litter box for {hours} hours.",
+    "noVisitUnknown": "Unknown cats used it since then ({count}×), which could be {name}.",
+    "manyVisits": "🚨 **{name}** used the litter box {count} times in 24 hours. The usual number is {usual}.",
+    "weightLost": "🚨 **{name}** lost {percent}% in a month: from {from} to {weight}.",
+    "weightGained": "🚨 **{name}** gained {percent}% in a month: from {from} to {weight}.",
+    "test": "✅ **PAWBBY Reborn**: Webhook push notifications are successfully configured!"
   }
 }

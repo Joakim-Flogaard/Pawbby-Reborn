@@ -9,7 +9,9 @@ export interface User {
   weightUnit?: 'kg' | 'lb'
   webhookUrl?: string
   webhookTextOnly?: boolean
+  webhookLanguage?: string
   timezone?: string
+  enableAutomatedBackups?: boolean
   role?: string
   apiKey?: string
   mqttEnabled?: boolean
@@ -18,6 +20,12 @@ export interface User {
   mqttUsername?: string
   mqttPassword?: string
   mqttBaseTopic?: string
+}
+
+export interface Backup {
+  name: string
+  createdAt: string
+  size: number // Bytes
 }
 
 export interface OidcConfig {
@@ -45,6 +53,43 @@ export interface Pet {
   birthDate?: string // YYYY-MM-DD
   weight: number
   imageBase64?: string
+  healthAlerts?: boolean
+  // An empty limit turns that alert off
+  noVisitHours?: number | null | ''
+  visitIncreasePercent?: number | null | ''
+  weightChangePercent?: number | null | ''
+}
+
+export interface VetVisit {
+  id: string
+  petId: string
+  date: string // YYYY-MM-DD
+  weight: number | null // kg
+  reason: string | null
+  notes: string | null
+}
+
+export interface VetHistory {
+  visits: VetVisit[] // Newest first
+  boxWeights: { date: string; weight: number }[] // Average per week, in kg
+}
+
+interface VetReportPart {
+  visits: number
+  visitsPerDay: number | null
+  weight: number | null // Average, in kg
+  duration: number | null // Average, in seconds
+}
+
+export interface VetReport {
+  pet: Pick<Pet, 'id' | 'name' | 'birthDate'>
+  from: string
+  to: string
+  byWeek: boolean // Or by month
+  total: VetReportPart
+  periods: (VetReportPart & { start: string })[]
+  alerts: { type: string; date: string; weight: number | null; details: Record<string, number> }[]
+  vetVisits: VetVisit[]
 }
 
 export interface DeviceSettings {
@@ -119,6 +164,9 @@ export interface Device {
   tuyaRegion?: string
   deodorizerLastReset?: string
   deodorizerDuration?: number
+  deepCleanVisits?: number | null
+  deepCleanedAt?: string | null
+  deepCleanCount?: number | null
   lastHeartbeat?: string
   status: 'Ready' | 'Cleaning' | 'Flattening' | 'Emptying' | 'Error'
   lastToileted: string
@@ -190,6 +238,20 @@ export const useApi = () => {
     return await $fetch('/api/users', { method: 'POST', body: userData })
   }
 
+  const getBackups = async (): Promise<Backup[]> => {
+    const { backups } = await $fetch('/api/backups') as any
+    return backups
+  }
+
+  const createBackup = async (): Promise<Backup[]> => {
+    const { backups } = await $fetch('/api/backups', { method: 'POST', body: {} }) as any
+    return backups
+  }
+
+  const restoreBackup = async (name: string) => {
+    await $fetch('/api/backups/restore', { method: 'POST', body: { name } })
+  }
+
   const getOidcConfig = async (): Promise<OidcConfig | null> => {
     const { config } = await $fetch('/api/oidc/config') as any
     return config
@@ -233,6 +295,23 @@ export const useApi = () => {
     await $fetch('/api/pets', { method: 'DELETE', query: { id } })
   }
 
+  const getVetHistory = async (petId: string): Promise<VetHistory> => {
+    return await $fetch('/api/vet-visits', { query: { petId } }) as VetHistory
+  }
+
+  const getVetReport = async (petId: string, days: number): Promise<VetReport> => {
+    return await $fetch('/api/vet-report', { query: { petId, days } }) as VetReport
+  }
+
+  /** Add a visit, or change it when it has an id. */
+  const saveVetVisit = async (visit: Omit<VetVisit, 'id'> & { id?: string }) => {
+    await $fetch('/api/vet-visits', { method: 'POST', body: visit })
+  }
+
+  const deleteVetVisit = async (id: string) => {
+    await $fetch('/api/vet-visits', { method: 'DELETE', query: { id } })
+  }
+
   const clearCache = async () => {
     // Only reload the page now, database manages state
   }
@@ -257,9 +336,9 @@ export const useApi = () => {
   }
 
   const getDevice = async (id: string) => {}
-  const getLogs = async (deviceId: string): Promise<DeviceLog[]> => {
-    const { events } = await $fetch(`/api/events?deviceId=${deviceId}`) as any
-    return events
+  /** The events on and around a date (YYYY-MM-DD), or the latest ones without a date, and the time of the oldest event. */
+  const getLogs = async (deviceId: string, date?: string): Promise<{ events: DeviceLog[]; oldest: string | null }> => {
+    return await $fetch('/api/events', { query: { deviceId, date: date || undefined } }) as any
   }
 
   const createEvent = async (data: any) => {
@@ -331,6 +410,9 @@ export const useApi = () => {
     addUser,
     generateApiKey,
     updateUser,
+    getBackups,
+    createBackup,
+    restoreBackup,
     getOidcConfig,
     updateOidcConfig,
     testOidcProvider,
@@ -355,6 +437,10 @@ export const useApi = () => {
     addPet,
     updatePet,
     deletePet,
+    getVetHistory,
+    getVetReport,
+    saveVetVisit,
+    deleteVetVisit,
     resizeImage,
     clearCache
   }

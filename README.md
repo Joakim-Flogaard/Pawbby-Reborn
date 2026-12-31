@@ -11,16 +11,50 @@ Say goodbye to slow app loading times, server outages, and data privacy concerns
 
 ---
 
+## 📸 Screenshots
+
+| The litter box | Timeline | Charts |
+| :---: | :---: | :---: |
+| <img src="docs/assets/images/screenshots/box.png" width="250" alt="The litter box with the number of visits today, the litter level, the waste bin and the deodorizing pod"> | <img src="docs/assets/images/screenshots/timeline.png" width="250" alt="A timeline of visits and cleaning cycles, with the name and weight of each cat"> | <img src="docs/assets/images/screenshots/charts.png" width="250" alt="A chart with the average weight of two cats over 30 days"> |
+| **Settings and reminders** | **Vet visits** | **Report for the vet** |
+| <img src="docs/assets/images/screenshots/settings.png" width="250" alt="The quiet period, the litter type and a reminder for a deep clean after 200 visits"> | <img src="docs/assets/images/screenshots/vet-visits.png" width="250" alt="A list of vet visits, with a chart that compares the scale of the vet with the litter box"> | <img src="docs/assets/images/screenshots/vet-report.png" width="250" alt="A page to print, with the weight and visits of a cat per month"> |
+
+*The cats and their data are made up.*
+
+---
+
 ## ✨ Features
 
-- **100% Local & Private:** Your cat's data never leaves your house. The dashboard talks directly to the litter box over your local Wi-Fi, completely bypassing the Tuya/Pawbby cloud.
-- **Beautiful Dashboard:** Monitor your litter box's status, waste bin capacity, and litter levels in real-time through a stunning, mobile-friendly web app.
-- **Full Device Settings:** Everything the original app could configure, now local: auto-clean on/off and delay, quiet period, soft clumps mode, screen auto-off and lock, deodorizer counter reset — from the dashboard, the REST API or Home Assistant. The box's weight unit and time zone follow your account settings automatically.
-- **Multi-Cat Tracking:** Automatically identifies which cat used the box based on their weight and tracks their bathroom habits and weight trends over time.
-- **Push Notifications:** Easily integrate with Home Assistant, Discord, Slack, or Ntfy to receive instant alerts when a cat uses the box or when the waste bin is full.
-- **Built-In Setup Wizard:** No more scary packet sniffing! Pawbby Reborn features a beautifully illustrated, step-by-step setup wizard that guides you through connecting your device securely in under 5 minutes.
+### 🐈 Your cats
+
+- **Multi-Cat Tracking:** Recognizes which cat used the box by its weight, and keeps recognizing it when that slowly changes. You can assign a visit to another cat afterwards.
+- **Charts:** The number of visits and the weight of each cat over 7, 30 or 90 days.
+- **Health Alerts:** Get a warning when a cat has not used the box for a day, goes much more often than usual, or gains or loses weight. The limits can be set for each cat. Off by default, and not a replacement for a vet.
+- **Vet Visits:** Keep the date, weight, reason and notes of every visit, also of earlier years, and compare the scale of the vet with the one in the box.
+- **Report for the Vet:** Print the weight, visits, health alerts and vet visits of a cat, or save them as a PDF.
+
+### 🧹 The litter box
+
+- **Live Status:** See the litter level, the waste bin and warnings, such as a lid that is open, and start a cleaning cycle from your phone.
+- **Full Device Settings:** Everything the original app could configure: auto-clean and its delay, quiet period, soft clumps mode, litter type, screen auto-off and lock. The weight unit and time zone of the box follow your account.
+- **Reminders:** Know when to replace the deodorizing pod, and when it is time to wash the box, after a number of visits that you choose.
+- **Several Boxes:** Add every box in your home. When one is offline, the others stay connected.
+
+### 🔔 Notifications and smart home
+
+- **Push Notifications:** Get a message through Discord, Slack, ntfy or another webhook when a cat used the box, the waste bin is full or the box is offline. Choose which ones you want, and in which language.
+- **Home Assistant:** Sensors, buttons and events appear by themselves through MQTT, also for each cat.
+- **REST API:** Read the status and control the box from your own scripts. The app has its documentation.
+
+### 🔒 Private and yours
+
+- **100% Local:** The dashboard talks directly to the litter box over your Wi-Fi. Your cat's data stays in your house, unless you send notifications to a service outside it.
+- **Built-In Setup Wizard:** A step-by-step guide with pictures connects your box in a few minutes, without packet sniffing.
+- **Accounts:** Give everyone in your home their own login. Only administrators can change the connection and the system settings.
 - **Single Sign-On:** Optionally log in with your own OpenID Connect provider, such as Authentik, Authelia or Keycloak. See [`OIDC.md`](OIDC.md).
-- **1-Click Updates:** When new features drop, simply click the "Update Available" banner in the UI to seamlessly download and apply updates without ever touching a terminal.
+- **Backups:** A backup is made every night, and the last 7 days are kept. Download one to keep it somewhere else, or restore one in the app.
+- **Six Languages:** English, German, Spanish, French, Italian and Dutch.
+- **1-Click Updates:** Click the "Update Available" banner to install a new version, unless you use Docker.
 
 ---
 

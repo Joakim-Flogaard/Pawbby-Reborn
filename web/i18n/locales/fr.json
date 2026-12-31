@@ -79,7 +79,51 @@
     "exportEmpty": "Aucune donnée à exporter.",
     "exportFailed": "Une erreur est survenue lors de la préparation des données à exporter.",
     "noEmail": "Aucun e-mail",
-    "passwordFailed": "Échec de la mise à jour du mot de passe"
+    "passwordFailed": "Échec de la mise à jour du mot de passe",
+    "healthAlerts": "Alertes santé",
+    "healthAlertsHint": "Affichées dans l'historique et envoyées à votre webhook. Laissez un champ vide pour désactiver cette alerte. Elles ne remplacent pas un vétérinaire.",
+    "noVisitHours": "Aucune visite depuis (heures)",
+    "visitIncreasePercent": "Plus de visites que d'habitude (%)",
+    "weightChangePercent": "Variation de poids en un mois (%)",
+    "saveFailed": "Échec de l'enregistrement. Vérifiez les valeurs."
+  },
+  "vet": {
+    "title": "Visites vétérinaires",
+    "add": "Ajouter",
+    "date": "Date",
+    "reason": "Motif",
+    "reasonPlaceholder": "Par exemple, contrôle annuel",
+    "notes": "Notes",
+    "empty": "Aucune visite pour le moment. Vous pouvez aussi ajouter d'anciennes visites avec leur date.",
+    "vet": "Vétérinaire",
+    "box": "Litière",
+    "chartLabel": "{name} (vétérinaire)",
+    "confirmDelete": "Supprimer cette visite vétérinaire ?",
+    "loadFailed": "Impossible de charger les visites vétérinaires.",
+    "saveFailed": "Impossible d'enregistrer la visite.",
+    "deleteFailed": "Impossible de supprimer la visite."
+  },
+  "vetReport": {
+    "open": "Rapport pour le vétérinaire",
+    "print": "Imprimer ou enregistrer en PDF",
+    "period": "Période",
+    "months": "{n} mois",
+    "born": "Date de naissance : {date}",
+    "litterBox": "Visites au bac à litière",
+    "noVisits": "Aucune visite de ce chat n'a été enregistrée pendant cette période.",
+    "week": "Semaine du",
+    "month": "Mois",
+    "total": "Toute la période",
+    "visits": "Visites",
+    "perDay": "Par jour",
+    "weight": "Poids",
+    "duration": "Durée",
+    "explanation": "Le poids et la durée sont des moyennes mesurées par le bac. Les chats sont reconnus à leur poids : une visite peut donc manquer ou appartenir à un autre chat. Les jours sans visite ne comptent pas dans le nombre par jour, car le bac était peut-être éteint.",
+    "alerts": "Alertes de santé",
+    "noAlerts": "Aucune alerte pendant cette période.",
+    "vetVisits": "Toutes les visites chez le vétérinaire",
+    "noVetVisits": "Aucune visite chez le vétérinaire n'a été ajoutée.",
+    "loadFailed": "Le rapport n'a pas pu être chargé."
   },
   "settings": {
     "title": "Paramètres",
@@ -122,6 +166,8 @@
       "url": "URL du webhook",
       "urlPlaceholder": "Collez l'URL Discord, Slack ou ntfy...",
       "textOnlyHint": "Pour ntfy et les autres services qui affichent le message tel qu'il est envoyé. Laissez cette option désactivée pour Discord et Slack.",
+      "language": "Langue des notifications",
+      "languageHint": "Aussi pour les alertes de santé dans Home Assistant",
       "testSuccess": "Notification de test envoyée avec succès !",
       "testFailed": "Échec de l'envoi de la notification de test. Vérifiez l'URL.",
       "textOnly": "Envoyer en texte seul",
@@ -149,6 +195,20 @@
       "empty": "Vidage du bac",
       "flatten": "Aplanissement",
       "hardware": "Alertes matérielles"
+    },
+    "backups": {
+      "description": "Une copie de toutes les données est enregistrée chaque nuit à côté de la base de données. Les 7 derniers jours avec une sauvegarde sont conservés.",
+      "daily": "Sauvegarder chaque nuit",
+      "create": "Sauvegarder maintenant",
+      "creating": "Sauvegarde...",
+      "createFailed": "Impossible de créer la sauvegarde.",
+      "empty": "Il n'y a pas encore de sauvegarde.",
+      "downloadHint": "Gardez aussi un téléchargement sur un autre appareil : ces sauvegardes sont perdues si le disque tombe en panne. Gardez-le privé, car il contient les clés et les réglages de cette application.",
+      "restore": "Restaurer",
+      "restoring": "Restauration...",
+      "confirm": "Restaurer la sauvegarde du {date} ?\n\nTout ce qui est postérieur est remplacé, y compris les visites, les chats, les paramètres, les comptes et les mots de passe. L'application sauvegarde d'abord l'état actuel.",
+      "restored": "La sauvegarde a été restaurée. La page va se recharger.",
+      "restoreFailed": "Impossible de restaurer la sauvegarde. Rien n'a été modifié."
     },
     "api": {
       "description": "Générez une clé API pour contrôler Pawbby depuis des applications externes.",
@@ -317,7 +377,7 @@
     },
     "record": {
       "title": "Rapport détaillé",
-      "pawIdHint": "PawID identifie les chats selon leur poids. Mettez-le à jour dès que le poids de votre chat change.",
+      "pawIdHint": "PawID reconnaît chaque chat à son poids lors des dernières visites. Un nouveau chat est reconnu grâce au poids indiqué dans son profil. Si une visite n'a pas de chat, attribuez-la ci-dessous pour que PawID apprenne.",
       "unknownCats": "Chats inconnus",
       "assign": "Attribuer",
       "empty": "Aucun relevé trouvé.",
@@ -331,7 +391,8 @@
       "avgWeight": "Poids moyen ({unit})",
       "avgDuration": "Durée moyenne (secondes)",
       "estWaste": "Déchets estimés (g)",
-      "empty": "Aucune donnée historique disponible."
+      "empty": "Aucune donnée historique disponible.",
+      "days": "{n} jours"
     },
     "settings": {
       "title": "Paramètres de la litière",
@@ -461,6 +522,15 @@
       "confirmReset": "Réinitialiser le compteur de la capsule désodorisante sur la litière ? Faites-le après avoir inséré une nouvelle capsule.",
       "lastReset": "Réinitialisée le : {date}"
     },
+    "deepClean": {
+      "title": "Rappel de grand nettoyage",
+      "description": "Changer toute la litière et laver le bac après un certain nombre de visites",
+      "visits": "{n} visites",
+      "progress": "{count} visites sur {total} depuis le {date}",
+      "done": "Marquer comme nettoyé",
+      "confirm": "Avez-vous lavé le bac ? Les visites seront alors recomptées à partir de zéro.",
+      "saveFailed": "Le rappel n'a pas pu être enregistré."
+    },
     "confirm": {
       "safetyTitle": "Avertissement de sécurité",
       "safetyText": "**Ne lancez jamais de cycle manuel si un chat se trouve dans la litière ou à proximité.**\n\nEn continuant, vous assumez l'entière responsabilité de vérifier que la machine est dégagée et peut fonctionner sans danger.",
@@ -477,6 +547,10 @@
       "toileted": "{name} a utilisé la litière (poids : {weight}, durée : {seconds} s)",
       "quick-visit": "{name} a visité la litière sans l'utiliser (poids : {weight}, durée : {seconds} s)",
       "reset-deodorizer": "Capsule désodorisante réinitialisée pour {days} jours.",
+      "deodorizer-low": "La capsule désodorisante est presque épuisée. Préparez-en une nouvelle.",
+      "deodorizer-empty": "La capsule désodorisante est épuisée. Remplacez-la et réinitialisez son compteur.",
+      "deep-clean-due": "Le bac a été utilisé {count} fois depuis le dernier grand nettoyage. Il est temps de le laver.",
+      "deep-cleaned": "Le bac a été nettoyé à fond.",
       "settings-changed": "Paramètre de l'appareil modifié via Pawbby Reborn.",
       "settingChanged": "{setting} : {value} (modification via Pawbby Reborn)",
       "podCounterReset": "Compteur de la capsule désodorisante réinitialisé sur l'appareil (via Pawbby Reborn).",
@@ -493,6 +567,9 @@
       "lid-replaced": "Le couvercle a été remis sur la litière.",
       "bin-removed": "Alerte de sécurité : le bac à déchets a été retiré.",
       "bin-replaced": "Le bac à déchets a été installé.",
+      "health-no-visit": "Alerte santé : {name} n'a pas utilisé la litière depuis {hours} heures.",
+      "health-many-visits": "Alerte santé : {name} a utilisé la litière {count} fois en 24 heures. D'habitude, c'est {usual}.",
+      "health-weight": "Alerte santé : le poids de {name} a changé de {percent} % en un mois, de {from} à {weight}.",
       "litter-added": "Litière neuve ajoutée : {weight}.",
       "litter-removed": "Litière retirée : {weight}.",
       "bin-normal": "Le niveau du bac à déchets est revenu à la normale.",
@@ -500,7 +577,9 @@
       "litter-low": "Alerte capteur : niveau de litière bas. Remplissage nécessaire.",
       "litter-sufficient": "Le niveau de litière est de nouveau suffisant.",
       "drum-removed": "Alerte de sécurité : le tambour a été retiré de la litière.",
-      "drum-installed": "Le tambour a été réinstallé."
+      "drum-installed": "Le tambour a été réinstallé.",
+      "device-offline": "La litière est hors ligne. Les visites et les alertes ne sont plus enregistrées jusqu'à son retour.",
+      "device-online": "La litière est de nouveau en ligne."
     }
   },
   "oidc": {
@@ -673,11 +752,13 @@
       "cleanCompleted": "`clean-completed` — Cycle de nettoyage terminé avec succès",
       "flatten": "`flatten` / `auto-flatten` — Litière aplanie",
       "empty": "`empty` — Cycle de vidage du tambour",
+      "deodorizer": "`deodorizer-low` / `deodorizer-empty` — Capsule désodorisante : 3 jours restants / épuisée",
       "binFull": "`bin-full` / `bin-normal` — Bac à déchets plein / vidé",
       "binRemoved": "`bin-removed` / `bin-replaced` — Tiroir à déchets retiré / réinséré",
       "lid": "`lid-removed` / `lid-replaced` — Couvercle supérieur retiré / remis",
       "drum": "`drum-removed` / `drum-installed` — Tambour principal retiré / installé",
       "litter": "`litter-low` / `litter-sufficient` — Alerte de litière basse / niveau normal",
+      "connection": "`device-offline` / `device-online` — Litière déconnectée / reconnectée",
       "automation": "Exemple d'automatisation Home Assistant (notification de passage instantanée)",
       "topics": "Référence des topics MQTT",
       "eventStream": "Flux d'événements en direct :",
@@ -695,7 +776,36 @@
       "entitySensors": "**Capteurs :** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Capteurs binaires :** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Boutons d'action :** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Appareils par chat :** chaque animal est ajouté comme un appareil Home Assistant dédié avec mesure du poids (`state_class: measurement`), durée de passage, passages du jour et horodatage de la dernière utilisation."
+      "entityCats": "**Appareils par chat :** chaque animal est ajouté comme un appareil Home Assistant dédié avec mesure du poids (`state_class: measurement`), durée de passage, passages du jour et horodatage de la dernière utilisation.",
+      "entityHealth": "**Health Alert :** les chats dont les alertes santé sont activées ont aussi une entité événement, avec les types `health-no-visit`, `health-many-visits` et `health-weight`. Son attribut `message` (en anglais) peut être utilisé directement dans une notification."
     }
+  },
+  "push": {
+    "unknownCat": "Un chat inconnu",
+    "visit": "🐈 **{name}** vient d'utiliser le bac !\n- **Poids** : {weight}\n- **Durée** : {duration}",
+    "cleanCompleted": "✨ Nettoyage terminé avec succès.",
+    "autoClean": "🧹 Nettoyage automatique démarré.",
+    "manualClean": "🧹 Nettoyage manuel démarré.",
+    "flatten": "🔄 Nivellement de la litière.",
+    "empty": "🗑️ Vidage du bac à litière.",
+    "lidRemoved": "⚠️ Le couvercle du bac a été retiré !",
+    "binRemoved": "⚠️ Le bac à déchets a été retiré !",
+    "binFull": "🗑️ Le bac à déchets est plein et doit être vidé.",
+    "binNormal": "✅ Le bac à déchets n'est plus plein.",
+    "litterLow": "⚠️ Il reste peu de litière. Veuillez en rajouter.",
+    "litterSufficient": "✅ Le niveau de litière est suffisant.",
+    "drumRemoved": "⚠️ Le tambour du bac a été retiré !",
+    "offline": "📡 **{name}** est hors ligne. Les visites et les alertes sont perdues jusqu'à son retour.",
+    "online": "✅ **{name}** est de nouveau en ligne.",
+    "podLastDay": "🌸 La capsule désodorisante de **{name}** sera épuisée dans 1 jour.",
+    "podLow": "🌸 La capsule désodorisante de **{name}** sera épuisée dans {days} jours.",
+    "podEmpty": "🌸 La capsule désodorisante de **{name}** est épuisée. Remplacez-la et réinitialisez son compteur.",
+    "deepClean": "🧽 **{name}** a servi {count} fois depuis le dernier grand nettoyage. Il est temps de le laver.",
+    "noVisit": "🚨 **{name}** n'a pas utilisé le bac depuis {hours} heures.",
+    "noVisitUnknown": "Depuis, des chats inconnus l'ont utilisé ({count}×) : il peut s'agir de {name}.",
+    "manyVisits": "🚨 **{name}** a utilisé le bac {count} fois en 24 heures. Le nombre habituel est {usual}.",
+    "weightLost": "🚨 **{name}** a perdu {percent}% en un mois : de {from} à {weight}.",
+    "weightGained": "🚨 **{name}** a pris {percent}% en un mois : de {from} à {weight}.",
+    "test": "✅ **PAWBBY Reborn** : les notifications push sont bien configurées !"
   }
 }

@@ -79,7 +79,51 @@
     "exportEmpty": "No hay datos para exportar.",
     "exportFailed": "Se produjo un error al preparar los datos de exportación.",
     "noEmail": "Sin correo",
-    "passwordFailed": "No se pudo actualizar la contraseña"
+    "passwordFailed": "No se pudo actualizar la contraseña",
+    "healthAlerts": "Alertas de salud",
+    "healthAlertsHint": "Aparecen en el historial y se envían a tu webhook. Deja un campo vacío para desactivar esa alerta. No sustituyen al veterinario.",
+    "noVisitHours": "Sin visitas durante (horas)",
+    "visitIncreasePercent": "Más visitas de lo habitual (%)",
+    "weightChangePercent": "Cambio de peso en un mes (%)",
+    "saveFailed": "No se pudo guardar. Revisa los valores."
+  },
+  "vet": {
+    "title": "Visitas al veterinario",
+    "add": "Añadir visita",
+    "date": "Fecha",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Por ejemplo, revisión anual",
+    "notes": "Notas",
+    "empty": "Aún no hay visitas. También puedes añadir visitas anteriores con su fecha.",
+    "vet": "Veterinario",
+    "box": "Arenero",
+    "chartLabel": "{name} (veterinario)",
+    "confirmDelete": "¿Eliminar esta visita al veterinario?",
+    "loadFailed": "No se pudieron cargar las visitas al veterinario.",
+    "saveFailed": "No se pudo guardar la visita.",
+    "deleteFailed": "No se pudo eliminar la visita."
+  },
+  "vetReport": {
+    "open": "Informe para el veterinario",
+    "print": "Imprimir o guardar como PDF",
+    "period": "Periodo",
+    "months": "{n} meses",
+    "born": "Nacimiento: {date}",
+    "litterBox": "Visitas al arenero",
+    "noVisits": "No se registraron visitas de este gato en este periodo.",
+    "week": "Semana del",
+    "month": "Mes",
+    "total": "Todo el periodo",
+    "visits": "Visitas",
+    "perDay": "Por día",
+    "weight": "Peso",
+    "duration": "Duración",
+    "explanation": "El peso y la duración son promedios medidos por el arenero. Los gatos se reconocen por su peso, por lo que puede faltar una visita o ser de otro gato. Los días sin visitas no cuentan para el número por día, porque el arenero podía estar apagado.",
+    "alerts": "Alertas de salud",
+    "noAlerts": "No hubo alertas en este periodo.",
+    "vetVisits": "Todas las visitas al veterinario",
+    "noVetVisits": "No se han añadido visitas al veterinario.",
+    "loadFailed": "No se pudo cargar el informe."
   },
   "settings": {
     "title": "Ajustes",
@@ -122,6 +166,8 @@
       "url": "URL del webhook",
       "urlPlaceholder": "Pega la URL de Discord, Slack o ntfy...",
       "textOnlyHint": "Para ntfy y otros servicios que muestran el mensaje tal como se envía. Déjalo desactivado para Discord y Slack.",
+      "language": "Idioma de las notificaciones",
+      "languageHint": "También para las alertas de salud en Home Assistant",
       "testSuccess": "¡Notificación de prueba enviada con éxito!",
       "testFailed": "No se pudo enviar la notificación de prueba. Comprueba la URL.",
       "textOnly": "Enviar solo como texto",
@@ -149,6 +195,20 @@
       "empty": "Vaciar depósito",
       "flatten": "Nivelar arena",
       "hardware": "Alertas de hardware"
+    },
+    "backups": {
+      "description": "Cada noche se guarda una copia de todo junto a la base de datos. Se conservan los últimos 7 días con copia.",
+      "daily": "Hacer copia cada noche",
+      "create": "Hacer copia ahora",
+      "creating": "Haciendo copia...",
+      "createFailed": "No se pudo hacer la copia de seguridad.",
+      "empty": "Todavía no hay copias de seguridad.",
+      "downloadHint": "Guarda también una descarga en otro dispositivo: estas copias se pierden si falla el disco. Mantenla privada, porque contiene las claves y los ajustes de esta aplicación.",
+      "restore": "Restaurar",
+      "restoring": "Restaurando...",
+      "confirm": "¿Restaurar la copia del {date}?\n\nSe reemplaza todo lo posterior a ese momento, incluidas visitas, gatos, ajustes, cuentas y contraseñas. Antes, la aplicación hace una copia del estado actual.",
+      "restored": "La copia se ha restaurado. La página se recargará ahora.",
+      "restoreFailed": "No se pudo restaurar la copia. No se ha cambiado nada."
     },
     "api": {
       "description": "Genera una clave API para controlar Pawbby desde aplicaciones externas.",
@@ -317,7 +377,7 @@
     },
     "record": {
       "title": "Registro detallado",
-      "pawIdHint": "PawID identifica a los gatos según su peso. Actualízalo de inmediato si el peso de tu gato cambia.",
+      "pawIdHint": "PawID reconoce a cada gato por su peso en las últimas visitas. A un gato nuevo lo reconoce por el peso de su perfil. Si una visita no tiene gato, asígnalo abajo para que PawID aprenda.",
       "unknownCats": "Gatos desconocidos",
       "assign": "Asignar",
       "empty": "No se encontraron registros.",
@@ -331,7 +391,8 @@
       "avgWeight": "Peso medio ({unit})",
       "avgDuration": "Duración media (segundos)",
       "estWaste": "Residuos estimados (g)",
-      "empty": "No hay datos históricos."
+      "empty": "No hay datos históricos.",
+      "days": "{n} días"
     },
     "settings": {
       "title": "Ajustes del arenero",
@@ -461,6 +522,15 @@
       "confirmReset": "¿Reiniciar el contador de la cápsula desodorante del arenero? Hazlo después de poner una cápsula nueva.",
       "lastReset": "Último reinicio: {date}"
     },
+    "deepClean": {
+      "title": "Aviso de limpieza a fondo",
+      "description": "Cambia toda la arena y lava el arenero tras un número de visitas",
+      "visits": "{n} visitas",
+      "progress": "{count} de {total} visitas desde el {date}",
+      "done": "Marcar como limpio",
+      "confirm": "¿Has lavado el arenero? Las visitas volverán a contarse desde cero.",
+      "saveFailed": "No se pudo guardar el aviso."
+    },
     "confirm": {
       "safetyTitle": "Aviso de seguridad",
       "safetyText": "**Nunca inicies un ciclo manual si hay un gato dentro o cerca del arenero.**\n\nAl continuar, asumes toda la responsabilidad de asegurarte de que la máquina está despejada y es seguro ponerla en marcha.",
@@ -477,6 +547,10 @@
       "toileted": "{name} usó el arenero (peso: {weight}, duración: {seconds}s)",
       "quick-visit": "{name} entró pero no lo usó (peso: {weight}, duración: {seconds}s)",
       "reset-deodorizer": "Cápsula desodorante reiniciada a {days} días.",
+      "deodorizer-low": "La cápsula desodorante está casi agotada. Ten una nueva preparada.",
+      "deodorizer-empty": "La cápsula desodorante está agotada. Cámbiala y reinicia su contador.",
+      "deep-clean-due": "El arenero se ha usado {count} veces desde la última limpieza a fondo. Es hora de lavarlo.",
+      "deep-cleaned": "El arenero se limpió a fondo.",
       "settings-changed": "Ajuste del dispositivo cambiado desde Pawbby Reborn.",
       "settingChanged": "{setting}: {value} (cambiado desde Pawbby Reborn)",
       "podCounterReset": "Contador de la cápsula desodorante reiniciado en el dispositivo (desde Pawbby Reborn).",
@@ -493,6 +567,9 @@
       "lid-replaced": "Se volvió a colocar la tapa del arenero.",
       "bin-removed": "Activación de seguridad: se retiró el depósito de residuos.",
       "bin-replaced": "Se instaló el depósito de residuos.",
+      "health-no-visit": "Alerta de salud: {name} no ha usado el arenero en {hours} horas.",
+      "health-many-visits": "Alerta de salud: {name} usó el arenero {count} veces en 24 horas. Lo habitual es {usual}.",
+      "health-weight": "Alerta de salud: el peso de {name} cambió un {percent} % en un mes, de {from} a {weight}.",
       "litter-added": "Se añadieron {weight} de arena nueva al arenero.",
       "litter-removed": "Se retiraron {weight} de arena del arenero.",
       "bin-normal": "El nivel del depósito de residuos vuelve a ser normal.",
@@ -500,7 +577,9 @@
       "litter-low": "Alerta del sensor: nivel de arena bajo. Hay que rellenar.",
       "litter-sufficient": "El nivel de arena vuelve a ser suficiente.",
       "drum-removed": "Activación de seguridad: se retiró el tambor del arenero.",
-      "drum-installed": "Se volvió a instalar el tambor."
+      "drum-installed": "Se volvió a instalar el tambor.",
+      "device-offline": "El arenero está sin conexión. No se registran visitas ni avisos hasta que vuelva.",
+      "device-online": "El arenero vuelve a estar en línea."
     }
   },
   "oidc": {
@@ -673,11 +752,13 @@
       "cleanCompleted": "`clean-completed` — Ciclo de limpieza completado",
       "flatten": "`flatten` / `auto-flatten` — Lecho de arena nivelado",
       "empty": "`empty` — Ciclo de vaciado del tambor",
+      "deodorizer": "`deodorizer-low` / `deodorizer-empty` — A la cápsula desodorante le quedan 3 días / está agotada",
       "binFull": "`bin-full` / `bin-normal` — Depósito de residuos lleno / vaciado",
       "binRemoved": "`bin-removed` / `bin-replaced` — Cajón de residuos retirado / reinsertado",
       "lid": "`lid-removed` / `lid-replaced` — Cubierta superior retirada / recolocada",
       "drum": "`drum-removed` / `drum-installed` — Tambor principal retirado / instalado",
       "litter": "`litter-low` / `litter-sufficient` — Aviso de nivel de arena / nivel normal",
+      "connection": "`device-offline` / `device-online` — Arenero desconectado / conectado de nuevo",
       "automation": "Ejemplo de automatización en Home Assistant (notificación inmediata de visita)",
       "topics": "Referencia de topics MQTT",
       "eventStream": "Flujo de eventos en directo:",
@@ -695,7 +776,36 @@
       "entitySensors": "**Sensores:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Sensores binarios:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Botones de acción:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Dispositivos por gato:** Cada mascota se añade como un dispositivo propio de Home Assistant con medición de peso (`state_class: measurement`), duración de la visita, visitas de hoy y hora del último uso."
+      "entityCats": "**Dispositivos por gato:** Cada mascota se añade como un dispositivo propio de Home Assistant con medición de peso (`state_class: measurement`), duración de la visita, visitas de hoy y hora del último uso.",
+      "entityHealth": "**Health Alert:** Los gatos con las alertas de salud activadas también tienen una entidad de evento, con los tipos `health-no-visit`, `health-many-visits` y `health-weight`. Su atributo `message` (en inglés) se puede usar directamente en una notificación."
     }
+  },
+  "push": {
+    "unknownCat": "Un gato desconocido",
+    "visit": "🐈 ¡**{name}** acaba de usar el arenero!\n- **Peso**: {weight}\n- **Duración**: {duration}",
+    "cleanCompleted": "✨ La limpieza ha terminado correctamente.",
+    "autoClean": "🧹 Ha empezado la limpieza automática.",
+    "manualClean": "🧹 Ha empezado la limpieza manual.",
+    "flatten": "🔄 Nivelando la arena.",
+    "empty": "🗑️ Vaciando el arenero.",
+    "lidRemoved": "⚠️ ¡Se ha quitado la tapa del arenero!",
+    "binRemoved": "⚠️ ¡Se ha quitado el depósito de residuos del arenero!",
+    "binFull": "🗑️ El depósito de residuos está lleno y hay que vaciarlo.",
+    "binNormal": "✅ El depósito de residuos ya no está lleno.",
+    "litterLow": "⚠️ Queda poca arena. Rellena el arenero.",
+    "litterSufficient": "✅ Hay suficiente arena.",
+    "drumRemoved": "⚠️ ¡Se ha quitado el tambor del arenero!",
+    "offline": "📡 **{name}** está sin conexión. Hasta que vuelva se perderán visitas y avisos.",
+    "online": "✅ **{name}** vuelve a estar en línea.",
+    "podLastDay": "🌸 La cápsula desodorante de **{name}** se agota en 1 día.",
+    "podLow": "🌸 La cápsula desodorante de **{name}** se agota en {days} días.",
+    "podEmpty": "🌸 La cápsula desodorante de **{name}** está agotada. Cámbiala y reinicia su contador.",
+    "deepClean": "🧽 **{name}** se ha usado {count} veces desde la última limpieza a fondo. Es hora de lavarlo.",
+    "noVisit": "🚨 **{name}** no ha usado el arenero en {hours} horas.",
+    "noVisitUnknown": "Desde entonces lo han usado gatos desconocidos ({count}×), que podrían ser {name}.",
+    "manyVisits": "🚨 **{name}** ha usado el arenero {count} veces en 24 horas. Lo habitual es {usual}.",
+    "weightLost": "🚨 **{name}** ha perdido un {percent}% en un mes: de {from} a {weight}.",
+    "weightGained": "🚨 **{name}** ha ganado un {percent}% en un mes: de {from} a {weight}.",
+    "test": "✅ **PAWBBY Reborn**: ¡Las notificaciones push están bien configuradas!"
   }
 }

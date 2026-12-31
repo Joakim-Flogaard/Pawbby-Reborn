@@ -221,13 +221,21 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'reset-deodorizer'"
+              <div v-else-if="log.type === 'reset-deodorizer' || log.type.startsWith('deodorizer-')"
                 class="w-8 h-8 rounded-lg bg-pawbby-primary/20 flex items-center justify-center text-pawbby-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="1.5">
                   <rect x="7" y="10" width="10" height="10" rx="3" />
                   <path stroke-linecap="round" stroke-linejoin="round"
                     d="M9 7c0-1 1.5-1.5 1.5-3m3 3c0-1 1.5-1.5 1.5-3" />
+                </svg>
+              </div>
+
+              <div v-else-if="log.type.startsWith('deep-clean')"
+                class="w-8 h-8 rounded-lg bg-[#2A6372]/20 flex items-center justify-center text-[#5FB3C4]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5s6 6.2 6 10.5a6 6 0 01-12 0c0-4.3 6-10.5 6-10.5z" />
                 </svg>
               </div>
 
@@ -292,7 +300,7 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'bin-full'"
+              <div v-else-if="log.type === 'bin-full' || log.type === 'device-offline'"
                 class="w-8 h-8 rounded-lg bg-[#D84C4C]/20 flex items-center justify-center text-[#D84C4C]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="2">
@@ -301,7 +309,7 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'bin-normal'"
+              <div v-else-if="log.type === 'bin-normal' || log.type === 'device-online'"
                 class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="2">
@@ -329,7 +337,7 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'litter-low'"
+              <div v-else-if="log.type === 'litter-low' || log.type.startsWith('health-')"
                 class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="2">
@@ -386,6 +394,14 @@
       <!-- History Content -->
       <div v-if="activeTab === 'history'" class="space-y-6 animate-fade-in py-4">
         <h3 class="text-white/90 font-semibold text-lg text-center mb-4">{{ $t('litter.history.title') }}</h3>
+
+        <!-- Range Selector -->
+        <div class="flex space-x-2">
+          <button v-for="days in HISTORY_RANGES" :key="days" @click="historyDays = days" :aria-pressed="historyDays === days"
+            :class="[historyDays === days ? 'bg-pawbby-primary/20 border-pawbby-primary text-pawbby-secondary' : 'bg-white/5 border-white/10 text-pawbby-muted hover:text-white', 'flex-1 border rounded-full px-4 py-1.5 text-sm font-medium transition-colors']">
+            {{ $t('litter.history.days', { n: days }) }}
+          </button>
+        </div>
 
         <!-- Chart Selector -->
         <div class="relative w-full mb-6">
@@ -679,6 +695,8 @@
             <span v-if="settingError" class="text-[#D84C4C]">{{ settingError }}</span>
           </div>
         </div>
+
+        <DeepClean v-if="device" :device="device" @changed="loadData" />
       </div>
 
     </div>
@@ -1086,11 +1104,14 @@ const user = ref<User | null>(null)
 const device = ref<Device | null>(null)
 const pets = ref<Pet[]>([])
 const logs = ref<DeviceLog[]>([])
+const oldestLogTime = ref<string | null>(null)
 let pollInterval: any = null
 
 const historyData = ref<any>(null)
 const historyLoading = ref(false)
 const selectedChart = ref('visits')
+const HISTORY_RANGES = [7, 30, 90]
+const historyDays = ref(7)
 
 const showSettingsModal = ref(false)
 const showDeodorizerModal = ref(false)
@@ -1118,11 +1139,12 @@ let isLoadingData = false
 const loadData = async (forceStatic = false) => {
   if (isLoadingData) return
   isLoadingData = true
+  const date = selectedDateFilter.value
 
   try {
     const promises: Promise<any>[] = [
       api.getDevices(),
-      api.getLogs(deviceId)
+      api.getLogs(deviceId, date)
     ]
     if (forceStatic || pets.value.length === 0) {
       promises.push(api.getPets())
@@ -1133,7 +1155,8 @@ const loadData = async (forceStatic = false) => {
 
     const results = await Promise.all(promises)
     const devices = results[0]
-    const rawLogs = results[1]
+    const { events: rawLogs, oldest } = results[1]
+    oldestLogTime.value = oldest
 
     if (results.length > 2) {
       let idx = 2
@@ -1168,19 +1191,25 @@ const loadData = async (forceStatic = false) => {
   } finally {
     isLoadingData = false
   }
+  // Another date was selected meanwhile
+  if (date !== selectedDateFilter.value) await loadData()
 }
 
 const loadHistory = async () => {
+  const days = historyDays.value
   historyLoading.value = true
   try {
-    const res = await fetch(`/api/history?deviceId=${deviceId}&days=7`)
-    historyData.value = await res.json()
+    const res = await fetch(`/api/history?deviceId=${deviceId}&days=${days}`)
+    const data = await res.json()
+    if (days === historyDays.value) historyData.value = data // Another range can be selected meanwhile
   } catch (e) {
     console.error("Failed to load history", e)
   } finally {
-    historyLoading.value = false
+    if (days === historyDays.value) historyLoading.value = false
   }
 }
+
+watch(historyDays, loadHistory)
 
 watch(activeTab, (newTab) => {
   if (newTab === 'history' && !historyData.value) {
@@ -1335,15 +1364,10 @@ const maxDate = computed(() => {
 })
 
 const minDate = computed(() => {
-  if (logs.value && logs.value.length > 0) {
-    // The logs are ordered by timestamp descending, so the last log is the oldest
-    const oldestLog = logs.value[logs.value.length - 1]
-    if (oldestLog && oldestLog.localDate) {
-      return oldestLog.localDate
-    }
-  }
-  return maxDate.value
+  return oldestLogTime.value ? formatLocalDate(oldestLogTime.value, user.value?.timezone) : maxDate.value
 })
+
+watch(selectedDateFilter, () => loadData())
 
 const filteredLogs = computed(() => {
   return logs.value.filter(log => {
@@ -1363,12 +1387,13 @@ const filteredLogs = computed(() => {
 
     // User Preferences (Dashboard Visibility)
     if (user.value) {
+      if ((log.type.startsWith('deodorizer-') || log.type === 'deep-clean-due') && !user.value.notifyDashError) return false;
       if ((log.type === 'toileted' || log.type === 'quick-visit') && !user.value.notifyDashVisit) return false;
       if (log.type === 'auto-clean' && !user.value.notifyDashAutoClean) return false;
       if ((log.type === 'manual-clean' || log.type === 'manual-clean-app') && !user.value.notifyDashManualClean) return false;
       if ((log.type === 'empty' || log.type === 'empty-app') && !user.value.notifyDashEmpty) return false;
       if ((log.type === 'flatten' || log.type === 'flatten-app' || log.type === 'auto-flatten') && !user.value.notifyDashFlatten) return false;
-      if ((log.type === 'lid-removed' || log.type === 'lid-replaced' || log.type === 'bin-removed' || log.type === 'bin-replaced' || log.type === 'drum-removed' || log.type === 'drum-installed' || log.type === 'litter-low' || log.type === 'litter-sufficient') && !user.value.notifyDashError) return false;
+      if ((log.type === 'lid-removed' || log.type === 'lid-replaced' || log.type === 'bin-removed' || log.type === 'bin-replaced' || log.type === 'drum-removed' || log.type === 'drum-installed' || log.type === 'litter-low' || log.type === 'litter-sufficient' || log.type === 'device-offline' || log.type === 'device-online') && !user.value.notifyDashError) return false;
     }
 
     return true
@@ -1425,13 +1450,14 @@ const currentChartData = computed(() => {
   if (!historyData.value) return null
   return {
     labels: historyData.value.labels.map((day: string) => new Date(day).toLocaleDateString(locale.value, { month: 'short', day: 'numeric', timeZone: 'UTC' })),
-    datasets: (historyData.value.charts[selectedChart.value] || []).map((cat: any) => ({ ...cat, label: cat.label || t('litter.record.unknownCats') }))
+    datasets: (historyData.value.charts[selectedChart.value] || []).map((cat: any) => ({ ...cat, label: cat.isVet ? t('vet.chartLabel', { name: cat.label }) : cat.label || t('litter.record.unknownCats') }))
   }
 })
 
-const chartOptions = {
+const chartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
+  elements: { point: { radius: historyDays.value > 7 ? 0 : 3, hitRadius: 10 } },
   plugins: {
     legend: {
       position: 'bottom' as const,
@@ -1445,15 +1471,15 @@ const chartOptions = {
   scales: {
     x: {
       grid: { display: false, drawBorder: false },
-      ticks: { color: '#9CA3AF' }
+      ticks: { color: '#9CA3AF', maxTicksLimit: 8 }
     },
     y: {
       grid: { color: 'rgba(255, 255, 255, 0.05)', drawBorder: false },
       ticks: { color: '#9CA3AF' },
-      beginAtZero: true
+      beginAtZero: selectedChart.value !== 'weight' // Small changes in weight have to be visible
     }
   }
-}
+}))
 
 const doClean = async () => {
   await api.triggerClean(deviceId)
