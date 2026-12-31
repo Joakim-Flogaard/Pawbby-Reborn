@@ -331,7 +331,8 @@
       "avgWeight": "Average Weight ({unit})",
       "avgDuration": "Average Duration (seconds)",
       "estWaste": "Estimated Waste Output (g)",
-      "empty": "No historical data available."
+      "empty": "No historical data available.",
+      "days": "{n} days"
     },
     "settings": {
       "title": "Litter Box Settings",

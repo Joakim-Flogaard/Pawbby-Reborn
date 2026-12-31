@@ -331,7 +331,8 @@
       "avgWeight": "Peso medio ({unit})",
       "avgDuration": "Duración media (segundos)",
       "estWaste": "Residuos estimados (g)",
-      "empty": "No hay datos históricos."
+      "empty": "No hay datos históricos.",
+      "days": "{n} días"
     },
     "settings": {
       "title": "Ajustes del arenero",

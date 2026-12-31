@@ -387,6 +387,14 @@
       <div v-if="activeTab === 'history'" class="space-y-6 animate-fade-in py-4">
         <h3 class="text-white/90 font-semibold text-lg text-center mb-4">{{ $t('litter.history.title') }}</h3>
 
+        <!-- Range Selector -->
+        <div class="flex space-x-2">
+          <button v-for="days in HISTORY_RANGES" :key="days" @click="historyDays = days" :aria-pressed="historyDays === days"
+            :class="[historyDays === days ? 'bg-pawbby-primary/20 border-pawbby-primary text-pawbby-secondary' : 'bg-white/5 border-white/10 text-pawbby-muted hover:text-white', 'flex-1 border rounded-full px-4 py-1.5 text-sm font-medium transition-colors']">
+            {{ $t('litter.history.days', { n: days }) }}
+          </button>
+        </div>
+
         <!-- Chart Selector -->
         <div class="relative w-full mb-6">
           <select v-model="selectedChart"
@@ -1091,6 +1099,8 @@ let pollInterval: any = null
 const historyData = ref<any>(null)
 const historyLoading = ref(false)
 const selectedChart = ref('visits')
+const HISTORY_RANGES = [7, 30, 90]
+const historyDays = ref(7)
 
 const showSettingsModal = ref(false)
 const showDeodorizerModal = ref(false)
@@ -1171,16 +1181,20 @@ const loadData = async (forceStatic = false) => {
 }
 
 const loadHistory = async () => {
+  const days = historyDays.value
   historyLoading.value = true
   try {
-    const res = await fetch(`/api/history?deviceId=${deviceId}&days=7`)
-    historyData.value = await res.json()
+    const res = await fetch(`/api/history?deviceId=${deviceId}&days=${days}`)
+    const data = await res.json()
+    if (days === historyDays.value) historyData.value = data // Another range can be selected meanwhile
   } catch (e) {
     console.error("Failed to load history", e)
   } finally {
-    historyLoading.value = false
+    if (days === historyDays.value) historyLoading.value = false
   }
 }
+
+watch(historyDays, loadHistory)
 
 watch(activeTab, (newTab) => {
   if (newTab === 'history' && !historyData.value) {
@@ -1429,9 +1443,10 @@ const currentChartData = computed(() => {
   }
 })
 
-const chartOptions = {
+const chartOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
+  elements: { point: { radius: historyDays.value > 7 ? 0 : 3, hitRadius: 10 } },
   plugins: {
     legend: {
       position: 'bottom' as const,
@@ -1445,15 +1460,15 @@ const chartOptions = {
   scales: {
     x: {
       grid: { display: false, drawBorder: false },
-      ticks: { color: '#9CA3AF' }
+      ticks: { color: '#9CA3AF', maxTicksLimit: 8 }
     },
     y: {
       grid: { color: 'rgba(255, 255, 255, 0.05)', drawBorder: false },
       ticks: { color: '#9CA3AF' },
-      beginAtZero: true
+      beginAtZero: selectedChart.value !== 'weight' // Small changes in weight have to be visible
     }
   }
-}
+}))
 
 const doClean = async () => {
   await api.triggerClean(deviceId)

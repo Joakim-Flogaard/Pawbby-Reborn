@@ -331,7 +331,8 @@
       "avgWeight": "Poids moyen ({unit})",
       "avgDuration": "Durée moyenne (secondes)",
       "estWaste": "Déchets estimés (g)",
-      "empty": "Aucune donnée historique disponible."
+      "empty": "Aucune donnée historique disponible.",
+      "days": "{n} jours"
     },
     "settings": {
       "title": "Paramètres de la litière",

@@ -3,7 +3,7 @@ import prisma from '../utils/prisma'
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const deviceId = query.deviceId as string
-  const days = Number(query.days) || 7
+  const days = Math.min(Math.max(Math.trunc(Number(query.days)) || 7, 1), 365)
 
   if (!deviceId) throw new Error('Device ID required')
 
