@@ -231,7 +231,7 @@
     <!-- Add/Edit Pet Modal -->
     <div v-if="isEditPetOpen"
       class="absolute inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div class="bg-pawbby-card w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white/10 animate-fade-in-up">
+      <div class="bg-pawbby-card w-full max-w-sm max-h-full overflow-y-auto rounded-3xl p-6 shadow-2xl border border-white/10 animate-fade-in-up">
         <div class="flex justify-between items-center mb-4">
           <h3 class="text-xl font-bold text-white">{{ isEditingPetId ? $t('profile.editPet') : $t('profile.addPet') }}</h3>
           <div v-if="isEditingPetId" class="flex items-center space-x-3">
@@ -281,6 +281,21 @@
               <input v-model.number="petForm.weight" type="number" step="0.1"
                 class="w-full bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-pawbby-primary" />
             </div>
+          </div>
+
+          <div class="border-t border-white/10 pt-4 space-y-3">
+            <label class="flex items-center justify-between text-sm text-white/90 cursor-pointer">
+              <span class="font-medium">{{ $t('profile.healthAlerts') }}</span>
+              <input type="checkbox" v-model="petForm.healthAlerts" class="accent-pawbby-primary w-5 h-5 rounded" />
+            </label>
+            <template v-if="petForm.healthAlerts">
+              <p class="text-xs text-pawbby-muted">{{ $t('profile.healthAlertsHint') }}</p>
+              <label v-for="field in HEALTH_FIELDS" :key="field.key" class="flex items-center justify-between space-x-3 text-sm text-pawbby-muted">
+                <span>{{ $t(`profile.${field.key}`) }}</span>
+                <input v-model.number="petForm[field.key]" type="number" step="1" :min="field.min" :max="field.max"
+                  class="w-20 shrink-0 bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-pawbby-primary" />
+              </label>
+            </template>
           </div>
         </div>
         <div class="flex space-x-3 mt-6">
@@ -463,7 +478,17 @@ const saveProfile = async () => {
 
 // Pet Edit Modal
 const isEditPetOpen = ref(false)
-const petForm = ref<Partial<Pet>>({ name: '', birthDate: '', weight: 0, imageBase64: '' })
+const createEmptyPet = (): Partial<Pet> => ({
+  name: '', birthDate: '', weight: 0, imageBase64: '',
+  healthAlerts: false, noVisitHours: 24, visitIncreasePercent: 100, weightChangePercent: 5
+})
+// The same limits as in server/utils/petHealth.ts
+const HEALTH_FIELDS = [
+  { key: 'noVisitHours', min: 6, max: 96 },
+  { key: 'visitIncreasePercent', min: 25, max: 500 },
+  { key: 'weightChangePercent', min: 2, max: 50 }
+] as const
+const petForm = ref<Partial<Pet>>(createEmptyPet())
 const isEditingPetId = ref<string | null>(null)
 const fileInput = ref<HTMLInputElement | null>(null)
 
@@ -476,7 +501,7 @@ const displayWeight = (weightInKg: number) => {
 
 const openAddPet = () => {
   isEditingPetId.value = null
-  petForm.value = { name: '', birthDate: '', weight: 0, imageBase64: '' }
+  petForm.value = createEmptyPet()
   isEditPetOpen.value = true
 }
 
@@ -503,10 +528,15 @@ const savePet = async () => {
 
   const payload = { ...petForm.value, weight: finalWeight }
 
-  if (isEditingPetId.value) {
-    await api.updatePet(isEditingPetId.value, payload as Partial<Pet>)
-  } else {
-    await api.addPet(payload as Omit<Pet, 'id'>)
+  try {
+    if (isEditingPetId.value) {
+      await api.updatePet(isEditingPetId.value, payload as Partial<Pet>)
+    } else {
+      await api.addPet(payload as Omit<Pet, 'id'>)
+    }
+  } catch (e) {
+    alert(t('profile.saveFailed'))
+    return
   }
   await loadData()
   isEditPetOpen.value = false

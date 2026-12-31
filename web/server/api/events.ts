@@ -55,9 +55,10 @@ export default defineEventHandler(async (event) => {
   const mappedLogs = dbEvents.map(e => {
     // The page describes the event in the user's language
     let details: any = null
-    if ((e.type === 'reset-deodorizer' || e.type === 'settings-changed') && e.rawData) {
+    if ((e.type === 'reset-deodorizer' || e.type === 'settings-changed' || e.type.startsWith('health-')) && e.rawData) {
       try {
         details = JSON.parse(e.rawData)
+        if (details.fromWeight) details.from = formatWeight(details.fromWeight)
       } catch (err) {}
     }
 

@@ -77,6 +77,12 @@ model Pet {
   birthDate   String?
   weight      Float
   imageBase64 String?
+
+  // An empty limit turns that check off
+  healthAlerts         Boolean @default(false)
+  noVisitHours         Int?    @default(24)
+  visitIncreasePercent Int?    @default(100)
+  weightChangePercent  Int?    @default(5)
 }
 
 model Device {

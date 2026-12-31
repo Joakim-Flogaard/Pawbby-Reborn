@@ -79,7 +79,13 @@
     "exportEmpty": "Keine Daten zum Exportieren vorhanden.",
     "exportFailed": "Beim Vorbereiten der Exportdaten ist ein Fehler aufgetreten.",
     "noEmail": "Keine E-Mail",
-    "passwordFailed": "Passwort konnte nicht aktualisiert werden"
+    "passwordFailed": "Passwort konnte nicht aktualisiert werden",
+    "healthAlerts": "Gesundheitshinweise",
+    "healthAlertsHint": "Erscheinen im Verlauf und werden an Ihren Webhook gesendet. Lassen Sie ein Feld leer, um diesen Hinweis auszuschalten. Sie ersetzen keinen Tierarzt.",
+    "noVisitHours": "Kein Besuch seit (Stunden)",
+    "visitIncreasePercent": "Mehr Besuche als üblich (%)",
+    "weightChangePercent": "Gewichtsänderung in einem Monat (%)",
+    "saveFailed": "Speichern fehlgeschlagen. Prüfen Sie die Werte."
   },
   "settings": {
     "title": "Einstellungen",
@@ -493,6 +499,9 @@
       "lid-replaced": "Der Deckel wurde wieder auf die Katzentoilette gesetzt.",
       "bin-removed": "Sicherheitsmeldung: Der Auffangbehälter wurde entfernt.",
       "bin-replaced": "Der Auffangbehälter wurde eingesetzt.",
+      "health-no-visit": "Gesundheitshinweis: {name} hat die Katzentoilette seit {hours} Stunden nicht benutzt.",
+      "health-many-visits": "Gesundheitshinweis: {name} hat die Katzentoilette in 24 Stunden {count}-mal benutzt. Üblich sind {usual}.",
+      "health-weight": "Gesundheitshinweis: Das Gewicht von {name} hat sich in einem Monat um {percent} % geändert, von {from} auf {weight}.",
       "litter-added": "{weight} frische Streu wurde in die Box gefüllt.",
       "litter-removed": "{weight} Streu wurde aus der Box entnommen.",
       "bin-normal": "Der Füllstand des Auffangbehälters ist wieder normal.",

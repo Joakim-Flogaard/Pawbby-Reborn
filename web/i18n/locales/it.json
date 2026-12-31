@@ -79,7 +79,13 @@
     "exportEmpty": "Nessun dato disponibile da esportare.",
     "exportFailed": "Si è verificato un errore durante la preparazione dei dati da esportare.",
     "noEmail": "Nessuna email",
-    "passwordFailed": "Impossibile aggiornare la password"
+    "passwordFailed": "Impossibile aggiornare la password",
+    "healthAlerts": "Avvisi salute",
+    "healthAlertsHint": "Compaiono nella cronologia e vengono inviati al tuo webhook. Lascia vuoto un campo per disattivare quell'avviso. Non sostituiscono il veterinario.",
+    "noVisitHours": "Nessuna visita da (ore)",
+    "visitIncreasePercent": "Più visite del solito (%)",
+    "weightChangePercent": "Variazione di peso in un mese (%)",
+    "saveFailed": "Salvataggio non riuscito. Controlla i valori."
   },
   "settings": {
     "title": "Impostazioni",
@@ -493,6 +499,9 @@
       "lid-replaced": "Il coperchio è stato rimesso sulla lettiera.",
       "bin-removed": "Sicurezza: il cassetto dei rifiuti è stato rimosso.",
       "bin-replaced": "Il cassetto dei rifiuti è stato inserito.",
+      "health-no-visit": "Avviso salute: {name} non usa la lettiera da {hours} ore.",
+      "health-many-visits": "Avviso salute: {name} ha usato la lettiera {count} volte in 24 ore. Di solito sono {usual}.",
+      "health-weight": "Avviso salute: il peso di {name} è cambiato del {percent}% in un mese, da {from} a {weight}.",
       "litter-added": "Aggiunta lettiera nuova: {weight}.",
       "litter-removed": "Lettiera rimossa: {weight}.",
       "bin-normal": "Il livello del cassetto è tornato normale.",

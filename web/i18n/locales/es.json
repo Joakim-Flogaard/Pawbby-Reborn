@@ -79,7 +79,13 @@
     "exportEmpty": "No hay datos para exportar.",
     "exportFailed": "Se produjo un error al preparar los datos de exportación.",
     "noEmail": "Sin correo",
-    "passwordFailed": "No se pudo actualizar la contraseña"
+    "passwordFailed": "No se pudo actualizar la contraseña",
+    "healthAlerts": "Alertas de salud",
+    "healthAlertsHint": "Aparecen en el historial y se envían a tu webhook. Deja un campo vacío para desactivar esa alerta. No sustituyen al veterinario.",
+    "noVisitHours": "Sin visitas durante (horas)",
+    "visitIncreasePercent": "Más visitas de lo habitual (%)",
+    "weightChangePercent": "Cambio de peso en un mes (%)",
+    "saveFailed": "No se pudo guardar. Revisa los valores."
   },
   "settings": {
     "title": "Ajustes",
@@ -493,6 +499,9 @@
       "lid-replaced": "Se volvió a colocar la tapa del arenero.",
       "bin-removed": "Activación de seguridad: se retiró el depósito de residuos.",
       "bin-replaced": "Se instaló el depósito de residuos.",
+      "health-no-visit": "Alerta de salud: {name} no ha usado el arenero en {hours} horas.",
+      "health-many-visits": "Alerta de salud: {name} usó el arenero {count} veces en 24 horas. Lo habitual es {usual}.",
+      "health-weight": "Alerta de salud: el peso de {name} cambió un {percent} % en un mes, de {from} a {weight}.",
       "litter-added": "Se añadieron {weight} de arena nueva al arenero.",
       "litter-removed": "Se retiraron {weight} de arena del arenero.",
       "bin-normal": "El nivel del depósito de residuos vuelve a ser normal.",

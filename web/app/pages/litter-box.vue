@@ -329,7 +329,7 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'litter-low'"
+              <div v-else-if="log.type === 'litter-low' || log.type.startsWith('health-')"
                 class="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="2">
