@@ -94,6 +94,7 @@ export default defineEventHandler(async (event) => {
     const nitro = useNitroApp();
     await nitro.hooks.callHook("tuya:restart" as any);
     await nitro.hooks.callHook("mqtt:refresh" as any);
+    await nitro.hooks.callHook("deodorizer:check" as any);
 
     return { device: hideSecrets(device, isAdmin) };
   }
