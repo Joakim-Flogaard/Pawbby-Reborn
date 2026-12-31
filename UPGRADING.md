@@ -2,6 +2,26 @@
 
 Pawbby Reborn version `0.4.0` introduces **Authentication and Local Admin Accounts** to secure your dashboard. Because of these fundamental changes, there are a few things you need to know depending on which version you are upgrading from.
 
+## Upgrading to v1.4.0
+
+The database is changed by itself. The changes only add things, so your visits, cats and settings stay.
+
+**Before you upgrade: raw messages are now deleted after 30 days**
+
+The app stores every message of the litter box, to find problems. These are most of the database, and messages older than 30 days are now deleted for good, a few seconds after the first start. Visits, cleaning cycles and other events are always kept. To keep the raw messages as well, set `RAW_MESSAGE_DAYS="0"` in `web/.env` or `docker-compose.yml` before you upgrade.
+
+**What you will notice**
+
+- **Backups:** there are now up to 7 days of backups next to the database, instead of one. Check that the disk has room for 7 copies of the database, or turn them off in **Settings → Daily Backups**.
+- **New notifications:** if you have push notifications for hardware alerts, you now also get a message when the box is offline for 10 minutes, when it is back, and when the deodorizing pod is almost used up. Set `OFFLINE_ALERT_MINUTES` to wait longer.
+- **Notification of a visit:** the weight now uses the unit of your account, and has a space before the unit, such as `4.20 kg`. Check automations that read this text.
+- **Today and charts:** these now use the time zone in **Settings**, and not that of the server. The counters in Home Assistant also start again at midnight in that time zone.
+- **Recognizing cats:** a cat is now recognized by its recent visits, and no longer only by the weight in its profile.
+
+The health alerts and the reminder for a deep clean are off until you turn them on.
+
+**Going back:** version 1.3.1 does not start with a database that 1.4.0 has changed. Copy the database before you upgrade if you may want to go back.
+
 ## Upgrading to v1.2.0
 
 Everyone has to log in again once after this upgrade. Sessions are now signed with a random secret that belongs to your installation, instead of one that was the same everywhere.
