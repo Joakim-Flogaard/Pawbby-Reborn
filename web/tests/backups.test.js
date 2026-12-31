@@ -55,6 +55,28 @@ suite('backups', { concurrency: true }, () => {
     assert.equal((await admin.request('/api/settings')).data.user.webhookTextOnly, false)
   })
 
+  test('backups and restores at the same time wait for each other', async (t) => {
+    const app = await startApp(t)
+    const admin = await registerAdmin(app)
+    await addPet(admin, 'Milo')
+    const [{ name }] = await create(admin)
+    await addPet(admin, 'Luna')
+
+    const post = () => admin.request('/api/backups', { method: 'POST', body: {} })
+    const results = await Promise.all([post(), post(), restore(admin, name), post(), restore(admin, name), post()])
+    assert.deepEqual(results.map(({ status }) => status), Array(6).fill(200))
+    assert.deepEqual(await getPets(admin), ['Milo'])
+
+    const files = getBackupFiles(app)
+    assert.equal(files.length, 7) // Restoring also makes one
+    for (const file of files) {
+      const db = createClient({ url: `file:${path.join(path.dirname(app.dbFile), file)}` })
+      assert.equal((await db.execute('PRAGMA quick_check')).rows[0].quick_check, 'ok', file)
+      assert.ok((await db.execute('SELECT name FROM Pet')).rows.length, file)
+      db.close()
+    }
+  })
+
   test('damaged and other files are refused without changing anything', async (t) => {
     const app = await startApp(t)
     const admin = await registerAdmin(app)

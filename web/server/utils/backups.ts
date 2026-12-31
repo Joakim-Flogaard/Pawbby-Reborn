@@ -37,8 +37,18 @@ export function listBackups(): Backup[] {
     })
 }
 
-/** Save a copy of the database next to it. */
-export async function createBackup(): Promise<string> {
+/** Run one backup or restore at a time. They would use the same files, and a backup could miss what a restore changes. */
+let queue: Promise<unknown> = Promise.resolve()
+function runAlone<T>(task: () => Promise<T>): Promise<T> {
+  const result = queue.then(task)
+  queue = result.catch(() => {})
+  return result
+}
+
+/** Save a copy of the database next to it, and return its name. */
+export const createBackup = () => runAlone(saveCopy)
+
+async function saveCopy(): Promise<string> {
   const dbFile = getDbFile()
   const date = new Date()
   while (fs.existsSync(dbFile + getNameEnd(date))) date.setSeconds(date.getSeconds() + 1) // Never replace a backup
@@ -74,7 +84,9 @@ export function renameUndatedBackup() {
  * Replace everything in the database with a backup, after making a backup of how it is now. The data is copied into the
  * current tables, so the app does not have to restart and a backup of an earlier version also works.
  */
-export async function restoreBackup(name: string) {
+export const restoreBackup = (name: string) => runAlone(() => restoreCopy(name))
+
+async function restoreCopy(name: string) {
   if (!listBackups().some((backup) => backup.name === name)) {
     throw createError({ statusCode: 404, statusMessage: 'Backup not found' })
   }
@@ -101,7 +113,7 @@ export async function restoreBackup(name: string) {
       const columns = (await getColumns('main', table)).filter((column) => saved.has(column)).map(quote).join(', ')
       if (columns) statements.push(`INSERT INTO main.${quote(table)} (${columns}) SELECT ${columns} FROM backup.${quote(table)} ORDER BY rowid`)
     }
-    await createBackup()
+    await saveCopy()
     await db.batch(statements, 'write')
   } finally {
     db.close()
