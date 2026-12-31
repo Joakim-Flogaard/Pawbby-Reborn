@@ -103,6 +103,28 @@
     "saveFailed": "Der Besuch konnte nicht gespeichert werden.",
     "deleteFailed": "Der Besuch konnte nicht gelöscht werden."
   },
+  "vetReport": {
+    "open": "Bericht für den Tierarzt",
+    "print": "Drucken oder als PDF speichern",
+    "period": "Zeitraum",
+    "months": "{n} Monate",
+    "born": "Geboren am {date}",
+    "litterBox": "Besuche der Katzentoilette",
+    "noVisits": "In diesem Zeitraum wurden keine Besuche dieser Katze erfasst.",
+    "week": "Woche ab",
+    "month": "Monat",
+    "total": "Gesamter Zeitraum",
+    "visits": "Besuche",
+    "perDay": "Pro Tag",
+    "weight": "Gewicht",
+    "duration": "Dauer",
+    "explanation": "Gewicht und Dauer sind Durchschnittswerte, gemessen von der Katzentoilette. Katzen werden an ihrem Gewicht erkannt, daher kann ein Besuch fehlen oder zu einer anderen Katze gehören. Tage ohne Besuche zählen bei der Anzahl pro Tag nicht mit, da die Katzentoilette ausgeschaltet gewesen sein kann.",
+    "alerts": "Gesundheitswarnungen",
+    "noAlerts": "In diesem Zeitraum gab es keine Warnungen.",
+    "vetVisits": "Alle Tierarztbesuche",
+    "noVetVisits": "Es wurden keine Tierarztbesuche hinzugefügt.",
+    "loadFailed": "Der Bericht konnte nicht geladen werden."
+  },
   "settings": {
     "title": "Einstellungen",
     "subtitle": "Konfigurieren Sie Anwendungseinstellungen, Benachrichtigungen und Integrationen.",

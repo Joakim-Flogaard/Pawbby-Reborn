@@ -103,6 +103,28 @@
     "saveFailed": "No se pudo guardar la visita.",
     "deleteFailed": "No se pudo eliminar la visita."
   },
+  "vetReport": {
+    "open": "Informe para el veterinario",
+    "print": "Imprimir o guardar como PDF",
+    "period": "Periodo",
+    "months": "{n} meses",
+    "born": "Nacimiento: {date}",
+    "litterBox": "Visitas al arenero",
+    "noVisits": "No se registraron visitas de este gato en este periodo.",
+    "week": "Semana del",
+    "month": "Mes",
+    "total": "Todo el periodo",
+    "visits": "Visitas",
+    "perDay": "Por día",
+    "weight": "Peso",
+    "duration": "Duración",
+    "explanation": "El peso y la duración son promedios medidos por el arenero. Los gatos se reconocen por su peso, por lo que puede faltar una visita o ser de otro gato. Los días sin visitas no cuentan para el número por día, porque el arenero podía estar apagado.",
+    "alerts": "Alertas de salud",
+    "noAlerts": "No hubo alertas en este periodo.",
+    "vetVisits": "Todas las visitas al veterinario",
+    "noVetVisits": "No se han añadido visitas al veterinario.",
+    "loadFailed": "No se pudo cargar el informe."
+  },
   "settings": {
     "title": "Ajustes",
     "subtitle": "Configura tus preferencias, notificaciones e integraciones.",

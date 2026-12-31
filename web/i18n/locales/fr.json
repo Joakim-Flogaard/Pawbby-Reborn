@@ -103,6 +103,28 @@
     "saveFailed": "Impossible d'enregistrer la visite.",
     "deleteFailed": "Impossible de supprimer la visite."
   },
+  "vetReport": {
+    "open": "Rapport pour le vétérinaire",
+    "print": "Imprimer ou enregistrer en PDF",
+    "period": "Période",
+    "months": "{n} mois",
+    "born": "Date de naissance : {date}",
+    "litterBox": "Visites au bac à litière",
+    "noVisits": "Aucune visite de ce chat n'a été enregistrée pendant cette période.",
+    "week": "Semaine du",
+    "month": "Mois",
+    "total": "Toute la période",
+    "visits": "Visites",
+    "perDay": "Par jour",
+    "weight": "Poids",
+    "duration": "Durée",
+    "explanation": "Le poids et la durée sont des moyennes mesurées par le bac. Les chats sont reconnus à leur poids : une visite peut donc manquer ou appartenir à un autre chat. Les jours sans visite ne comptent pas dans le nombre par jour, car le bac était peut-être éteint.",
+    "alerts": "Alertes de santé",
+    "noAlerts": "Aucune alerte pendant cette période.",
+    "vetVisits": "Toutes les visites chez le vétérinaire",
+    "noVetVisits": "Aucune visite chez le vétérinaire n'a été ajoutée.",
+    "loadFailed": "Le rapport n'a pas pu être chargé."
+  },
   "settings": {
     "title": "Paramètres",
     "subtitle": "Configurez vos préférences d'application, notifications et intégrations.",

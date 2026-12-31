@@ -103,6 +103,28 @@
     "saveFailed": "The visit could not be saved.",
     "deleteFailed": "The visit could not be deleted."
   },
+  "vetReport": {
+    "open": "Report for the Vet",
+    "print": "Print or Save as PDF",
+    "period": "Period",
+    "months": "{n} months",
+    "born": "Born {date}",
+    "litterBox": "Litter Box Visits",
+    "noVisits": "No visits of this cat were recorded in this period.",
+    "week": "Week from",
+    "month": "Month",
+    "total": "Whole period",
+    "visits": "Visits",
+    "perDay": "Per day",
+    "weight": "Weight",
+    "duration": "Duration",
+    "explanation": "Weight and duration are averages, measured by the litter box. Cats are recognized by their weight, so a visit can be missing or belong to another cat. Days without visits are left out of the number per day, because the litter box may have been off.",
+    "alerts": "Health Alerts",
+    "noAlerts": "There were no alerts in this period.",
+    "vetVisits": "All Vet Visits",
+    "noVetVisits": "No vet visits were added.",
+    "loadFailed": "The report could not be loaded."
+  },
   "settings": {
     "title": "Settings",
     "subtitle": "Configure your application preferences, notifications, and integrations.",

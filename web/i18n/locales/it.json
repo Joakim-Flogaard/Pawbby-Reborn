@@ -103,6 +103,28 @@
     "saveFailed": "Impossibile salvare la visita.",
     "deleteFailed": "Impossibile eliminare la visita."
   },
+  "vetReport": {
+    "open": "Rapporto per il veterinario",
+    "print": "Stampa o salva come PDF",
+    "period": "Periodo",
+    "months": "{n} mesi",
+    "born": "Data di nascita: {date}",
+    "litterBox": "Visite alla lettiera",
+    "noVisits": "In questo periodo non sono state registrate visite di questo gatto.",
+    "week": "Settimana dal",
+    "month": "Mese",
+    "total": "Intero periodo",
+    "visits": "Visite",
+    "perDay": "Al giorno",
+    "weight": "Peso",
+    "duration": "Durata",
+    "explanation": "Peso e durata sono medie misurate dalla lettiera. I gatti vengono riconosciuti dal peso, quindi una visita può mancare o appartenere a un altro gatto. I giorni senza visite non contano nel numero al giorno, perché la lettiera poteva essere spenta.",
+    "alerts": "Avvisi sulla salute",
+    "noAlerts": "Nessun avviso in questo periodo.",
+    "vetVisits": "Tutte le visite dal veterinario",
+    "noVetVisits": "Non sono state aggiunte visite dal veterinario.",
+    "loadFailed": "Impossibile caricare il rapporto."
+  },
   "settings": {
     "title": "Impostazioni",
     "subtitle": "Configura le preferenze dell'applicazione, le notifiche e le integrazioni.",
