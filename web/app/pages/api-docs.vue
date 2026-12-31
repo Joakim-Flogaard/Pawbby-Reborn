@@ -278,6 +278,7 @@ rest_command:
             <li><RichText :text="$t('apiDocs.mqtt.cleanCompleted')" code="text-white" /></li>
             <li><RichText :text="$t('apiDocs.mqtt.flatten')" code="text-white" /></li>
             <li><RichText :text="$t('apiDocs.mqtt.empty')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.deodorizer')" code="text-white" /></li>
             <li><RichText :text="$t('apiDocs.mqtt.binFull')" code="text-white" /></li>
             <li><RichText :text="$t('apiDocs.mqtt.binRemoved')" code="text-white" /></li>
             <li><RichText :text="$t('apiDocs.mqtt.lid')" code="text-white" /></li>

@@ -221,7 +221,7 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'reset-deodorizer'"
+              <div v-else-if="log.type === 'reset-deodorizer' || log.type.startsWith('deodorizer-')"
                 class="w-8 h-8 rounded-lg bg-pawbby-primary/20 flex items-center justify-center text-pawbby-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="1.5">
@@ -1363,6 +1363,7 @@ const filteredLogs = computed(() => {
 
     // User Preferences (Dashboard Visibility)
     if (user.value) {
+      if (log.type.startsWith('deodorizer-') && !user.value.notifyDashError) return false;
       if ((log.type === 'toileted' || log.type === 'quick-visit') && !user.value.notifyDashVisit) return false;
       if (log.type === 'auto-clean' && !user.value.notifyDashAutoClean) return false;
       if ((log.type === 'manual-clean' || log.type === 'manual-clean-app') && !user.value.notifyDashManualClean) return false;

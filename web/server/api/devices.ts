@@ -82,6 +82,9 @@ export default defineEventHandler(async (event) => {
     }
 
     // Both admins and standard users can reset the deodorizer pod
+    if (deodorizerDuration !== undefined && ![30, 60].includes(deodorizerDuration)) {
+      throw createError({ statusCode: 400, statusMessage: "Invalid deodorizer duration" });
+    }
     if (deodorizerDuration !== undefined) safeData.deodorizerDuration = deodorizerDuration;
     if (deodorizerLastReset !== undefined) safeData.deodorizerLastReset = deodorizerLastReset;
 
@@ -94,6 +97,7 @@ export default defineEventHandler(async (event) => {
     const nitro = useNitroApp();
     await nitro.hooks.callHook("tuya:restart" as any);
     await nitro.hooks.callHook("mqtt:refresh" as any);
+    await nitro.hooks.callHook("deodorizer:check" as any);
 
     return { device: hideSecrets(device, isAdmin) };
   }
