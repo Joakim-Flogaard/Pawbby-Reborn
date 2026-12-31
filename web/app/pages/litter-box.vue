@@ -292,7 +292,7 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'bin-full'"
+              <div v-else-if="log.type === 'bin-full' || log.type === 'device-offline'"
                 class="w-8 h-8 rounded-lg bg-[#D84C4C]/20 flex items-center justify-center text-[#D84C4C]">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="2">
@@ -301,7 +301,7 @@
                 </svg>
               </div>
 
-              <div v-else-if="log.type === 'bin-normal'"
+              <div v-else-if="log.type === 'bin-normal' || log.type === 'device-online'"
                 class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                   stroke="currentColor" stroke-width="2">
@@ -1368,7 +1368,7 @@ const filteredLogs = computed(() => {
       if ((log.type === 'manual-clean' || log.type === 'manual-clean-app') && !user.value.notifyDashManualClean) return false;
       if ((log.type === 'empty' || log.type === 'empty-app') && !user.value.notifyDashEmpty) return false;
       if ((log.type === 'flatten' || log.type === 'flatten-app' || log.type === 'auto-flatten') && !user.value.notifyDashFlatten) return false;
-      if ((log.type === 'lid-removed' || log.type === 'lid-replaced' || log.type === 'bin-removed' || log.type === 'bin-replaced' || log.type === 'drum-removed' || log.type === 'drum-installed' || log.type === 'litter-low' || log.type === 'litter-sufficient') && !user.value.notifyDashError) return false;
+      if ((log.type === 'lid-removed' || log.type === 'lid-replaced' || log.type === 'bin-removed' || log.type === 'bin-replaced' || log.type === 'drum-removed' || log.type === 'drum-installed' || log.type === 'litter-low' || log.type === 'litter-sufficient' || log.type === 'device-offline' || log.type === 'device-online') && !user.value.notifyDashError) return false;
     }
 
     return true

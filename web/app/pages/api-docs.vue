@@ -283,6 +283,7 @@ rest_command:
             <li><RichText :text="$t('apiDocs.mqtt.lid')" code="text-white" /></li>
             <li><RichText :text="$t('apiDocs.mqtt.drum')" code="text-white" /></li>
             <li><RichText :text="$t('apiDocs.mqtt.litter')" code="text-white" /></li>
+            <li><RichText :text="$t('apiDocs.mqtt.connection')" code="text-white" /></li>
           </ul>
         </div>
 

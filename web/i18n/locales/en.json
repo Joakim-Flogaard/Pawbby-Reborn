@@ -500,7 +500,9 @@
       "litter-low": "Sensor alert: Litter level is low. Refill required.",
       "litter-sufficient": "Litter level is back to sufficient.",
       "drum-removed": "Safety trigger: The drum/roller was removed from the litter box.",
-      "drum-installed": "The drum/roller was re-installed."
+      "drum-installed": "The drum/roller was re-installed.",
+      "device-offline": "The litter box is offline. Visits and warnings are missed until it is back.",
+      "device-online": "The litter box is online again."
     }
   },
   "oidc": {
@@ -678,6 +680,7 @@
       "lid": "`lid-removed` / `lid-replaced` — Top cover removed / re-attached",
       "drum": "`drum-removed` / `drum-installed` — Main drum removed / installed",
       "litter": "`litter-low` / `litter-sufficient` — Litter level warning / normal",
+      "connection": "`device-offline` / `device-online` — Litter box disconnected / connected again",
       "automation": "Example Home Assistant Automation (Instant Visit Notification)",
       "topics": "MQTT Topics Reference",
       "eventStream": "Live Event Stream:",

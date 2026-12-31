@@ -500,7 +500,9 @@
       "litter-low": "Sensormelding: het grit is bijna op. Bijvullen nodig.",
       "litter-sufficient": "Er is weer voldoende grit.",
       "drum-removed": "Veiligheidsmelding: de trommel is uit de kattenbak gehaald.",
-      "drum-installed": "De trommel is teruggeplaatst."
+      "drum-installed": "De trommel is teruggeplaatst.",
+      "device-offline": "De kattenbak is offline. Bezoeken en meldingen worden gemist tot hij terug is.",
+      "device-online": "De kattenbak is weer online."
     }
   },
   "oidc": {
@@ -678,6 +680,7 @@
       "lid": "`lid-removed` / `lid-replaced` — Deksel verwijderd / teruggeplaatst",
       "drum": "`drum-removed` / `drum-installed` — Trommel verwijderd / geplaatst",
       "litter": "`litter-low` / `litter-sufficient` — Waarschuwing gritniveau / normaal",
+      "connection": "`device-offline` / `device-online` — Verbinding met kattenbak verbroken / hersteld",
       "automation": "Voorbeeld van een Home Assistant-automatisering (directe bezoekmelding)",
       "topics": "Overzicht van MQTT-topics",
       "eventStream": "Live gebeurtenisstroom:",
