@@ -37,6 +37,14 @@ export function listBackups(): Backup[] {
     })
 }
 
+/** The path of a backup. Only a listed name is accepted, so this cannot give another file. */
+export function getBackupFile(name: string): string {
+  if (!listBackups().some((backup) => backup.name === name)) {
+    throw createError({ statusCode: 404, statusMessage: 'Backup not found' })
+  }
+  return path.join(path.dirname(getDbFile()), name)
+}
+
 /** Run one backup or restore at a time. They would use the same files, and a backup could miss what a restore changes. */
 let queue: Promise<unknown> = Promise.resolve()
 function runAlone<T>(task: () => Promise<T>): Promise<T> {
@@ -87,9 +95,7 @@ export function renameUndatedBackup() {
 export const restoreBackup = (name: string) => runAlone(() => restoreCopy(name))
 
 async function restoreCopy(name: string) {
-  if (!listBackups().some((backup) => backup.name === name)) {
-    throw createError({ statusCode: 404, statusMessage: 'Backup not found' })
-  }
+  const backupFile = getBackupFile(name)
   const dbFile = getDbFile()
   const db = createClient({ url: `file:${dbFile}`, timeout: 5000, concurrency: 1 })
   const quote = (identifier: string) => `"${identifier.replaceAll('"', '""')}"`
@@ -97,7 +103,7 @@ async function restoreCopy(name: string) {
     (await db.execute({ sql: 'SELECT name FROM pragma_table_info(?, ?)', args: [table, schema] })).rows.map((row) => String(row.name))
   try {
     await db.execute('PRAGMA foreign_keys = OFF') // The tables are filled one by one
-    await db.execute({ sql: 'ATTACH ? AS backup', args: [path.join(path.dirname(dbFile), name)] })
+    await db.execute({ sql: 'ATTACH ? AS backup', args: [backupFile] })
     const problems = (await db.execute('PRAGMA backup.quick_check')).rows
     if (problems.length !== 1 || problems[0]!.quick_check !== 'ok' || !(await getColumns('backup', 'User')).length) {
       throw createError({ statusCode: 422, statusMessage: 'Backup is damaged' })

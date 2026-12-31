@@ -179,6 +179,7 @@
       "creating": "Backing up...",
       "createFailed": "Failed to make a backup.",
       "empty": "There are no backups yet.",
+      "downloadHint": "Also keep a download on another device: these backups are lost when the disk fails. Keep it private, because it contains the keys and settings of this app.",
       "restore": "Restore",
       "restoring": "Restoring...",
       "confirm": "Restore the backup of {date}?\n\nEverything after that moment is replaced, including visits, cats, settings, accounts and passwords. The app first makes a backup of how it is now.",

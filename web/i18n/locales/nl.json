@@ -179,6 +179,7 @@
       "creating": "Back-up maken...",
       "createFailed": "Back-up maken is mislukt.",
       "empty": "Er zijn nog geen back-ups.",
+      "downloadHint": "Bewaar ook een download op een ander apparaat: deze back-ups gaan verloren als de schijf stukgaat. Houd die privé, want er staan de sleutels en instellingen van deze app in.",
       "restore": "Terugzetten",
       "restoring": "Terugzetten...",
       "confirm": "De back-up van {date} terugzetten?\n\nAlles van na dat moment wordt vervangen, ook bezoeken, katten, instellingen, accounts en wachtwoorden. De app maakt eerst een back-up van hoe het nu is.",

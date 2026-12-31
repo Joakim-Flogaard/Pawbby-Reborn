@@ -179,6 +179,7 @@
       "creating": "Wird gesichert...",
       "createFailed": "Backup konnte nicht erstellt werden.",
       "empty": "Es gibt noch keine Backups.",
+      "downloadHint": "Bewahren Sie auch einen Download auf einem anderen Gerät auf: Diese Backups gehen verloren, wenn der Datenträger ausfällt. Halten Sie ihn privat, denn er enthält die Schlüssel und Einstellungen dieser App.",
       "restore": "Wiederherstellen",
       "restoring": "Wird wiederhergestellt...",
       "confirm": "Backup vom {date} wiederherstellen?\n\nAlles nach diesem Zeitpunkt wird ersetzt, auch Besuche, Katzen, Einstellungen, Konten und Passwörter. Die App erstellt zuerst ein Backup des aktuellen Stands.",
