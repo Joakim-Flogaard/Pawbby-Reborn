@@ -155,6 +155,7 @@
     "checking": "Wird geprüft...",
     "updateAvailable": "Update verfügbar!",
     "upToDate": "Auf dem neuesten Stand",
+    "updateCheckFailed": "Prüfung fehlgeschlagen",
     "exportDatabase": "Datenbank exportieren",
     "exportDatabaseText": "Dadurch wird eine anonymisierte Kopie Ihrer Datenbank sicher heruntergeladen.",
     "updatingText": "Pawbby Reborn wird gerade aktualisiert. Das dauert normalerweise 1–2 Minuten. Die Seite wird danach automatisch neu geladen.",
@@ -227,7 +228,7 @@
     "cleared": "Cache geleert. Die App wird jetzt neu geladen.",
     "exportDatabaseShare": "Treten Sie nach dem Herunterladen unserem [Discord-Server](https://discord.gg/Tw43AKZkge) bei und ziehen Sie die Datei in den Kanal **#database-dump**, um uns beim Entdecken neuer Funktionen zu helfen!",
     "updating": "Wird aktualisiert...",
-    "updateManual": "Eine neue Version des Dashboards ist verfügbar! Automatische Updates sind in Ihrer Umgebung jedoch deaktiviert. Bitte führen Sie die Upgrade-Befehle manuell aus."
+    "updateManual": "Eine neue Version des Dashboards ist verfügbar! Sie kann nicht von hier aus installiert werden. Aktualisieren Sie das Dashboard so, wie Sie es installiert haben, zum Beispiel mit Docker oder in Home Assistant."
   },
   "users": {
     "title": "Benutzerverwaltung",

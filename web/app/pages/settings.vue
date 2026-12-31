@@ -191,7 +191,8 @@
         <div class="flex items-center space-x-2">
           <span v-if="checking" class="text-sm text-pawbby-mutedDark">{{ $t('settings.checking') }}</span>
           <span v-else-if="updateAvailable" class="text-sm text-[#3D7A41]">{{ $t('settings.updateAvailable') }}</span>
-          <span v-else-if="!updateAvailable && hasChecked" class="text-sm text-pawbby-mutedDark">{{ $t('settings.upToDate') }}</span>
+          <span v-else-if="checkFailed" class="text-sm text-pawbby-mutedDark">{{ $t('settings.updateCheckFailed') }}</span>
+          <span v-else-if="hasChecked" class="text-sm text-pawbby-mutedDark">{{ $t('settings.upToDate') }}</span>
 
           <svg xmlns="http://www.w3.org/2000/svg"
             class="h-5 w-5 text-pawbby-mutedDark group-hover:text-pawbby-muted transition-colors" viewBox="0 0 20 20"
@@ -655,6 +656,7 @@ const changeLocale = async (code: string) => {
 
 const checking = ref(false)
 const hasChecked = ref(false)
+const checkFailed = ref(false)
 const updateAvailable = ref(false)
 const updatesDisabled = ref(false)
 const showUpgradeModal = ref(false)
@@ -741,20 +743,15 @@ const pollForServer = () => {
 
 const checkForUpdates = async (silent = false) => {
   if (!silent) checking.value = true
-  hasChecked.value = true
   try {
-    const res = await fetch('/api/update')
-    const data = await res.json()
-    if (data.disabled) {
-      updatesDisabled.value = true
-    }
-    if (data.updateAvailable) {
-      updateAvailable.value = true
-    } else {
-      updateAvailable.value = false
-    }
+    const data = await $fetch('/api/update')
+    updatesDisabled.value = data.disabled
+    updateAvailable.value = data.updateAvailable
+    hasChecked.value = true
+    checkFailed.value = false
   } catch (e) {
     console.error('Failed to check for updates', e)
+    checkFailed.value = true
   } finally {
     if (!silent) checking.value = false
   }
