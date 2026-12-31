@@ -155,6 +155,7 @@
     "checking": "Comprobando...",
     "updateAvailable": "¡Actualización disponible!",
     "upToDate": "Actualizado",
+    "updateCheckFailed": "No se pudo comprobar",
     "exportDatabase": "Exportar base de datos",
     "exportDatabaseText": "Descarga una copia de seguridad segura y anonimizada de tu base de datos.",
     "updatingText": "Pawbby Reborn se está actualizando. Suele tardar 1-2 minutos. La página se recargará automáticamente al terminar.",
@@ -227,7 +228,7 @@
     "cleared": "Información eliminada. La aplicación se recargará ahora.",
     "exportDatabaseShare": "Cuando se descargue, únete a nuestro [servidor de Discord](https://discord.gg/Tw43AKZkge) y arrastra el archivo al canal **#database-dump** para ayudarnos a encontrar nuevas funciones.",
     "updating": "Actualizando...",
-    "updateManual": "¡Hay una nueva versión del panel! Sin embargo, las actualizaciones automáticas están desactivadas en tu entorno. Ejecuta los comandos de actualización manualmente."
+    "updateManual": "¡Hay una nueva versión del panel! No se puede instalar desde aquí. Actualízalo de la misma forma en que lo instalaste, por ejemplo con Docker o en Home Assistant."
   },
   "users": {
     "title": "Gestión de usuarios",

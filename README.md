@@ -54,7 +54,7 @@ Say goodbye to slow app loading times, server outages, and data privacy concerns
 - **Single Sign-On:** Optionally log in with your own OpenID Connect provider, such as Authentik, Authelia or Keycloak. See [`OIDC.md`](OIDC.md).
 - **Backups:** A backup is made every night, and the last 7 days are kept. Download one to keep it somewhere else, or restore one in the app.
 - **Six Languages:** English, German, Spanish, French, Italian and Dutch.
-- **1-Click Updates:** Click the "Update Available" banner to install a new version, unless you use Docker.
+- **1-Click Updates:** A banner tells you about a new version, and you can install it from the app. With Docker or Home Assistant, you update it there.
 
 ---
 
