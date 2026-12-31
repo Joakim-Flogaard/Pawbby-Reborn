@@ -99,6 +99,8 @@ export function createBrowser(baseUrl) {
       method,
       redirect: 'manual',
       headers: {
+        // The app closes an unused connection after 5 seconds, and a busy test could still use it after that
+        connection: 'close',
         cookie: [...cookies].map(([name, value]) => `${name}=${value}`).join('; '),
         ...(body && { 'content-type': 'application/json' })
       },
