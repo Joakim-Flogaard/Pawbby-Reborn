@@ -14,17 +14,17 @@ async function start(t) {
   const { url, received } = await startReceiver(t)
   await admin.request('/api/settings', { method: 'POST', body: { user: { webhookUrl: url, webhookTextOnly: true } } })
   await app.db.batch([
-    "INSERT INTO Device (id, name, deviceId) VALUES ('box', 'Box', 'device')",
+    "INSERT INTO Device (id, name, deviceId) VALUES ('box', 'Box', 'device'), ('second', 'Second box', 'device-2')",
     "INSERT INTO Pet (id, name, weight) VALUES ('milo', 'Milo', 4)"
   ], 'write')
 
   const now = Date.now()
-  const insert = (type, times, { petId = 'milo', weight = null } = {}) => app.db.batch(times.map((ago) => ({
-    sql: "INSERT INTO LitterEvent (id, petId, type, weight, deviceId, timestamp) VALUES (?, ?, ?, ?, 'box', ?)",
-    args: [crypto.randomUUID(), petId, type, weight, new Date(now - ago).toISOString()]
+  const insert = (type, times, { petId = 'milo', weight = null, deviceId = 'box' } = {}) => app.db.batch(times.map((ago) => ({
+    sql: "INSERT INTO LitterEvent (id, petId, type, weight, deviceId, timestamp) VALUES (?, ?, ?, ?, ?, ?)",
+    args: [crypto.randomUUID(), petId, type, weight, deviceId, new Date(now - ago).toISOString()]
   })), 'write')
   /** The box sends a message every 5 minutes while it is online. */
-  const online = (from, to = 0) => insert('tuya-raw-data', Array.from({ length: (from - to) / (HOUR / 12) + 1 }, (_, i) => to + i * HOUR / 12), { petId: null })
+  const online = (from, to = 0, deviceId = 'box') => insert('tuya-raw-data', Array.from({ length: (from - to) / (HOUR / 12) + 1 }, (_, i) => to + i * HOUR / 12), { petId: null, deviceId })
 
   /** Save the settings of the cat, which also checks it, and return its alerts. */
   const check = async (limits = {}) => {
@@ -49,6 +49,24 @@ suite('health alerts', { concurrency: true }, () => {
     assert.deepEqual([alert.type, alert.petId, alert.details.hours], ['health-no-visit', 'milo', 30])
     assert.equal((await check({ noVisitHours: 18 })).length, 1)
     assert.deepEqual(received.map(({ body }) => body), ['🚨 Milo has not used the litter box for 30 hours. Unknown cats used it since then (1×), which could be Milo.'])
+  })
+
+  test('with several boxes, only those that the cat could have used have to be online', async (t) => {
+    const boxes = async (t, use) => {
+      const { insert, online, check } = await start(t)
+      await insert('toileted', [30 * HOUR])
+      await online(60 * HOUR)
+      await use((ago) => insert('toileted', [ago], { deviceId: 'second' }), (from, to) => online(from, to, 'second'))
+      return (await check()).map(({ type }) => type)
+    }
+    const [wentOffline, notUsedLately, unplugged] = await Promise.all([
+      boxes(t, async (visit, online) => { await visit(5 * DAY); await online(60 * HOUR, 29 * HOUR) }),
+      boxes(t, async (visit, online) => { await visit(40 * DAY); await online(60 * HOUR, 29 * HOUR) }),
+      boxes(t, async (visit, online) => { await visit(10 * DAY); await online(11 * DAY, 9 * DAY) })
+    ])
+    assert.deepEqual(wentOffline, []) // The cat could have used it after it went offline
+    assert.deepEqual(notUsedLately, ['health-no-visit'])
+    assert.deepEqual(unplugged, ['health-no-visit']) // The cat already used the other box without it
   })
 
   test('many visits are compared with the usual number', async (t) => {
