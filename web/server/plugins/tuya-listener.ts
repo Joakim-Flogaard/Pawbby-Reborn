@@ -4,6 +4,7 @@ import { decodeDeviceStatus, buildSettingCommand, utcOffsetHoursFor } from "../u
 import type { SettingCommand } from "../utils/deviceSettings";
 import { sendWebhook } from "../utils/webhook";
 import { findPetByWeight } from "../utils/petMatch";
+import { formatNotificationWeight, getNotificationText } from "../utils/notificationText";
 
 export default defineNitroPlugin((nitroApp) => {
   interface DeviceState {
@@ -164,33 +165,33 @@ export default defineNitroPlugin((nitroApp) => {
     return event;
   };
 
-  const startTuyaListener = async () => {
+  /** Close the connection of a box and cancel what was planned for it. */
+  const stopDevice = (id: string) => {
+    const device = activeDevices.get(id);
+    activeDevices.delete(id); // First, so its last events are ignored
+    clearTimeout(retryTimeouts.get(id));
+    retryTimeouts.delete(id);
+    clearInterval(pingIntervals.get(id));
+    pingIntervals.delete(id);
+    try {
+      device?.client?.destroy?.();
+      device?.disconnect();
+    } catch (e) {}
+  };
+
+  /** Connect to every box again, or only to one so that the others stay connected. One start at a time. */
+  let starting = Promise.resolve();
+  const startTuyaListener = (onlyId?: string) => {
+    starting = starting.then(() => connectDevices(onlyId));
+    return starting;
+  };
+
+  const connectDevices = async (onlyId?: string) => {
     try {
       const devices = await prisma.device.findMany({
-        where: { mode: "local" },
+        where: { mode: "local", id: onlyId },
       });
-
-      // Disconnect all existing devices
-      for (const [id, device] of activeDevices.entries()) {
-        try {
-          if (device.client && typeof device.client.destroy === "function") {
-            device.client.destroy();
-          }
-          device.disconnect();
-        } catch (e) {}
-      }
-      activeDevices.clear();
-
-      // Clear timeouts and intervals
-      for (const [id, timeoutId] of retryTimeouts.entries()) {
-        clearTimeout(timeoutId);
-      }
-      retryTimeouts.clear();
-
-      for (const [id, intervalId] of pingIntervals.entries()) {
-        clearInterval(intervalId);
-      }
-      pingIntervals.clear();
+      for (const id of onlyId ? [onlyId] : [...activeDevices.keys()]) stopDevice(id);
 
       for (const config of devices) {
         if (!config.deviceId || !config.localKey) continue;
@@ -280,7 +281,10 @@ export default defineNitroPlugin((nitroApp) => {
           });
         }
 
+        const isReplaced = () => activeDevices.get(config.id) !== currentDevice;
+
         const scheduleRetry = (delayMs = 10000, reason = "") => {
+          if (isReplaced()) return;
           if (pingIntervals.has(config.id)) {
             clearInterval(pingIntervals.get(config.id));
             pingIntervals.delete(config.id);
@@ -291,7 +295,7 @@ export default defineNitroPlugin((nitroApp) => {
             );
             const timeout = setTimeout(() => {
               retryTimeouts.delete(config.id);
-              startTuyaListener();
+              startTuyaListener(config.id);
             }, delayMs);
             retryTimeouts.set(config.id, timeout);
           }
@@ -348,7 +352,7 @@ export default defineNitroPlugin((nitroApp) => {
                 rawData: typeof dps["102"] === "string" ? dps["102"] : JSON.stringify(dps["102"]),
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "✨ Cleaning cycle completed successfully.", "auto-clean");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "cleanCompleted"), "auto-clean");
               stateChanged = true;
             }
           }
@@ -407,12 +411,12 @@ export default defineNitroPlugin((nitroApp) => {
             try {
               const user = await prisma.user.findFirst();
               if (user) {
-                const petName = matchedPet?.name ?? 'An unknown cat';
+                const petName = matchedPet?.name ?? getNotificationText(user, "unknownCat");
                 const min = Math.floor(durationSecs / 60);
                 const sec = durationSecs % 60;
                 const durStr = min > 0 ? `${min}m ${sec}s` : `${sec}s`;
                 
-                const msg = `🐈 **${petName}** just used the litter box!\n- **Weight**: ${weightInKg.toFixed(2)}kg\n- **Duration**: ${durStr}`;
+                const msg = getNotificationText(user, "visit", { name: petName, weight: formatNotificationWeight(user, weightInKg), duration: durStr });
                 await dispatchWebhook(user, msg, 'visit');
               }
             } catch (e) {
@@ -481,7 +485,7 @@ export default defineNitroPlugin((nitroApp) => {
                 });
                 state.lastCleanTime = now;
                 const user = await prisma.user.findFirst();
-                if (user) await dispatchWebhook(user, "🧹 Auto-cleaning cycle started.", "auto-clean");
+                if (user) await dispatchWebhook(user, getNotificationText(user, "autoClean"), "auto-clean");
               }
             }
             if (
@@ -496,7 +500,7 @@ export default defineNitroPlugin((nitroApp) => {
                 });
                 state.lastCleanTime = now;
                 const user = await prisma.user.findFirst();
-                if (user) await dispatchWebhook(user, "🧹 Manual cleaning cycle started.", "manual-clean");
+                if (user) await dispatchWebhook(user, getNotificationText(user, "manualClean"), "manual-clean");
               }
             }
 
@@ -512,7 +516,7 @@ export default defineNitroPlugin((nitroApp) => {
                   deviceId: config.id,
                 });
                 const user = await prisma.user.findFirst();
-                if (user) await dispatchWebhook(user, "✨ Cleaning cycle completed successfully.", "auto-clean");
+                if (user) await dispatchWebhook(user, getNotificationText(user, "cleanCompleted"), "auto-clean");
               }
             }
 
@@ -535,7 +539,7 @@ export default defineNitroPlugin((nitroApp) => {
                 });
                 state.lastFlattenTime = now;
                 const user = await prisma.user.findFirst();
-                if (user) await dispatchWebhook(user, "🔄 Smoothing/Flattening litter.", "flatten");
+                if (user) await dispatchWebhook(user, getNotificationText(user, "flatten"), "flatten");
               }
             }
             if (
@@ -550,7 +554,7 @@ export default defineNitroPlugin((nitroApp) => {
                 });
                 state.lastEmptyTime = now;
                 const user = await prisma.user.findFirst();
-                if (user) await dispatchWebhook(user, "🗑️ Emptying litter box.", "empty");
+                if (user) await dispatchWebhook(user, getNotificationText(user, "empty"), "empty");
               }
             }
             if (
@@ -565,7 +569,7 @@ export default defineNitroPlugin((nitroApp) => {
                 deviceId: config.id,
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "⚠️ Top cover/lid removed from the litter box!", "error");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "lidRemoved"), "error");
             }
             if (
               state.currentStatus === "lid_open" &&
@@ -587,7 +591,7 @@ export default defineNitroPlugin((nitroApp) => {
                 deviceId: config.id,
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "⚠️ Waste bin removed from the litter box!", "error");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "binRemoved"), "error");
             }
             if (
               state.currentStatus === "collect_install" &&
@@ -609,7 +613,7 @@ export default defineNitroPlugin((nitroApp) => {
                 deviceId: config.id,
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "🗑️ Waste bin is full and needs to be emptied.", "error");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "binFull"), "error");
             }
             if (
               newStatus === "collect_normal" &&
@@ -621,7 +625,7 @@ export default defineNitroPlugin((nitroApp) => {
                 deviceId: config.id,
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "✅ Waste bin is no longer full.", "error");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "binNormal"), "error");
             }
 
             if (newStatus === "cat_litter_little" && !state.isLitterLow) {
@@ -631,7 +635,7 @@ export default defineNitroPlugin((nitroApp) => {
                 deviceId: config.id,
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "⚠️ Litter level is low. Please refill the litter box.", "error");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "litterLow"), "error");
             }
             if ((newStatus === "cat_litter_enough" || newStatus.startsWith("cat_litter_eno")) && state.isLitterLow) {
               state.isLitterLow = false;
@@ -640,7 +644,7 @@ export default defineNitroPlugin((nitroApp) => {
                 deviceId: config.id,
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "✅ Litter level is sufficient.", "error");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "litterSufficient"), "error");
             }
 
             if (newStatus === "roller_uninstall_ok" && !state.isDrumRemoved) {
@@ -650,7 +654,7 @@ export default defineNitroPlugin((nitroApp) => {
                 deviceId: config.id,
               });
               const user = await prisma.user.findFirst();
-              if (user) await dispatchWebhook(user, "⚠️ Drum/roller removed from the litter box!", "error");
+              if (user) await dispatchWebhook(user, getNotificationText(user, "drumRemoved"), "error");
             }
             if (state.isDrumRemoved && newStatus !== "roller_uninstall_ok") {
               state.isDrumRemoved = false;
@@ -830,6 +834,7 @@ export default defineNitroPlugin((nitroApp) => {
         currentDevice
           .find()
           .then(() => {
+            if (isReplaced()) return;
             console.log(`[Tuya] Found device ${config.name}! Connecting...`);
             currentDevice.connect().catch((e: any) => {
               console.error(
@@ -1102,10 +1107,8 @@ export default defineNitroPlugin((nitroApp) => {
       if (isConnected === (lastReport?.type !== "device-offline")) continue;
 
       await recordEvent({ type: isConnected ? "device-online" : "device-offline", deviceId: id });
-      const message = isConnected
-        ? `✅ **${name}** is online again.`
-        : `📡 **${name}** is offline. Visits and warnings are missed until it is back.`;
-      await dispatchWebhook(await prisma.user.findFirst(), message, "error");
+      const user = await prisma.user.findFirst();
+      await dispatchWebhook(user, getNotificationText(user, isConnected ? "online" : "offline", { name }), "error");
     }
   };
 

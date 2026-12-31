@@ -328,6 +328,17 @@
             <input type="checkbox" v-model="user.webhookTextOnly" @change="saveWebhookTextOnly" class="accent-pawbby-primary w-5 h-5 rounded shrink-0" />
           </label>
 
+          <label v-if="user" class="flex items-center justify-between gap-4 text-sm text-white/90">
+            <span>
+              {{ $t('settings.webhook.language') }}
+              <span class="block text-xs text-pawbby-muted">{{ $t('settings.webhook.languageHint') }}</span>
+            </span>
+            <select v-model="user.webhookLanguage" @change="saveWebhookLanguage"
+              class="bg-black/30 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-pawbby-primary">
+              <option v-for="{ code, name } in availableLocalesList" :key="code" :value="code">{{ name }}</option>
+            </select>
+          </label>
+
           <button @click="testWebhook" :disabled="testingWebhook || !webhookUrl"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
             {{ testingWebhook ? $t('common.testing') : $t('settings.webhook.test') }}
@@ -468,12 +479,15 @@
                 <p class="text-sm text-white/90">{{ formatBackupDate(backup) }}</p>
                 <p class="text-xs text-pawbby-mutedDark">{{ (backup.size / 1024 / 1024).toFixed(1) }} MB</p>
               </div>
-              <button @click="doRestoreBackup(backup)" :disabled="!!backupBusy"
-                class="text-sm font-medium text-pawbby-primary hover:text-pawbby-secondary transition-colors disabled:opacity-50">
-                {{ backupBusy === backup.name ? $t('settings.backups.restoring') : $t('settings.backups.restore') }}
-              </button>
+              <div class="flex flex-col items-end space-y-1 text-sm font-medium text-pawbby-primary">
+                <a :href="`/api/backups/download?name=${encodeURIComponent(backup.name)}`" download class="hover:text-pawbby-secondary transition-colors">{{ $t('common.download') }}</a>
+                <button @click="doRestoreBackup(backup)" :disabled="!!backupBusy" class="hover:text-pawbby-secondary transition-colors disabled:opacity-50">
+                  {{ backupBusy === backup.name ? $t('settings.backups.restoring') : $t('settings.backups.restore') }}
+                </button>
+              </div>
             </li>
           </ul>
+          <p v-if="backups.length" class="text-xs text-pawbby-muted">{{ $t('settings.backups.downloadHint') }}</p>
           <button @click="doCreateBackup" :disabled="!!backupBusy"
             class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
             {{ backupBusy === 'create' ? $t('settings.backups.creating') : $t('settings.backups.create') }}
@@ -783,6 +797,11 @@ const saveWebhookUrl = async () => {
 const saveWebhookTextOnly = async () => {
   if (!user.value) return
   await api.updateUser({ webhookTextOnly: user.value.webhookTextOnly })
+}
+
+const saveWebhookLanguage = async () => {
+  if (!user.value) return
+  await api.updateUser({ webhookLanguage: user.value.webhookLanguage })
 }
 
 const showBackupsModal = ref(false)

@@ -60,6 +60,7 @@
             </li>
           </ul>
         </template>
+        <NuxtLink :to="{ path: '/vet-report', query: { petId } }" class="block mb-4 text-center text-sm font-medium text-pawbby-primary hover:text-pawbby-secondary transition-colors">{{ $t('vetReport.open') }}</NuxtLink>
         <div class="flex space-x-3">
           <button @click="emit('close')"
             class="flex-1 px-4 py-2 rounded-xl border border-white/10 text-white hover:bg-white/5 transition-colors">{{ $t('common.close') }}</button>

@@ -10,6 +10,7 @@
 - `/api/auth/*` and `/api/external/*` skip that check. The external API uses an API key as Bearer token, and every endpoint there checks it itself.
 - Pick the fields you save from a request one by one. Never pass a whole body to Prisma.
 - Leave secrets out of responses, as `hideSecrets` in `api/devices.ts` does.
+- Take the text of a notification from `push` in the translations, with `getNotificationText`.
 - Send notifications with `sendWebhook`, never with `fetch`. It refuses addresses that could reach this computer or a cloud metadata service.
 
 The first account is special: its settings are used for notifications, MQTT and the box. See `getPrimaryUserId` in `utils/auth.ts`.

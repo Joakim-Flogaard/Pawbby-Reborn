@@ -231,6 +231,14 @@
                 </svg>
               </div>
 
+              <div v-else-if="log.type.startsWith('deep-clean')"
+                class="w-8 h-8 rounded-lg bg-[#2A6372]/20 flex items-center justify-center text-[#5FB3C4]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5s6 6.2 6 10.5a6 6 0 01-12 0c0-4.3 6-10.5 6-10.5z" />
+                </svg>
+              </div>
+
               <div v-else-if="log.type === 'manual-clean' || log.type === 'manual-clean-app'"
                 class="w-8 h-8 rounded-lg bg-[#3D7A41] flex items-center justify-center text-white">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
@@ -687,6 +695,8 @@
             <span v-if="settingError" class="text-[#D84C4C]">{{ settingError }}</span>
           </div>
         </div>
+
+        <DeepClean v-if="device" :device="device" @changed="loadData" />
       </div>
 
     </div>
@@ -1377,7 +1387,7 @@ const filteredLogs = computed(() => {
 
     // User Preferences (Dashboard Visibility)
     if (user.value) {
-      if (log.type.startsWith('deodorizer-') && !user.value.notifyDashError) return false;
+      if ((log.type.startsWith('deodorizer-') || log.type === 'deep-clean-due') && !user.value.notifyDashError) return false;
       if ((log.type === 'toileted' || log.type === 'quick-visit') && !user.value.notifyDashVisit) return false;
       if (log.type === 'auto-clean' && !user.value.notifyDashAutoClean) return false;
       if ((log.type === 'manual-clean' || log.type === 'manual-clean-app') && !user.value.notifyDashManualClean) return false;

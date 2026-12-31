@@ -15,6 +15,7 @@ model User {
   weightUnit   String   @default("kg")
   webhookUrl   String?
   webhookTextOnly Boolean @default(false) // Send only the message instead of JSON, e.g. for ntfy
+  webhookLanguage String @default("en")
   role         String   @default("USER")
   timezone     String?  @default("UTC")
   enableAutomatedBackups Boolean @default(true)
@@ -111,6 +112,8 @@ model Device {
   deodorizerLastReset DateTime?
   deodorizerDuration  Int       @default(30)
   disconnectedAt      DateTime? // Start of the current outage, kept so that it continues after a restart
+  deepCleanVisits  Int?      // Remind after this number of visits, empty is off
+  deepCleanedAt    DateTime? // Visits are counted from here
   events           LitterEvent[]
 }
 

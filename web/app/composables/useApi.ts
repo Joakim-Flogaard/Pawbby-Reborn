@@ -9,6 +9,7 @@ export interface User {
   weightUnit?: 'kg' | 'lb'
   webhookUrl?: string
   webhookTextOnly?: boolean
+  webhookLanguage?: string
   timezone?: string
   enableAutomatedBackups?: boolean
   role?: string
@@ -71,6 +72,24 @@ export interface VetVisit {
 export interface VetHistory {
   visits: VetVisit[] // Newest first
   boxWeights: { date: string; weight: number }[] // Average per week, in kg
+}
+
+interface VetReportPart {
+  visits: number
+  visitsPerDay: number | null
+  weight: number | null // Average, in kg
+  duration: number | null // Average, in seconds
+}
+
+export interface VetReport {
+  pet: Pick<Pet, 'id' | 'name' | 'birthDate'>
+  from: string
+  to: string
+  byWeek: boolean // Or by month
+  total: VetReportPart
+  periods: (VetReportPart & { start: string })[]
+  alerts: { type: string; date: string; weight: number | null; details: Record<string, number> }[]
+  vetVisits: VetVisit[]
 }
 
 export interface DeviceSettings {
@@ -145,6 +164,9 @@ export interface Device {
   tuyaRegion?: string
   deodorizerLastReset?: string
   deodorizerDuration?: number
+  deepCleanVisits?: number | null
+  deepCleanedAt?: string | null
+  deepCleanCount?: number | null
   lastHeartbeat?: string
   status: 'Ready' | 'Cleaning' | 'Flattening' | 'Emptying' | 'Error'
   lastToileted: string
@@ -275,6 +297,10 @@ export const useApi = () => {
 
   const getVetHistory = async (petId: string): Promise<VetHistory> => {
     return await $fetch('/api/vet-visits', { query: { petId } }) as VetHistory
+  }
+
+  const getVetReport = async (petId: string, days: number): Promise<VetReport> => {
+    return await $fetch('/api/vet-report', { query: { petId, days } }) as VetReport
   }
 
   /** Add a visit, or change it when it has an id. */
@@ -412,6 +438,7 @@ export const useApi = () => {
     updatePet,
     deletePet,
     getVetHistory,
+    getVetReport,
     saveVetVisit,
     deleteVetVisit,
     resizeImage,
