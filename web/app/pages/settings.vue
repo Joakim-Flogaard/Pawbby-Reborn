@@ -290,7 +290,7 @@
         <p class="text-pawbby-muted text-sm mb-6 text-center">
           <span v-if="isUpdating">{{ $t('settings.updatingText') }}</span>
           <span v-else-if="updatesDisabled">{{ $t('settings.updateManual') }} <br><br><a
-              href="https://github.com/larsjarred9/Pawbby-Reborn/#-updating-to-the-latest-version" target="_blank"
+              :href="`${REPOSITORY_URL}#-updating-to-the-latest-version`" target="_blank"
               class="text-white hover:text-white/80 underline font-bold transition-colors">{{ $t('settings.updateInstructions') }}</a></span>
           <span v-else>{{ $t('settings.updateQuestion') }}</span>
         </p>

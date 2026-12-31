@@ -34,7 +34,7 @@
           </svg>
         </a>
         <!-- GitHub -->
-        <a href="https://github.com/larsjarred9/Pawbby-Reborn/" target="_blank"
+        <a :href="REPOSITORY_URL" target="_blank"
           class="w-16 h-16 bg-pawbby-card rounded-full flex items-center justify-center hover:bg-white/10 transition-colors border border-white/5">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
             class="text-pawbby-secondary" viewBox="0 0 16 16">
@@ -63,7 +63,7 @@
         </svg>
       </a>
 
-      <a href="https://github.com/larsjarred9/Pawbby-Reborn/blob/main/LICENSE" target="_blank"
+      <a :href="`${REPOSITORY_URL}/blob/main/LICENSE`" target="_blank"
         class="w-full flex items-center justify-between text-white/90 hover:text-white group">
         <span class="font-medium text-lg">{{ $t('about.license') }}</span>
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +75,7 @@
         </svg>
       </a>
 
-      <a href="https://github.com/larsjarred9/Pawbby-Reborn/blob/main/CONTRIBUTING.md#developer-certificate-of-origin-dco" target="_blank"
+      <a :href="`${REPOSITORY_URL}/blob/main/CONTRIBUTING.md#developer-certificate-of-origin-dco`" target="_blank"
         class="w-full flex items-center justify-between text-white/90 hover:text-white group">
         <span class="font-medium text-lg">{{ $t('about.dco') }}</span>
         <svg xmlns="http://www.w3.org/2000/svg"

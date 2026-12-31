@@ -2,8 +2,9 @@ import fs from 'fs'
 import path from 'path'
 
 /** The version of the latest release on GitHub. Errors are not cached, so the next check tries again. */
-const getLatestVersion = defineCachedFunction(async (): Promise<string> => {
-  const response = await fetch('https://api.github.com/repos/larsjarred9/Pawbby-Reborn/releases/latest', {
+const getLatestVersion = defineCachedFunction(async (repository: string): Promise<string> => {
+  const api = repository.replace('https://github.com/', 'https://api.github.com/repos/')
+  const response = await fetch(`${api}/releases/latest`, {
     signal: AbortSignal.timeout(5000),
     headers: {
       'User-Agent': 'Pawbby-Reborn-Local-Server',
@@ -35,10 +36,10 @@ const isNewer = (remote: string, local: string) => {
 }
 
 export default defineEventHandler(async () => {
-  const localVersion: string = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf-8')).version
+  const { version: localVersion, repository } = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf-8'))
   let remoteVersion: string
   try {
-    remoteVersion = await getLatestVersion()
+    remoteVersion = await getLatestVersion(repository)
   } catch (error) {
     console.error('[Update Checker] Error checking for updates:', error)
     throw createError({ statusCode: 502, statusMessage: 'Could not check for updates' })
