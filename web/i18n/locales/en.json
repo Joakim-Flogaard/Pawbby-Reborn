@@ -150,6 +150,19 @@
       "flatten": "Flatten Litter",
       "hardware": "Hardware Alerts"
     },
+    "backups": {
+      "description": "A copy of everything is saved every night, next to the database. The last 7 days with a backup are kept.",
+      "daily": "Back up every night",
+      "create": "Back Up Now",
+      "creating": "Backing up...",
+      "createFailed": "Failed to make a backup.",
+      "empty": "There are no backups yet.",
+      "restore": "Restore",
+      "restoring": "Restoring...",
+      "confirm": "Restore the backup of {date}?\n\nEverything after that moment is replaced, including visits, cats, settings, accounts and passwords. The app first makes a backup of how it is now.",
+      "restored": "The backup was restored. The page will now reload.",
+      "restoreFailed": "Failed to restore the backup. Nothing was changed."
+    },
     "api": {
       "description": "Generate an API key to control Pawbby from external apps.",
       "yourKey": "Your API Key",

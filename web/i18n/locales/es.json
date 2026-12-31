@@ -150,6 +150,19 @@
       "flatten": "Nivelar arena",
       "hardware": "Alertas de hardware"
     },
+    "backups": {
+      "description": "Cada noche se guarda una copia de todo junto a la base de datos. Se conservan los últimos 7 días con copia.",
+      "daily": "Hacer copia cada noche",
+      "create": "Hacer copia ahora",
+      "creating": "Haciendo copia...",
+      "createFailed": "No se pudo hacer la copia de seguridad.",
+      "empty": "Todavía no hay copias de seguridad.",
+      "restore": "Restaurar",
+      "restoring": "Restaurando...",
+      "confirm": "¿Restaurar la copia del {date}?\n\nSe reemplaza todo lo posterior a ese momento, incluidas visitas, gatos, ajustes, cuentas y contraseñas. Antes, la aplicación hace una copia del estado actual.",
+      "restored": "La copia se ha restaurado. La página se recargará ahora.",
+      "restoreFailed": "No se pudo restaurar la copia. No se ha cambiado nada."
+    },
     "api": {
       "description": "Genera una clave API para controlar Pawbby desde aplicaciones externas.",
       "yourKey": "Tu clave API",

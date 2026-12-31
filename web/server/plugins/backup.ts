@@ -1,14 +1,5 @@
-import fs from 'node:fs'
-import path from 'node:path'
+import { createBackup, deleteOldBackups, renameUndatedBackup } from '../utils/backups'
 import prisma from '../utils/prisma'
-
-const getDbPath = (): string => {
-  const dbUrl = process.env.DATABASE_URL || 'file:./dev.db'
-  if (dbUrl.startsWith('file:')) {
-    return dbUrl.slice(5)
-  }
-  return dbUrl
-}
 
 const runBackup = async () => {
   try {
@@ -17,17 +8,9 @@ const runBackup = async () => {
       console.log('Automated backups are disabled by user.')
       return
     }
-
-    const dbPath = getDbPath()
-    const absoluteDbPath = path.resolve(process.cwd(), dbPath)
-    
-    if (fs.existsSync(absoluteDbPath)) {
-      const backupPath = absoluteDbPath + '.backup'
-      fs.copyFileSync(absoluteDbPath, backupPath)
-      console.log(`[Backup] Successfully backed up database to ${backupPath}`)
-    } else {
-      console.warn(`[Backup] Could not find database file at ${absoluteDbPath}`)
-    }
+    const name = await createBackup()
+    console.log(`[Backup] Successfully backed up database to ${name}`)
+    deleteOldBackups() // Only after a new one was made
   } catch (error) {
     console.error('[Backup] Failed to run automated backup:', error)
   }
@@ -48,7 +31,12 @@ const scheduleNextMidnight = () => {
   }, msUntilMidnight)
 }
 
-export default defineNitroPlugin((nitroApp) => {
+export default defineNitroPlugin(() => {
   console.log('[Backup] Initializing zero-compute midnight backup scheduler...')
+  try {
+    renameUndatedBackup()
+  } catch (error) {
+    console.error('[Backup] Failed to rename the previous backup:', error)
+  }
   scheduleNextMidnight()
 })

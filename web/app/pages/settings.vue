@@ -162,7 +162,7 @@
       <OidcSettings v-if="user?.role === 'ADMIN'" />
 
       <!-- Automated Daily Backups -->
-      <button @click="toggleAutomatedBackups" v-if="user" class="w-full flex items-center justify-between text-white/90 hover:text-white group">
+      <button @click="openBackups" v-if="user?.role === 'ADMIN'" class="w-full flex items-center justify-between text-white/90 hover:text-white group">
         <div class="flex items-center space-x-4">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pawbby-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
@@ -451,6 +451,43 @@
       </div>
     </div>
 
+    <!-- Backups Modal -->
+    <div v-if="showBackupsModal && user" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+      <div class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up max-h-[90vh] overflow-y-auto no-scrollbar">
+        <h3 class="text-xl font-bold text-white mb-2">{{ $t('settings.dailyBackups') }}</h3>
+        <p class="text-xs text-pawbby-muted mb-6">{{ $t('settings.backups.description') }}</p>
+        <div class="space-y-4">
+          <label class="flex items-center justify-between text-sm text-white/90 cursor-pointer">
+            <span class="font-medium">{{ $t('settings.backups.daily') }}</span>
+            <input type="checkbox" v-model="user.enableAutomatedBackups" @change="saveAutomatedBackups" class="accent-pawbby-primary w-5 h-5 rounded" />
+          </label>
+          <p v-if="!backups.length" class="text-sm text-pawbby-muted text-center py-2">{{ $t('settings.backups.empty') }}</p>
+          <ul v-else class="bg-black/20 border border-white/10 rounded-xl divide-y divide-white/5">
+            <li v-for="backup in backups" :key="backup.name" class="flex items-center justify-between px-4 py-3">
+              <div>
+                <p class="text-sm text-white/90">{{ formatBackupDate(backup) }}</p>
+                <p class="text-xs text-pawbby-mutedDark">{{ (backup.size / 1024 / 1024).toFixed(1) }} MB</p>
+              </div>
+              <button @click="doRestoreBackup(backup)" :disabled="!!backupBusy"
+                class="text-sm font-medium text-pawbby-primary hover:text-pawbby-secondary transition-colors disabled:opacity-50">
+                {{ backupBusy === backup.name ? $t('settings.backups.restoring') : $t('settings.backups.restore') }}
+              </button>
+            </li>
+          </ul>
+          <button @click="doCreateBackup" :disabled="!!backupBusy"
+            class="w-full py-3 bg-pawbby-primary/10 text-[#3D7A41] font-semibold rounded-xl hover:bg-pawbby-primary/20 transition-colors disabled:opacity-50 text-sm">
+            {{ backupBusy === 'create' ? $t('settings.backups.creating') : $t('settings.backups.create') }}
+          </button>
+        </div>
+        <div class="mt-6">
+          <button @click="showBackupsModal = false"
+            class="w-full py-3 bg-white/5 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
+            {{ $t('common.close') }}
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Notification Controls Modal -->
     <div v-if="showNotificationControlsModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
       <div class="bg-pawbby-card rounded-3xl p-6 w-full max-w-sm border border-white/10 relative overflow-hidden animate-fade-in-up max-h-[90vh] overflow-y-auto no-scrollbar">
@@ -572,7 +609,7 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { useApi, type User } from '~/composables/useApi'
+import { useApi, type Backup, type User } from '~/composables/useApi'
 import { useI18n } from '#imports'
 
 definePageMeta({
@@ -748,10 +785,45 @@ const saveWebhookTextOnly = async () => {
   await api.updateUser({ webhookTextOnly: user.value.webhookTextOnly })
 }
 
-const toggleAutomatedBackups = async () => {
+const showBackupsModal = ref(false)
+const backups = ref<Backup[]>([])
+const backupBusy = ref('') // 'create', or the name of the backup that is being restored
+
+const openBackups = async () => {
+  showBackupsModal.value = true
+  backups.value = await api.getBackups()
+}
+
+const formatBackupDate = (backup: Backup) => new Date(backup.createdAt).toLocaleString(locale.value, { dateStyle: 'medium', timeStyle: 'short' })
+
+const saveAutomatedBackups = async () => {
   if (!user.value) return
-  user.value.enableAutomatedBackups = !user.value.enableAutomatedBackups
-  await saveNotificationSettings()
+  await api.updateUser({ enableAutomatedBackups: user.value.enableAutomatedBackups })
+}
+
+const doCreateBackup = async () => {
+  backupBusy.value = 'create'
+  try {
+    backups.value = await api.createBackup()
+  } catch (e) {
+    alert(t('settings.backups.createFailed'))
+  } finally {
+    backupBusy.value = ''
+  }
+}
+
+const doRestoreBackup = async (backup: Backup) => {
+  if (!confirm(t('settings.backups.confirm', { date: formatBackupDate(backup) }))) return
+  backupBusy.value = backup.name
+  try {
+    await api.restoreBackup(backup.name)
+    alert(t('settings.backups.restored'))
+    window.location.reload()
+  } catch (e) {
+    alert(t('settings.backups.restoreFailed'))
+  } finally {
+    backupBusy.value = ''
+  }
 }
 
 const saveNotificationSettings = async () => {

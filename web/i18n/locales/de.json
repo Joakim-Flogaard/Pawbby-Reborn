@@ -150,6 +150,19 @@
       "flatten": "Streu glätten",
       "hardware": "Hardware-Warnungen"
     },
+    "backups": {
+      "description": "Jede Nacht wird neben der Datenbank eine Kopie aller Daten gespeichert. Die letzten 7 Tage mit einem Backup bleiben erhalten.",
+      "daily": "Jede Nacht sichern",
+      "create": "Jetzt sichern",
+      "creating": "Wird gesichert...",
+      "createFailed": "Backup konnte nicht erstellt werden.",
+      "empty": "Es gibt noch keine Backups.",
+      "restore": "Wiederherstellen",
+      "restoring": "Wird wiederhergestellt...",
+      "confirm": "Backup vom {date} wiederherstellen?\n\nAlles nach diesem Zeitpunkt wird ersetzt, auch Besuche, Katzen, Einstellungen, Konten und Passwörter. Die App erstellt zuerst ein Backup des aktuellen Stands.",
+      "restored": "Das Backup wurde wiederhergestellt. Die Seite wird jetzt neu geladen.",
+      "restoreFailed": "Backup konnte nicht wiederhergestellt werden. Es wurde nichts geändert."
+    },
     "api": {
       "description": "Erstellen Sie einen API-Schlüssel, um Pawbby über externe Apps zu steuern.",
       "yourKey": "Ihr API-Schlüssel",
