@@ -37,7 +37,13 @@ if [ -n "$(git status --porcelain)" ]; then
     echo "⚠️ Local git changes detected. Stashing changes to allow clean pull..."
     git stash
 fi
-git pull origin main
+# Stay on the branch that is installed, as a fork can release from another one
+BRANCH="$(git branch --show-current)"
+if [ -z "$BRANCH" ]; then
+    echo "❌ No branch is checked out, so there is nothing to upgrade to. Run 'git checkout main' (or the branch that you installed) and try again."
+    exit 1
+fi
+git pull origin "$BRANCH"
 
 # 2. Navigate to web app
 cd web || { echo "❌ Failed to enter 'web' directory"; exit 1; }
