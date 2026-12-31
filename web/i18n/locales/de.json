@@ -81,6 +81,22 @@
     "noEmail": "Keine E-Mail",
     "passwordFailed": "Passwort konnte nicht aktualisiert werden"
   },
+  "vet": {
+    "title": "Tierarztbesuche",
+    "add": "Hinzufügen",
+    "date": "Datum",
+    "reason": "Grund",
+    "reasonPlaceholder": "Zum Beispiel jährliche Untersuchung",
+    "notes": "Notizen",
+    "empty": "Noch keine Besuche. Sie können auch frühere Besuche mit ihrem Datum hinzufügen.",
+    "vet": "Tierarzt",
+    "box": "Katzentoilette",
+    "chartLabel": "{name} (Tierarzt)",
+    "confirmDelete": "Diesen Tierarztbesuch löschen?",
+    "loadFailed": "Die Tierarztbesuche konnten nicht geladen werden.",
+    "saveFailed": "Der Besuch konnte nicht gespeichert werden.",
+    "deleteFailed": "Der Besuch konnte nicht gelöscht werden."
+  },
   "settings": {
     "title": "Einstellungen",
     "subtitle": "Konfigurieren Sie Anwendungseinstellungen, Benachrichtigungen und Integrationen.",

@@ -81,6 +81,22 @@
     "noEmail": "No email",
     "passwordFailed": "Failed to update password"
   },
+  "vet": {
+    "title": "Vet Visits",
+    "add": "Add Visit",
+    "date": "Date",
+    "reason": "Reason",
+    "reasonPlaceholder": "Such as a yearly check-up",
+    "notes": "Notes",
+    "empty": "No visits yet. You can also add earlier visits, with their own date.",
+    "vet": "Vet",
+    "box": "Litter box",
+    "chartLabel": "{name} (vet)",
+    "confirmDelete": "Delete this vet visit?",
+    "loadFailed": "The vet visits could not be loaded.",
+    "saveFailed": "The visit could not be saved.",
+    "deleteFailed": "The visit could not be deleted."
+  },
   "settings": {
     "title": "Settings",
     "subtitle": "Configure your application preferences, notifications, and integrations.",

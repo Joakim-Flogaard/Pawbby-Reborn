@@ -111,6 +111,26 @@ export default defineEventHandler(async (event) => {
     }
   }).filter(ds => ds.data.some(v => v !== null))
 
+  // Weights measured by the vet, as separate points because it is another scale. Only for cats that used this box
+  const vetVisits = await prisma.vetVisit.findMany({
+    where: { weight: { not: null }, date: { gte: labels[0], lte: labels[labels.length - 1] } },
+    orderBy: { date: 'asc' }
+  })
+  const vetDatasets = pets.map((pet, idx) => {
+    const weights = new Map(vetVisits.filter(v => v.petId === pet.id).map(v => [v.date, v.weight! * (isLbs ? 2.20462 : 1)]))
+    return {
+      label: pet.name,
+      isVet: true, // The page adds this to the label
+      data: labels.map(l => weights.has(l) ? Number(weights.get(l)!.toFixed(2)) : null),
+      backgroundColor: colors[idx % colors.length],
+      borderColor: '#ffffff',
+      borderWidth: 2,
+      showLine: false,
+      pointStyle: 'rectRot',
+      pointRadius: 7
+    }
+  }).filter((ds, idx) => ds.data.some(v => v !== null) && labels.some(l => aggregated[pets[idx].id][l].weighed > 0))
+
   // Average Duration Dataset
   const durationDatasets = Object.keys(aggregated).map((pid, idx) => {
     const petName = petMap.get(pid)?.name || null
@@ -153,7 +173,7 @@ export default defineEventHandler(async (event) => {
     labels,
     charts: {
       visits: visitDatasets,
-      weight: weightDatasets,
+      weight: [...weightDatasets, ...vetDatasets],
       duration: durationDatasets,
       waste: wasteDatasets
     }

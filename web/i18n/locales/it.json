@@ -81,6 +81,22 @@
     "noEmail": "Nessuna email",
     "passwordFailed": "Impossibile aggiornare la password"
   },
+  "vet": {
+    "title": "Visite veterinarie",
+    "add": "Aggiungi visita",
+    "date": "Data",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Ad esempio, controllo annuale",
+    "notes": "Note",
+    "empty": "Ancora nessuna visita. Puoi aggiungere anche visite passate con la loro data.",
+    "vet": "Veterinario",
+    "box": "Lettiera",
+    "chartLabel": "{name} (veterinario)",
+    "confirmDelete": "Eliminare questa visita veterinaria?",
+    "loadFailed": "Impossibile caricare le visite veterinarie.",
+    "saveFailed": "Impossibile salvare la visita.",
+    "deleteFailed": "Impossibile eliminare la visita."
+  },
   "settings": {
     "title": "Impostazioni",
     "subtitle": "Configura le preferenze dell'applicazione, le notifiche e le integrazioni.",

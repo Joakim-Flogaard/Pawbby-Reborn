@@ -71,8 +71,21 @@ model OidcConfig {
   allowedGroup    String?
 }
 
+model VetVisit {
+  id     String  @id @default(cuid())
+  petId  String
+  date   String  // YYYY-MM-DD
+  weight Float?  // kg, on the scale of the vet
+  reason String?
+  notes  String?
+  pet    Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
+
+  @@index([petId, date])
+}
+
 model Pet {
   id          String   @id @default(cuid())
+  vetVisits   VetVisit[]
   name        String
   birthDate   String?
   weight      Float

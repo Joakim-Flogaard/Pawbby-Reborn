@@ -47,6 +47,20 @@ export interface Pet {
   imageBase64?: string
 }
 
+export interface VetVisit {
+  id: string
+  petId: string
+  date: string // YYYY-MM-DD
+  weight: number | null // kg
+  reason: string | null
+  notes: string | null
+}
+
+export interface VetHistory {
+  visits: VetVisit[] // Newest first
+  boxWeights: { date: string; weight: number }[] // Average per week, in kg
+}
+
 export interface DeviceSettings {
   autoClean: boolean
   softClumps: boolean
@@ -233,6 +247,19 @@ export const useApi = () => {
     await $fetch('/api/pets', { method: 'DELETE', query: { id } })
   }
 
+  const getVetHistory = async (petId: string): Promise<VetHistory> => {
+    return await $fetch('/api/vet-visits', { query: { petId } }) as VetHistory
+  }
+
+  /** Add a visit, or change it when it has an id. */
+  const saveVetVisit = async (visit: Omit<VetVisit, 'id'> & { id?: string }) => {
+    await $fetch('/api/vet-visits', { method: 'POST', body: visit })
+  }
+
+  const deleteVetVisit = async (id: string) => {
+    await $fetch('/api/vet-visits', { method: 'DELETE', query: { id } })
+  }
+
   const clearCache = async () => {
     // Only reload the page now, database manages state
   }
@@ -355,6 +382,9 @@ export const useApi = () => {
     addPet,
     updatePet,
     deletePet,
+    getVetHistory,
+    saveVetVisit,
+    deleteVetVisit,
     resizeImage,
     clearCache
   }

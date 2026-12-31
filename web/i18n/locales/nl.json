@@ -81,6 +81,22 @@
     "noEmail": "Geen e-mail",
     "passwordFailed": "Wachtwoord bijwerken mislukt"
   },
+  "vet": {
+    "title": "Dierenartsbezoeken",
+    "add": "Toevoegen",
+    "date": "Datum",
+    "reason": "Reden",
+    "reasonPlaceholder": "Bijvoorbeeld jaarlijkse controle",
+    "notes": "Notities",
+    "empty": "Nog geen bezoeken. Je kunt ook eerdere bezoeken toevoegen, met hun eigen datum.",
+    "vet": "Dierenarts",
+    "box": "Kattenbak",
+    "chartLabel": "{name} (dierenarts)",
+    "confirmDelete": "Dit dierenartsbezoek verwijderen?",
+    "loadFailed": "De dierenartsbezoeken konden niet worden geladen.",
+    "saveFailed": "Het bezoek kon niet worden opgeslagen.",
+    "deleteFailed": "Het bezoek kon niet worden verwijderd."
+  },
   "settings": {
     "title": "Instellingen",
     "subtitle": "Configureer je voorkeuren, meldingen en integraties.",
