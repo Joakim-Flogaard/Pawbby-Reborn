@@ -704,7 +704,8 @@
       "entitySensors": "**Capteurs :** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Capteurs binaires :** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Boutons d'action :** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Appareils par chat :** chaque animal est ajouté comme un appareil Home Assistant dédié avec mesure du poids (`state_class: measurement`), durée de passage, passages du jour et horodatage de la dernière utilisation."
+      "entityCats": "**Appareils par chat :** chaque animal est ajouté comme un appareil Home Assistant dédié avec mesure du poids (`state_class: measurement`), durée de passage, passages du jour et horodatage de la dernière utilisation.",
+      "entityHealth": "**Health Alert :** les chats dont les alertes santé sont activées ont aussi une entité événement, avec les types `health-no-visit`, `health-many-visits` et `health-weight`. Son attribut `message` (en anglais) peut être utilisé directement dans une notification."
     }
   }
 }

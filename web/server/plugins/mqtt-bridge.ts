@@ -3,6 +3,7 @@ import type { MqttClient } from 'mqtt'
 import prisma from '../utils/prisma'
 import { computeDeviceState } from '../utils/deviceState'
 import { computePetStates } from '../utils/petState'
+import { HEALTH_ALERT_TYPES } from '../utils/petHealth'
 import { buildSettingCommand, LITTER_TYPES } from '../utils/deviceSettings'
 
 // Bridges Pawbby Reborn to Home Assistant over MQTT using HA's discovery protocol.
@@ -23,6 +24,7 @@ export default defineNitroPlugin((nitroApp) => {
   const commandTopic = (id: string, action: string) => `${baseTopic}/${id}/command/${action}`
   const settingTopic = (id: string, setting: string) => `${baseTopic}/${id}/set/${setting}`
   const petStateTopic = (id: string) => `${baseTopic}/pet/${id}/state`
+  const petEventTopic = (id: string) => `${baseTopic}/pet/${id}/event`
 
   const SENSORS = [
     { key: 'status', name: 'Status', tpl: '{{ value_json.status }}', icon: 'mdi:information-outline' },
@@ -376,6 +378,23 @@ export default defineNitroPlugin((nitroApp) => {
           { retain: true },
         )
       }
+
+      const alertCfg = {
+        name: 'Health Alert',
+        unique_id: `pawbby_pet_${pet.id}_health_alert`,
+        object_id: `pawbby_${pet.name}_health_alert`.toLowerCase().replace(/[^a-z0-9_]+/g, '_'),
+        state_topic: petEventTopic(pet.id),
+        event_types: HEALTH_ALERT_TYPES,
+        icon: 'mdi:heart-pulse',
+        device: dev,
+        ...avail,
+      }
+      // An empty message removes the entity when health alerts are turned off
+      client.publish(
+        `${DISCOVERY_PREFIX}/event/pawbby_pet_${pet.id}/health_alert/config`,
+        pet.healthAlerts ? JSON.stringify(alertCfg) : '',
+        { retain: true },
+      )
     }
   }
 
@@ -549,6 +568,13 @@ export default defineNitroPlugin((nitroApp) => {
     client.publish(`${baseTopic}/events`, JSON.stringify(payload))
     publishState(evt.deviceId).catch((e) => console.error('[MQTT] State push after event failed:', e?.message))
     publishPetState().catch((e) => console.error('[MQTT] Pet state push after event failed:', e?.message))
+  })
+
+  nitroApp.hooks.hook('pet:health-alert' as any, ({ type, ...alert }: any) => {
+    if (!client) return
+    const payload = JSON.stringify({ event_type: type, ...alert })
+    client.publish(petEventTopic(alert.petId), payload)
+    client.publish(`${baseTopic}/events`, payload)
   })
 
   // Start slightly after the Tuya listener so devices are known.

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { suite, test } from 'node:test'
+import { waitFor } from './fake-box.js'
 import { registerAdmin, startApp } from './helpers.js'
+import { startBroker } from './mqtt-broker.js'
 import { APP_ENV, startReceiver } from './webhook-receiver.js'
 
 const HOUR = 3600 * 1000
@@ -74,6 +76,31 @@ suite('health alerts', { concurrency: true }, () => {
     const [alert] = await check({ weightChangePercent: 5 })
     assert.deepEqual([alert.type, alert.weight, alert.details], ['health-weight', '3.7kg', { fromWeight: 4, percent: 7.5, from: '4.0kg' }])
     assert.deepEqual(received.map(({ body }) => body), ['🚨 Milo lost 7.5% in a month: from 4.00 kg to 3.70 kg.'])
+  })
+
+  test('alerts are sent to Home Assistant', async (t) => {
+    const { admin, insert, online, check } = await start(t)
+    const { port, getMessages } = await startBroker(t)
+    const config = () => getMessages('homeassistant/event/pawbby_pet_milo/health_alert/config')
+    await admin.request('/api/settings', { method: 'POST', body: { user: { mqttEnabled: true, mqttHost: '127.0.0.1', mqttPort: port } } })
+    await waitFor(() => config().length)
+    assert.equal(config().at(-1).body, null) // Alerts are off
+
+    await insert('toileted', [30 * HOUR])
+    await online(30 * HOUR)
+    await check()
+    await waitFor(() => getMessages('pawbby/events').length)
+    const { body, retain } = config().at(-1)
+    assert.deepEqual([retain, body.state_topic, body.event_types.includes('health-no-visit')], [true, 'pawbby/pet/milo/event', true])
+    const [alert, ...others] = getMessages('pawbby/pet/milo/event')
+    assert.equal(others.length, 0)
+    assert.equal(alert.retain, false) // Or Home Assistant would repeat it after a restart
+    const { timestamp, ...details } = alert.body
+    assert.ok(Date.parse(timestamp))
+    assert.deepEqual(details, { event_type: 'health-no-visit', petId: 'milo', pet: 'Milo', hours: 30, message: '🚨 Milo has not used the litter box for 30 hours.' })
+
+    await check({ healthAlerts: false })
+    await waitFor(() => config().at(-1).body === null)
   })
 
   test('alerts are off by default, and limits are checked', async (t) => {

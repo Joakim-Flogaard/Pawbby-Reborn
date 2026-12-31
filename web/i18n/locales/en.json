@@ -704,7 +704,8 @@
       "entitySensors": "**Sensors:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Binary Sensors:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Action Buttons:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp."
+      "entityCats": "**Per-Cat Devices:** Each pet is added as a dedicated Home Assistant device with weight measurement (`state_class: measurement`), visit duration, visits today, and last used timestamp.",
+      "entityHealth": "**Health Alert:** Cats with health alerts turned on also get an event entity, with the event types `health-no-visit`, `health-many-visits` and `health-weight`. Its `message` attribute is ready to use in a notification."
     }
   }
 }

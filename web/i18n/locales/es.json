@@ -704,7 +704,8 @@
       "entitySensors": "**Sensores:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Sensores binarios:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Botones de acción:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Dispositivos por gato:** Cada mascota se añade como un dispositivo propio de Home Assistant con medición de peso (`state_class: measurement`), duración de la visita, visitas de hoy y hora del último uso."
+      "entityCats": "**Dispositivos por gato:** Cada mascota se añade como un dispositivo propio de Home Assistant con medición de peso (`state_class: measurement`), duración de la visita, visitas de hoy y hora del último uso.",
+      "entityHealth": "**Health Alert:** Los gatos con las alertas de salud activadas también tienen una entidad de evento, con los tipos `health-no-visit`, `health-many-visits` y `health-weight`. Su atributo `message` (en inglés) se puede usar directamente en una notificación."
     }
   }
 }

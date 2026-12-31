@@ -704,7 +704,8 @@
       "entitySensors": "**Sensoren:** Status, Waste Bin, Litter Level, Last Cleaned (`timestamp`), Today's Visits, Unknown Cat Visits Today, Last Visit Pet, Last Visit Weight, Deodorizer Days Left",
       "entityBinary": "**Binaire sensoren:** Online (`connectivity`), Cleaning (`running`), Bin Full (`problem`), Bin Removed (`problem`), Drum Removed (`problem`), Litter Low (`problem`), Lid Open (`opening`)",
       "entityButtons": "**Actieknoppen:** Clean, Flatten, Empty, Zero Scale (Tare), Cancel Clean",
-      "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik."
+      "entityCats": "**Apparaten per kat:** elk huisdier wordt toegevoegd als eigen Home Assistant-apparaat met gewichtsmeting (`state_class: measurement`), bezoekduur, bezoeken vandaag en tijdstip van laatste gebruik.",
+      "entityHealth": "**Health Alert:** katten waarvoor gezondheidsmeldingen aanstaan krijgen ook een gebeurtenis-entiteit, met de types `health-no-visit`, `health-many-visits` en `health-weight`. Het attribuut `message` (in het Engels) kun je direct in een melding gebruiken."
     }
   }
 }

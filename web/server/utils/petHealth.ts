@@ -13,8 +13,10 @@ export const HEALTH_LIMITS = {
   weightChangePercent: { min: 2, max: 50 }
 }
 
+export const HEALTH_ALERT_TYPES = ['health-no-visit', 'health-many-visits', 'health-weight'] as const
+
 interface Alert {
-  type: 'health-no-visit' | 'health-many-visits' | 'health-weight'
+  type: typeof HEALTH_ALERT_TYPES[number]
   message: string
   weight?: number
   details: Record<string, number>
@@ -135,7 +137,10 @@ export async function checkPetHealth(now = Date.now()) {
         orderBy: { timestamp: 'desc' }
       })
       const { type, message, weight, details } = alert
-      await prisma.litterEvent.create({ data: { type, petId: pet.id, deviceId: last?.deviceId, weight, rawData: JSON.stringify(details) } })
+      const event = await prisma.litterEvent.create({ data: { type, petId: pet.id, deviceId: last?.deviceId, weight, rawData: JSON.stringify(details) } })
+      useNitroApp().hooks.callHook('pet:health-alert' as any, {
+        ...details, type, petId: pet.id, pet: pet.name, weight, message: message.replaceAll('**', ''), timestamp: event.timestamp.toISOString()
+      })
       if (user?.webhookUrl) {
         sendWebhook(user.webhookUrl, { content: message, text: message }, user.webhookTextOnly)
           .catch((e) => console.error('[Webhook Error]', e.message))
