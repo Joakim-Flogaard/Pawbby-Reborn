@@ -1,3 +1,4 @@
+import { getStartOfToday, getUserTimeZone } from './localDay'
 import prisma from './prisma'
 import { decodeDeviceStatus, type DeviceSettings } from './deviceSettings'
 
@@ -40,8 +41,7 @@ export async function computeDeviceState(device: {
     orderBy: { timestamp: 'desc' },
   })
 
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const today = getStartOfToday(await getUserTimeZone())
 
   const todayToileted = await prisma.litterEvent.count({
     where: { deviceId, type: 'toileted', timestamp: { gte: today } },
