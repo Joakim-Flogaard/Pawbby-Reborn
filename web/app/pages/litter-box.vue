@@ -1363,6 +1363,7 @@ const filteredLogs = computed(() => {
 
     // User Preferences (Dashboard Visibility)
     if (user.value) {
+      if (log.type.startsWith('deodorizer-') && !user.value.notifyDashError) return false;
       if ((log.type === 'toileted' || log.type === 'quick-visit') && !user.value.notifyDashVisit) return false;
       if (log.type === 'auto-clean' && !user.value.notifyDashAutoClean) return false;
       if ((log.type === 'manual-clean' || log.type === 'manual-clean-app') && !user.value.notifyDashManualClean) return false;
