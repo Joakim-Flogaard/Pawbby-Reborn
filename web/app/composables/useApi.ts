@@ -257,9 +257,9 @@ export const useApi = () => {
   }
 
   const getDevice = async (id: string) => {}
-  const getLogs = async (deviceId: string): Promise<DeviceLog[]> => {
-    const { events } = await $fetch(`/api/events?deviceId=${deviceId}`) as any
-    return events
+  /** The events on and around a date (YYYY-MM-DD), or the latest ones without a date, and the time of the oldest event. */
+  const getLogs = async (deviceId: string, date?: string): Promise<{ events: DeviceLog[]; oldest: string | null }> => {
+    return await $fetch('/api/events', { query: { deviceId, date: date || undefined } }) as any
   }
 
   const createEvent = async (data: any) => {
